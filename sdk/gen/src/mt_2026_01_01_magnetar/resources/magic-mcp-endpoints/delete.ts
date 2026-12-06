@@ -6,6 +6,38 @@ export type MagicMcpEndpointsDeleteOutput = {
   status: 'active' | 'archived' | 'deleted';
   slug: string;
   url: string;
+  members: {
+    object: 'magic_mcp.endpoint.member';
+    id: string;
+    type: 'magic_mcp_server';
+    magicMcpServer: {
+      object: 'magic_mcp.server#preview';
+      id: string;
+      status: 'active' | 'archived' | 'deleted';
+      name: string | null;
+      description: string | null;
+    };
+    toolFilters:
+      | (
+          | { type: 'tool_keys'; keys: string[] }
+          | { type: 'tool_categories'; keys: string[] }
+          | { type: 'tool_regex'; pattern: string }
+          | { type: 'resource_regex'; pattern: string }
+          | { type: 'resource_uris'; uris: string[] }
+          | { type: 'prompt_keys'; keys: string[] }
+          | { type: 'prompt_regex'; pattern: string }
+        )
+      | (
+          | { type: 'tool_keys'; keys: string[] }
+          | { type: 'tool_categories'; keys: string[] }
+          | { type: 'tool_regex'; pattern: string }
+          | { type: 'resource_regex'; pattern: string }
+          | { type: 'resource_uris'; uris: string[] }
+          | { type: 'prompt_keys'; keys: string[] }
+          | { type: 'prompt_regex'; pattern: string }
+        )[]
+      | null;
+  }[];
   servers: ({
     object: 'magic_mcp.server#preview';
     id: string;
@@ -63,6 +95,7 @@ export type MagicMcpEndpointsDeleteOutput = {
 export let mapMagicMcpEndpointsDeleteOutput =
   /* @__PURE__ */ mapObject<MagicMcpEndpointsDeleteOutput>(
     [
+      ['members', 0, [2, [1, ['magic_mcp_server', 'tool_filters']]]],
       ['servers', 0, [2, [3, [[0, [1, ['tool_filters']]]]]]],
       'enable_skill_editing',
       'enable_skill_resources',

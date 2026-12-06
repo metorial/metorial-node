@@ -8,6 +8,22 @@ export type ManagementInstanceIntegrationsInstancesDeleteOutput = {
   description: string | null;
   metadata: Record<string, any> | null;
   integrationId: string;
+  purpose:
+    | 'standard'
+    | 'consumer_connection'
+    | 'service_account'
+    | 'magic_mcp_backing'
+    | 'adapter_backing';
+  origin: 'dashboard' | 'api' | 'portal' | 'magic_mcp' | 'system' | null;
+  createdBy: {
+    type: 'person' | 'agent' | 'consumer' | 'organization_member';
+    name: string | null;
+    imageUrl: string | null;
+    email: string | null;
+    organizationMember?: { id: string } | undefined;
+    consumer?:
+      { id: string; profileId: string; portalId: string | null } | undefined;
+  } | null;
   identityActorId: string | null;
   identityId: string | null;
   access: {
@@ -129,6 +145,13 @@ export type ManagementInstanceIntegrationsInstancesDeleteOutput = {
       createdAt: Date;
       updatedAt: Date;
     } | null;
+    profile: {
+      status: 'pending' | 'resolved' | 'unsupported' | 'failed' | null;
+      uid: string | null;
+      email: string | null;
+      name: string | null;
+      imageUrl: string | null;
+    } | null;
     callbackInstanceId: string | null;
     createdAt: Date;
     updatedAt: Date;
@@ -137,12 +160,25 @@ export type ManagementInstanceIntegrationsInstancesDeleteOutput = {
   createdAt: Date;
   updatedAt: Date;
   archivedAt: Date | null;
+  lastUsedAt: Date | null;
 };
 
 export let mapManagementInstanceIntegrationsInstancesDeleteOutput =
   /* @__PURE__ */ mapObject<ManagementInstanceIntegrationsInstancesDeleteOutput>(
     [
       'integration_id',
+      [
+        'created_by',
+        1,
+        [
+          1,
+          [
+            'image_url',
+            'organization_member',
+            ['consumer', 0, [1, ['profile_id', 'portal_id']]]
+          ]
+        ]
+      ],
       'identity_actor_id',
       'identity_id',
       [
@@ -225,6 +261,7 @@ export let mapManagementInstanceIntegrationsInstancesDeleteOutput =
                 1,
                 [1, ['is_default', 'provider_id', 'created_at', 'updated_at']]
               ],
+              ['profile', 0, [1, ['image_url']]],
               'callback_instance_id',
               'created_at',
               'updated_at',
@@ -235,7 +272,8 @@ export let mapManagementInstanceIntegrationsInstancesDeleteOutput =
       ],
       'created_at',
       'updated_at',
-      'archived_at'
+      'archived_at',
+      'last_used_at'
     ],
     1
   );

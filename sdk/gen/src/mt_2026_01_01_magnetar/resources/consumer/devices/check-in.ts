@@ -20,6 +20,21 @@ export type ConsumerDevicesCheckInOutput = {
     excludedMagicMcpServerIds: string[];
     excludedSkillIds: string[];
   }[];
+  detections: {
+    object: 'consumer.device.detection';
+    id: string;
+    toolKey: string;
+    toolName: string;
+    state: 'installed' | 'running';
+    confidence: 'high' | 'medium' | 'low';
+    signalKinds: (
+      'config_dir' | 'app' | 'path' | 'ide_extension' | 'process'
+    )[];
+    version: string | null;
+    stale: boolean;
+    firstSeenAt: Date;
+    lastSeenAt: Date;
+  }[];
   lastSeenAt: Date;
   revokedAt: Date | null;
   createdAt: Date;
@@ -46,6 +61,23 @@ export let mapConsumerDevicesCheckInOutput =
           ]
         ]
       ],
+      [
+        'detections',
+        0,
+        [
+          2,
+          [
+            1,
+            [
+              'tool_key',
+              'tool_name',
+              'signal_kinds',
+              'first_seen_at',
+              'last_seen_at'
+            ]
+          ]
+        ]
+      ],
       'last_seen_at',
       'revoked_at',
       'created_at',
@@ -68,6 +100,7 @@ export type ConsumerDevicesCheckInBody = {
     supportsSkills: boolean;
   }[];
   magicMcpTokenIds?: string[] | undefined;
+  skills?: { skillId: string; name: string }[] | undefined;
 };
 
 export let mapConsumerDevicesCheckInBody =
@@ -75,5 +108,6 @@ export let mapConsumerDevicesCheckInBody =
     'installation_id',
     'app_version',
     ['clients', 0, [2, [1, ['supports_skills']]]],
-    'magic_mcp_token_ids'
+    'magic_mcp_token_ids',
+    ['skills', 0, [2, [1, ['skill_id']]]]
   ]);

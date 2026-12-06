@@ -104,6 +104,13 @@ export type DashboardInstanceIntegrationsInstancesProvidersSetOutput = {
     createdAt: Date;
     updatedAt: Date;
   } | null;
+  profile: {
+    status: 'pending' | 'resolved' | 'unsupported' | 'failed' | null;
+    uid: string | null;
+    email: string | null;
+    name: string | null;
+    imageUrl: string | null;
+  } | null;
   callbackInstanceId: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -151,6 +158,7 @@ export let mapDashboardInstanceIntegrationsInstancesProvidersSetOutput =
         1,
         [1, ['is_default', 'provider_id', 'created_at', 'updated_at']]
       ],
+      ['profile', 0, [1, ['image_url']]],
       'callback_instance_id',
       'created_at',
       'updated_at',

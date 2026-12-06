@@ -4,6 +4,8 @@ import {
 } from '@metorial/util-endpoint';
 
 import {
+  mapDashboardInstanceMagicMcpEndpointsAddMembersBody,
+  mapDashboardInstanceMagicMcpEndpointsAddMembersOutput,
   mapDashboardInstanceMagicMcpEndpointsAddServersBody,
   mapDashboardInstanceMagicMcpEndpointsAddServersOutput,
   mapDashboardInstanceMagicMcpEndpointsCreateBody,
@@ -12,10 +14,14 @@ import {
   mapDashboardInstanceMagicMcpEndpointsGetOutput,
   mapDashboardInstanceMagicMcpEndpointsListOutput,
   mapDashboardInstanceMagicMcpEndpointsListQuery,
+  mapDashboardInstanceMagicMcpEndpointsRemoveMembersBody,
+  mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutput,
   mapDashboardInstanceMagicMcpEndpointsRemoveServersBody,
   mapDashboardInstanceMagicMcpEndpointsRemoveServersOutput,
   mapDashboardInstanceMagicMcpEndpointsUpdateBody,
   mapDashboardInstanceMagicMcpEndpointsUpdateOutput,
+  type DashboardInstanceMagicMcpEndpointsAddMembersBody,
+  type DashboardInstanceMagicMcpEndpointsAddMembersOutput,
   type DashboardInstanceMagicMcpEndpointsAddServersBody,
   type DashboardInstanceMagicMcpEndpointsAddServersOutput,
   type DashboardInstanceMagicMcpEndpointsCreateBody,
@@ -24,6 +30,8 @@ import {
   type DashboardInstanceMagicMcpEndpointsGetOutput,
   type DashboardInstanceMagicMcpEndpointsListOutput,
   type DashboardInstanceMagicMcpEndpointsListQuery,
+  type DashboardInstanceMagicMcpEndpointsRemoveMembersBody,
+  type DashboardInstanceMagicMcpEndpointsRemoveMembersOutput,
   type DashboardInstanceMagicMcpEndpointsRemoveServersBody,
   type DashboardInstanceMagicMcpEndpointsRemoveServersOutput,
   type DashboardInstanceMagicMcpEndpointsUpdateBody,
@@ -32,7 +40,7 @@ import {
 
 /**
  * @name Magic MCP Endpoints controller
- * @description Magic MCP endpoints combine multiple Magic MCP servers behind one routed connection target.
+ * @description A magic MCP endpoint is one connection URL that routes to several members, each a magic MCP server the endpoint exposes tools from.
  *
  * @see https://metorial.com/api
  * @see https://metorial.com/docs
@@ -73,7 +81,7 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
     query?: DashboardInstanceMagicMcpEndpointsListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceMagicMcpEndpointsListOutput> {
-    let path = `instances/${instanceId}/magic-mcp-endpoints`;
+    let path = `instances/${encodeURIComponent(instanceId)}/magic-mcp-endpoints`;
 
     let request = {
       path,
@@ -105,7 +113,7 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
     magicMcpEndpointId: string,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceMagicMcpEndpointsGetOutput> {
-    let path = `instances/${instanceId}/magic-mcp-endpoints/${magicMcpEndpointId}`;
+    let path = `instances/${encodeURIComponent(instanceId)}/magic-mcp-endpoints/${encodeURIComponent(magicMcpEndpointId)}`;
 
     let request = {
       path,
@@ -134,7 +142,7 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
     body: DashboardInstanceMagicMcpEndpointsCreateBody,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceMagicMcpEndpointsCreateOutput> {
-    let path = `instances/${instanceId}/magic-mcp-endpoints`;
+    let path = `instances/${encodeURIComponent(instanceId)}/magic-mcp-endpoints`;
 
     let request = {
       path,
@@ -149,7 +157,7 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
   }
 
   /**
-   * @name Delete magic MCP endpoint
+   * @name Archive magic MCP endpoint
    * @description Archives a magic MCP endpoint.
    *
    * @param `instanceId` - string
@@ -164,7 +172,7 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
     magicMcpEndpointId: string,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceMagicMcpEndpointsDeleteOutput> {
-    let path = `instances/${instanceId}/magic-mcp-endpoints/${magicMcpEndpointId}`;
+    let path = `instances/${encodeURIComponent(instanceId)}/magic-mcp-endpoints/${encodeURIComponent(magicMcpEndpointId)}`;
 
     let request = {
       path,
@@ -179,7 +187,7 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
 
   /**
    * @name Update magic MCP endpoint
-   * @description Updates a magic MCP endpoint.
+   * @description Updates a magic MCP endpoint. Omitted fields keep their current value.
    *
    * @param `instanceId` - string
    * @param `magicMcpEndpointId` - string
@@ -195,7 +203,7 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
     body: DashboardInstanceMagicMcpEndpointsUpdateBody,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceMagicMcpEndpointsUpdateOutput> {
-    let path = `instances/${instanceId}/magic-mcp-endpoints/${magicMcpEndpointId}`;
+    let path = `instances/${encodeURIComponent(instanceId)}/magic-mcp-endpoints/${encodeURIComponent(magicMcpEndpointId)}`;
 
     let request = {
       path,
@@ -206,6 +214,74 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
 
     return this._patch(request).transform(
       mapDashboardInstanceMagicMcpEndpointsUpdateOutput
+    );
+  }
+
+  /**
+   * @name Add magic MCP endpoint members
+   * @description Adds members to a magic MCP endpoint. Members already on the endpoint keep their place and take the new tool filters.
+   *
+   * @param `instanceId` - string
+   * @param `magicMcpEndpointId` - string
+   * @param `body` - DashboardInstanceMagicMcpEndpointsAddMembersBody
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceMagicMcpEndpointsAddMembersOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  addMembers(
+    instanceId: string,
+    magicMcpEndpointId: string,
+    body: DashboardInstanceMagicMcpEndpointsAddMembersBody,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceMagicMcpEndpointsAddMembersOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/magic-mcp-endpoints/${encodeURIComponent(magicMcpEndpointId)}/add-members`;
+
+    let request = {
+      path,
+      body: mapDashboardInstanceMagicMcpEndpointsAddMembersBody.transformTo(
+        body
+      ),
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceMagicMcpEndpointsAddMembersOutput
+    );
+  }
+
+  /**
+   * @name Remove magic MCP endpoint members
+   * @description Removes members from a magic MCP endpoint. IDs that are not members of the endpoint are ignored.
+   *
+   * @param `instanceId` - string
+   * @param `magicMcpEndpointId` - string
+   * @param `body` - DashboardInstanceMagicMcpEndpointsRemoveMembersBody
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceMagicMcpEndpointsRemoveMembersOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  removeMembers(
+    instanceId: string,
+    magicMcpEndpointId: string,
+    body: DashboardInstanceMagicMcpEndpointsRemoveMembersBody,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceMagicMcpEndpointsRemoveMembersOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/magic-mcp-endpoints/${encodeURIComponent(magicMcpEndpointId)}/remove-members`;
+
+    let request = {
+      path,
+      body: mapDashboardInstanceMagicMcpEndpointsRemoveMembersBody.transformTo(
+        body
+      ),
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutput
     );
   }
 
@@ -227,7 +303,7 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
     body: DashboardInstanceMagicMcpEndpointsAddServersBody,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceMagicMcpEndpointsAddServersOutput> {
-    let path = `instances/${instanceId}/magic-mcp-endpoints/${magicMcpEndpointId}/add-servers`;
+    let path = `instances/${encodeURIComponent(instanceId)}/magic-mcp-endpoints/${encodeURIComponent(magicMcpEndpointId)}/add-servers`;
 
     let request = {
       path,
@@ -261,7 +337,7 @@ export class MetorialManagementInstanceMagicMcpEndpointsEndpoint {
     body: DashboardInstanceMagicMcpEndpointsRemoveServersBody,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceMagicMcpEndpointsRemoveServersOutput> {
-    let path = `instances/${instanceId}/magic-mcp-endpoints/${magicMcpEndpointId}/remove-servers`;
+    let path = `instances/${encodeURIComponent(instanceId)}/magic-mcp-endpoints/${encodeURIComponent(magicMcpEndpointId)}/remove-servers`;
 
     let request = {
       path,

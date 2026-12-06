@@ -34,6 +34,13 @@ export type ManagementInstanceProviderDeploymentsAuthConfigsImportsCreateOutput 
             )[];
             ignoreParentFilters: boolean;
           };
+      profile: {
+        status: 'pending' | 'resolved' | 'unsupported' | 'failed' | null;
+        uid: string | null;
+        email: string | null;
+        name: string | null;
+        imageUrl: string | null;
+      };
       deployment: {
         object: 'provider.deployment#preview';
         id: string;
@@ -52,6 +59,7 @@ export type ManagementInstanceProviderDeploymentsAuthConfigsImportsCreateOutput 
         status: 'active' | 'archived' | 'deleted';
         isDefault: boolean;
         isManaged: boolean;
+        managedBy: 'metorial' | 'installation' | null;
         name: string | null;
         description: string | null;
         metadata: Record<string, any> | null;
@@ -130,6 +138,7 @@ export let mapManagementInstanceProviderDeploymentsAuthConfigsImportsCreateOutpu
             'is_default',
             'provider_id',
             ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
+            ['profile', 0, [1, ['image_url']]],
             [
               'deployment',
               0,
@@ -143,6 +152,7 @@ export let mapManagementInstanceProviderDeploymentsAuthConfigsImportsCreateOutpu
                 [
                   'is_default',
                   'is_managed',
+                  'managed_by',
                   'provider_id',
                   'created_at',
                   'updated_at'

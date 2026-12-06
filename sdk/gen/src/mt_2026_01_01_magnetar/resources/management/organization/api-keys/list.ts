@@ -1,6 +1,7 @@
 import { createMapper } from '@metorial/util-resource-mapper/compact';
 
 export type ManagementOrganizationApiKeysListOutput = {
+  object: 'list';
   items: {
     object: 'machine_access.api_key';
     id: string;
@@ -56,6 +57,7 @@ export type ManagementOrganizationApiKeysListOutput = {
       instance: {
         object: 'organization.instance';
         id: string;
+        status: 'active' | 'pending_deletion' | 'deleted';
         slug: string;
         name: string;
         organizationId: string;
@@ -66,7 +68,7 @@ export type ManagementOrganizationApiKeysListOutput = {
         project: {
           object: 'organization.project';
           id: string;
-          status: 'active' | 'deleted';
+          status: 'active' | 'pending_deletion' | 'deleted';
           slug: string;
           name: string;
           assistantEnabled: boolean;
@@ -79,6 +81,7 @@ export type ManagementOrganizationApiKeysListOutput = {
         object: 'organization';
         id: string;
         type: 'default';
+        status: 'active' | 'pending_deletion' | 'deleted' | 'banned';
         slug: string;
         name: string;
         imageUrl: string;
@@ -89,7 +92,7 @@ export type ManagementOrganizationApiKeysListOutput = {
       user: {
         object: 'user';
         id: string;
-        status: 'active' | 'deleted';
+        status: 'active' | 'deleted' | 'banned';
         type: 'user' | 'consumer';
         email: string;
         name: string;
@@ -106,7 +109,12 @@ export type ManagementOrganizationApiKeysListOutput = {
     createdAt: Date;
     updatedAt: Date;
   }[];
-  pagination: { hasMoreBefore: boolean; hasMoreAfter: boolean };
+  pagination: {
+    hasMoreBefore: boolean;
+    hasMoreAfter: boolean;
+    before?: string | undefined;
+    after?: string | undefined;
+  };
 };
 
 export let mapManagementOrganizationApiKeysListOutput =
