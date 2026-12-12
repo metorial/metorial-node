@@ -19,10 +19,12 @@ export type ManagementOrganizationTelemetryExportDestinationsEventsListOutput =
         | 'delivery_error'
         | 'delivery_paused'
         | 'delivery_recovered'
-        | 'gap';
+        | 'gap'
+        | 'records_dropped';
       message: string | null;
       details: Record<string, any> | null;
-      sourceKind: 'audit_logs' | 'agent_tracking' | 'ai_gateway' | null;
+      sourceKind:
+        'audit_logs' | 'agent_tracking' | 'ai_gateway' | 'tool_calls' | null;
       createdAt: Date;
     }[];
     pagination: {

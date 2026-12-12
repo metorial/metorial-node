@@ -1,3 +1,4 @@
+export * from './connect';
 export * from './deploy';
 export * from './get-setup';
 export * from './get';

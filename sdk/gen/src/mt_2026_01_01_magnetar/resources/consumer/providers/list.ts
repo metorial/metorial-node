@@ -13,6 +13,7 @@ export type ConsumerProvidersListOutput = {
         availability: 'available_now' | 'request_access';
         hasPendingAccessRequest: boolean;
         consumerAccessIds: string[];
+        integrationId: string | null;
         providerTemplate: {
           object: 'provider.template#preview';
           id: string;
@@ -109,6 +110,18 @@ export type ConsumerProvidersListOutput = {
             type: 'json_schema';
             schema: Record<string, any>;
           } | null;
+          credentialsSchema: {
+            type: 'json_schema';
+            schema: Record<string, any>;
+          } | null;
+          inputInheritance: {
+            id: string;
+            sources: {
+              from: 'credentials' | 'config';
+              fields: Record<string, string>;
+              requiredSourceFields: string[];
+            }[];
+          }[];
           scopes:
             | {
                 object: 'provider.capabilities.auth_method.scope';
@@ -135,10 +148,11 @@ export type ConsumerProvidersListOutput = {
         availability: 'available_now' | 'request_access';
         hasPendingAccessRequest: boolean;
         consumerAccessIds: string[];
+        integrationId: string | null;
         magicMcpServer: {
           object: 'magic_mcp.server#preview';
           id: string;
-          status: 'active' | 'archived' | 'deleted';
+          status: 'active' | 'disabled' | 'archived' | 'deleted';
           name: string | null;
           description: string | null;
         };
@@ -166,6 +180,7 @@ export let mapConsumerProvidersListOutput =
               [
                 'has_pending_access_request',
                 'consumer_access_ids',
+                'integration_id',
                 [
                   'provider_template',
                   1,
@@ -219,6 +234,24 @@ export let mapConsumerProvidersListOutput =
                       [
                         'input_schema',
                         'output_schema',
+                        'credentials_schema',
+                        [
+                          'input_inheritance',
+                          1,
+                          [
+                            2,
+                            [
+                              1,
+                              [
+                                [
+                                  'sources',
+                                  0,
+                                  [2, [1, ['required_source_fields']]]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
                         'provider_id',
                         'provider_specification_id',
                         'created_at',

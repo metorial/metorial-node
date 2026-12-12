@@ -112,7 +112,7 @@ export class MetorialManagementInstanceProviderDeploymentsAuthConfigsImportsEndp
 
   /**
    * @name Create provider auth import
-   * @description Imports existing authentication credentials into Metorial.
+   * @description Imports existing authentication credentials into Metorial. The project must explicitly enable auth config imports.
    *
    * @param `instanceId` - string
    * @param `body` - DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody

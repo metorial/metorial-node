@@ -8,18 +8,24 @@ export type ManagementInstanceProviderTemplatesCreateOutput = {
   description: string | null;
   metadata: Record<string, any>;
   integrationId: string | null;
+  allowPersonalConnections: boolean;
   createdAt: Date;
   updatedAt: Date;
 };
 
 export let mapManagementInstanceProviderTemplatesCreateOutput =
   /* @__PURE__ */ mapObject<ManagementInstanceProviderTemplatesCreateOutput>(
-    ['integration_id', 'created_at', 'updated_at'],
+    [
+      'integration_id',
+      'allow_personal_connections',
+      'created_at',
+      'updated_at'
+    ],
     1
   );
 
 export type ManagementInstanceProviderTemplatesCreateBody = {
-  name: string;
+  name?: string | undefined;
   description?: string | undefined;
   metadata?: Record<string, any> | undefined;
   integrationId: string;

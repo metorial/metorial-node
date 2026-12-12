@@ -9,11 +9,15 @@ import {
   mapConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutput,
   mapConsumerConsumerInternalOauthAuthorizationsGetOutput,
   mapConsumerConsumerInternalOauthAuthorizationsRejectOutput,
+  mapConsumerConsumerInternalOauthAuthorizationsSelectAccessBody,
+  mapConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput,
   type ConsumerConsumerInternalOauthAuthorizationsAcceptOutput,
   type ConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointBody,
   type ConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutput,
   type ConsumerConsumerInternalOauthAuthorizationsGetOutput,
-  type ConsumerConsumerInternalOauthAuthorizationsRejectOutput
+  type ConsumerConsumerInternalOauthAuthorizationsRejectOutput,
+  type ConsumerConsumerInternalOauthAuthorizationsSelectAccessBody,
+  type ConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput
 } from '../resources';
 
 /**
@@ -126,6 +130,38 @@ export class MetorialConsumerConsumerInternalOauthAuthorizationsEndpoint {
 
     return this._post(request).transform(
       mapConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutput
+    );
+  }
+
+  /**
+   * @name Select portal OAuth authorization access
+   * @description Sets the accounts, servers and skills the app will be able to use, before you accept the pending authorization request. Calling it again replaces the earlier selection. Only available once connections are enabled for the instance.
+   *
+   * @param `portalAuthAttemptId` - string
+   * @param `body` - ConsumerConsumerInternalOauthAuthorizationsSelectAccessBody
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns ConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  selectAccess(
+    portalAuthAttemptId: string,
+    body: ConsumerConsumerInternalOauthAuthorizationsSelectAccessBody,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<ConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput> {
+    let path = `consumer/portal-oauth-attempts/${encodeURIComponent(portalAuthAttemptId)}/select-access`;
+
+    let request = {
+      path,
+      body: mapConsumerConsumerInternalOauthAuthorizationsSelectAccessBody.transformTo(
+        body
+      ),
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput
     );
   }
 
