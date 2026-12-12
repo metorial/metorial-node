@@ -8,12 +8,18 @@ export type ManagementInstanceProviderTemplatesDeleteOutput = {
   description: string | null;
   metadata: Record<string, any>;
   integrationId: string | null;
+  allowPersonalConnections: boolean;
   createdAt: Date;
   updatedAt: Date;
 };
 
 export let mapManagementInstanceProviderTemplatesDeleteOutput =
   /* @__PURE__ */ mapObject<ManagementInstanceProviderTemplatesDeleteOutput>(
-    ['integration_id', 'created_at', 'updated_at'],
+    [
+      'integration_id',
+      'allow_personal_connections',
+      'created_at',
+      'updated_at'
+    ],
     1
   );

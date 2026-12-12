@@ -58,6 +58,18 @@ export type ManagementInstanceMagicMcpServersProvidersUpdateOutput = {
     capabilities: Record<string, any>;
     inputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
     outputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
+    credentialsSchema: {
+      type: 'json_schema';
+      schema: Record<string, any>;
+    } | null;
+    inputInheritance: {
+      id: string;
+      sources: {
+        from: 'credentials' | 'config';
+        fields: Record<string, string>;
+        requiredSourceFields: string[];
+      }[];
+    }[];
     scopes:
       | {
           object: 'provider.capabilities.auth_method.scope';
@@ -86,6 +98,9 @@ export type ManagementInstanceMagicMcpServersProvidersUpdateOutput = {
     metadata: Record<string, any> | null;
     scopes: string[] | null;
     providerId: string;
+    providerAuthMethodId: string | null;
+    authMethodKey: string | null;
+    config: Record<string, any> | null;
     createdAt: Date;
     updatedAt: Date;
   } | null;
@@ -136,6 +151,12 @@ export let mapManagementInstanceMagicMcpServersProvidersUpdateOutput =
           [
             'input_schema',
             'output_schema',
+            'credentials_schema',
+            [
+              'input_inheritance',
+              1,
+              [2, [1, [['sources', 0, [2, [1, ['required_source_fields']]]]]]]
+            ],
             'provider_id',
             'provider_specification_id',
             'created_at',
@@ -153,6 +174,8 @@ export let mapManagementInstanceMagicMcpServersProvidersUpdateOutput =
             'is_managed',
             'managed_by',
             'provider_id',
+            'provider_auth_method_id',
+            'auth_method_key',
             'created_at',
             'updated_at'
           ]

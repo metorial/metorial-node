@@ -18,7 +18,9 @@ export type DashboardOrganizationsTelemetryExportDestinationsUpdateOutput = {
     lastErrorAt: Date | null;
     lastDeliveredAt: Date | null;
   };
-  sourceKinds: ('audit_logs' | 'agent_tracking' | 'ai_gateway')[];
+  sourceKinds: (
+    'audit_logs' | 'agent_tracking' | 'ai_gateway' | 'tool_calls'
+  )[];
   auditLogStreamId: string | null;
   createdAt: Date;
   updatedAt: Date;

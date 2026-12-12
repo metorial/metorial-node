@@ -4,13 +4,9 @@ import {
 } from '@metorial/util-endpoint';
 
 import {
-  mapDashboardInstanceProviderDeploymentsAuthConfigsExportsCreateBody,
-  mapDashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput,
   mapDashboardInstanceProviderDeploymentsAuthConfigsExportsGetOutput,
   mapDashboardInstanceProviderDeploymentsAuthConfigsExportsListOutput,
   mapDashboardInstanceProviderDeploymentsAuthConfigsExportsListQuery,
-  type DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateBody,
-  type DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput,
   type DashboardInstanceProviderDeploymentsAuthConfigsExportsGetOutput,
   type DashboardInstanceProviderDeploymentsAuthConfigsExportsListOutput,
   type DashboardInstanceProviderDeploymentsAuthConfigsExportsListQuery
@@ -18,7 +14,7 @@ import {
 
 /**
  * @name Provider Auth Exports controller
- * @description A provider auth export is a copy of authentication credentials taken out of Metorial for use in another system.
+ * @description A provider auth export records a past export of authentication credentials.
  *
  * @see https://metorial.com/api
  * @see https://metorial.com/docs
@@ -99,36 +95,6 @@ export class MetorialProviderDeploymentsAuthConfigsExportsEndpoint {
 
     return this._get(request).transform(
       mapDashboardInstanceProviderDeploymentsAuthConfigsExportsGetOutput
-    );
-  }
-
-  /**
-   * @name Create provider auth export
-   * @description Exports the credentials of a provider auth config for use outside Metorial.
-   *
-   * @param `body` - DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateBody
-   * @param `opts` - { headers?: Record<string, string> }
-   * @returns DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput
-   * @see https://metorial.com/api
-   * @see https://metorial.com/docs
-   */
-  create(
-    body: DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateBody,
-    opts?: { headers?: Record<string, string> }
-  ): Promise<DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput> {
-    let path = 'provider-auth-config-exports';
-
-    let request = {
-      path,
-      body: mapDashboardInstanceProviderDeploymentsAuthConfigsExportsCreateBody.transformTo(
-        body
-      ),
-
-      ...(opts?.headers ? { headers: opts.headers } : {})
-    } as any;
-
-    return this._post(request).transform(
-      mapDashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput
     );
   }
 }

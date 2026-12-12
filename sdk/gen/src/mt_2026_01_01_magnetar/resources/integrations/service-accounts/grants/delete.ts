@@ -1,0 +1,21 @@
+import { mapObject } from '@metorial/util-resource-mapper/compact';
+
+export type IntegrationsServiceAccountsGrantsDeleteOutput = {
+  object: 'integration.service_account.grant';
+  id: string;
+  serviceAccountId: string;
+  consumerGroup: { object: 'consumer.group#preview'; id: string; name: string };
+  consumerProfile: {
+    object: 'consumer.profile#preview';
+    id: string;
+    name: string;
+    email: string;
+  } | null;
+  createdAt: Date;
+};
+
+export let mapIntegrationsServiceAccountsGrantsDeleteOutput =
+  /* @__PURE__ */ mapObject<IntegrationsServiceAccountsGrantsDeleteOutput>(
+    ['service_account_id', 'consumer_group', 'consumer_profile', 'created_at'],
+    1
+  );

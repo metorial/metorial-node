@@ -5,7 +5,7 @@ export type ManagementInstanceMagicMcpServersListOutput = {
   items: {
     object: 'magic_mcp.server';
     id: string;
-    status: 'active' | 'archived' | 'deleted';
+    status: 'active' | 'disabled' | 'archived' | 'deleted';
     source: 'manual' | 'consumer_provider_template' | 'explorer';
     providerManagementMode:
       | 'manual'
@@ -13,6 +13,7 @@ export type ManagementInstanceMagicMcpServersListOutput = {
       | 'inherited_from_integration';
     endpoints: { id: string; alias: string; url: string }[];
     providerTemplateId: string | null;
+    integrationId: string | null;
     providers: {
       object: 'magic_mcp.server.provider';
       id: string;
@@ -77,6 +78,18 @@ export type ManagementInstanceMagicMcpServersListOutput = {
           type: 'json_schema';
           schema: Record<string, any>;
         } | null;
+        credentialsSchema: {
+          type: 'json_schema';
+          schema: Record<string, any>;
+        } | null;
+        inputInheritance: {
+          id: string;
+          sources: {
+            from: 'credentials' | 'config';
+            fields: Record<string, string>;
+            requiredSourceFields: string[];
+          }[];
+        }[];
         scopes:
           | {
               object: 'provider.capabilities.auth_method.scope';
@@ -105,6 +118,9 @@ export type ManagementInstanceMagicMcpServersListOutput = {
         metadata: Record<string, any> | null;
         scopes: string[] | null;
         providerId: string;
+        providerAuthMethodId: string | null;
+        authMethodKey: string | null;
+        config: Record<string, any> | null;
         createdAt: Date;
         updatedAt: Date;
       } | null;
@@ -172,6 +188,7 @@ export let mapManagementInstanceMagicMcpServersListOutput =
         [
           'provider_management_mode',
           'provider_template_id',
+          'integration_id',
           [
             'providers',
             0,
@@ -204,6 +221,24 @@ export let mapManagementInstanceMagicMcpServersListOutput =
                       [
                         'input_schema',
                         'output_schema',
+                        'credentials_schema',
+                        [
+                          'input_inheritance',
+                          1,
+                          [
+                            2,
+                            [
+                              1,
+                              [
+                                [
+                                  'sources',
+                                  0,
+                                  [2, [1, ['required_source_fields']]]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
                         'provider_id',
                         'provider_specification_id',
                         'created_at',
@@ -221,6 +256,8 @@ export let mapManagementInstanceMagicMcpServersListOutput =
                         'is_managed',
                         'managed_by',
                         'provider_id',
+                        'provider_auth_method_id',
+                        'auth_method_key',
                         'created_at',
                         'updated_at'
                       ]
@@ -288,9 +325,10 @@ export type ManagementInstanceMagicMcpServersListQuery = {
   ownership?: 'shared' | 'usable' | 'all' | undefined;
   status?:
     | 'active'
+    | 'disabled'
     | 'archived'
     | 'deleted'
-    | ('active' | 'archived' | 'deleted')[]
+    | ('active' | 'disabled' | 'archived' | 'deleted')[]
     | undefined;
   magicMcpGroupId?: string | string[] | undefined;
   providerTemplateId?: string | string[] | undefined;

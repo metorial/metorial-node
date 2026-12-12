@@ -1,3 +1,4 @@
+export * from './authorizations';
 export * from './create-member-session';
 export * from './create';
 export * from './devices';

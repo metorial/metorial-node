@@ -5,11 +5,13 @@ import {
 
 import {
   mapDashboardInstanceAiGatewayExportsCreateBody,
+  mapDashboardInstanceAiGatewayExportsCreateDownloadLinkOutput,
   mapDashboardInstanceAiGatewayExportsCreateOutput,
   mapDashboardInstanceAiGatewayExportsGetOutput,
   mapDashboardInstanceAiGatewayExportsListOutput,
   mapDashboardInstanceAiGatewayExportsListQuery,
   type DashboardInstanceAiGatewayExportsCreateBody,
+  type DashboardInstanceAiGatewayExportsCreateDownloadLinkOutput,
   type DashboardInstanceAiGatewayExportsCreateOutput,
   type DashboardInstanceAiGatewayExportsGetOutput,
   type DashboardInstanceAiGatewayExportsListOutput,
@@ -45,7 +47,7 @@ export class MetorialAiGatewayExportsEndpoint {
 
   /**
    * @name Create AI gateway export
-   * @description Creates an export and starts writing its file. Poll the export until it is `completed`, then create a file link for its file to download it. Log exports need access to inference logs. At most 3 exports per instance can be in progress.
+   * @description Creates an export and starts writing its file. Poll the export until it is `completed`, then create a download link for it. Log exports need access to inference logs. At most 3 exports per instance can be in progress.
    *
    * @param `body` - DashboardInstanceAiGatewayExportsCreateBody
    * @param `opts` - { headers?: Record<string, string> }
@@ -125,6 +127,33 @@ export class MetorialAiGatewayExportsEndpoint {
 
     return this._get(request).transform(
       mapDashboardInstanceAiGatewayExportsGetOutput
+    );
+  }
+
+  /**
+   * @name Create AI gateway export download link
+   * @description Creates a file link that downloads a `completed` export and expires after 1 hour. Log exports need access to inference logs. Each call creates a new link.
+   *
+   * @param `exportId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceAiGatewayExportsCreateDownloadLinkOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  createDownloadLink(
+    exportId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceAiGatewayExportsCreateDownloadLinkOutput> {
+    let path = `ai-gateway/exports/${encodeURIComponent(exportId)}/download-link`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceAiGatewayExportsCreateDownloadLinkOutput
     );
   }
 }

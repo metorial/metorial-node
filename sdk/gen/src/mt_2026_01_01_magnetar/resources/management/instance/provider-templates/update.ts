@@ -1,7 +1,4 @@
-import {
-  createMapper,
-  mapObject
-} from '@metorial/util-resource-mapper/compact';
+import { mapObject } from '@metorial/util-resource-mapper/compact';
 
 export type ManagementInstanceProviderTemplatesUpdateOutput = {
   object: 'provider.template';
@@ -11,13 +8,19 @@ export type ManagementInstanceProviderTemplatesUpdateOutput = {
   description: string | null;
   metadata: Record<string, any>;
   integrationId: string | null;
+  allowPersonalConnections: boolean;
   createdAt: Date;
   updatedAt: Date;
 };
 
 export let mapManagementInstanceProviderTemplatesUpdateOutput =
   /* @__PURE__ */ mapObject<ManagementInstanceProviderTemplatesUpdateOutput>(
-    ['integration_id', 'created_at', 'updated_at'],
+    [
+      'integration_id',
+      'allow_personal_connections',
+      'created_at',
+      'updated_at'
+    ],
     1
   );
 
@@ -25,9 +28,10 @@ export type ManagementInstanceProviderTemplatesUpdateBody = {
   name?: string | undefined;
   description?: string | undefined;
   metadata?: Record<string, any> | undefined;
+  allowPersonalConnections?: boolean | undefined;
 };
 
 export let mapManagementInstanceProviderTemplatesUpdateBody =
-  /* @__PURE__ */ createMapper<ManagementInstanceProviderTemplatesUpdateBody>(
-    0
-  );
+  /* @__PURE__ */ mapObject<ManagementInstanceProviderTemplatesUpdateBody>([
+    'allow_personal_connections'
+  ]);

@@ -108,7 +108,7 @@ export class MetorialProviderTemplatesEndpoint {
 
   /**
    * @name Create provider template
-   * @description Creates a provider template from an existing integration.
+   * @description Deprecated. Returns the provider template for an integration, creating it or reactivating an archived one. Name, description and metadata come from the integration.
    *
    * @param `body` - DashboardInstanceProviderTemplatesCreateBody
    * @param `opts` - { headers?: Record<string, string> }
