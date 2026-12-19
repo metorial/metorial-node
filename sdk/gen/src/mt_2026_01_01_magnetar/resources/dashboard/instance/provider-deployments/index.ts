@@ -5,6 +5,8 @@ export * from './configs';
 export * from './create';
 export * from './delete';
 export * from './get';
+export * from './health-timeline';
+export * from './latency';
 export * from './list';
 export * from './setup-sessions';
 export * from './update';

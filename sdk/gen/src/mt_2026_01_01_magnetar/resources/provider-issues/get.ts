@@ -3,7 +3,11 @@ import { mapObject } from '@metorial/util-resource-mapper/compact';
 export type ProviderIssuesGetOutput = {
   object: 'provider.issue';
   id: string;
-  type: 'provider_error' | 'auth_error' | 'protoguard_warning';
+  type:
+    | 'provider_error'
+    | 'auth_error'
+    | 'protoguard_warning'
+    | 'health_check_failed';
   subtype: string;
   severity: 'warning' | 'error' | 'critical';
   code: string;

@@ -27,6 +27,12 @@ export type ProviderDeploymentsConfigsListOutput = {
         };
     providerId: string;
     specificationId: string;
+    values: Record<string, any> | null;
+    inheritedFromCredentialsId: string | null;
+    inheritedFields: Record<
+      string,
+      { ruleId: string; source: 'credentials' | 'config'; sourceField: string }
+    > | null;
     deployment: {
       object: 'provider.deployment#preview';
       id: string;
@@ -97,6 +103,8 @@ export let mapProviderDeploymentsConfigsListOutput =
           ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
           'provider_id',
           'specification_id',
+          'inherited_from_credentials_id',
+          'inherited_fields',
           [
             'deployment',
             0,

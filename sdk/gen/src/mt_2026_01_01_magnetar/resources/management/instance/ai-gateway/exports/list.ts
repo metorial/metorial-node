@@ -19,7 +19,7 @@ export type ManagementInstanceAiGatewayExportsListOutput = {
       provider: string[];
       providerConnectionId: string[];
       status: ('succeeded' | 'failed' | 'cancelled' | 'rejected')[];
-      source: ('api' | 'playground')[];
+      source: ('api' | 'playground' | 'system')[];
     };
     groupBy:
       | 'model'

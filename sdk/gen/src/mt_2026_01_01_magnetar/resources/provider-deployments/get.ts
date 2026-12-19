@@ -24,6 +24,11 @@ export type ProviderDeploymentsGetOutput = {
         ignoreParentFilters: boolean;
       };
   providerId: string;
+  healthChecksEnabled: boolean;
+  health: {
+    status: 'healthy' | 'degraded' | 'unhealthy' | 'unsupported';
+    checkedAt: Date | null;
+  } | null;
   lockedVersion: {
     object: 'provider.version';
     id: string;
@@ -58,6 +63,8 @@ export let mapProviderDeploymentsGetOutput =
       'is_default',
       ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
       'provider_id',
+      'health_checks_enabled',
+      ['health', 0, [1, ['checked_at']]],
       [
         'locked_version',
         1,
