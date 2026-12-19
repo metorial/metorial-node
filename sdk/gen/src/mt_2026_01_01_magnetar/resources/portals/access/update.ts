@@ -10,6 +10,7 @@ export type PortalsAccessUpdateOutput = {
   name: string;
   description: string | null;
   readme: string | null;
+  integrationId: string | null;
   listing: {
     id: string;
     name: string;
@@ -36,7 +37,7 @@ export type PortalsAccessUpdateOutput = {
         magicMcpServer: {
           object: 'magic_mcp.server#preview';
           id: string;
-          status: 'active' | 'archived' | 'deleted';
+          status: 'active' | 'disabled' | 'archived' | 'deleted';
           name: string | null;
           description: string | null;
         };
@@ -106,6 +107,7 @@ export let mapPortalsAccessUpdateOutput =
   /* @__PURE__ */ mapObject<PortalsAccessUpdateOutput>(
     [
       'access_level',
+      'integration_id',
       ['listing', 0, [1, ['is_discoverable']]],
       [
         'access',

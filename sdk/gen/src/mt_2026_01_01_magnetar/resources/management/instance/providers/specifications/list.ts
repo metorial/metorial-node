@@ -46,6 +46,18 @@ export type ManagementInstanceProvidersSpecificationsListOutput = {
       capabilities: Record<string, any>;
       inputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
       outputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
+      credentialsSchema: {
+        type: 'json_schema';
+        schema: Record<string, any>;
+      } | null;
+      inputInheritance: {
+        id: string;
+        sources: {
+          from: 'credentials' | 'config';
+          fields: Record<string, string>;
+          requiredSourceFields: string[];
+        }[];
+      }[];
       scopes:
         | {
             object: 'provider.capabilities.auth_method.scope';
@@ -113,6 +125,18 @@ export let mapManagementInstanceProvidersSpecificationsListOutput =
                 [
                   'input_schema',
                   'output_schema',
+                  'credentials_schema',
+                  [
+                    'input_inheritance',
+                    1,
+                    [
+                      2,
+                      [
+                        1,
+                        [['sources', 0, [2, [1, ['required_source_fields']]]]]
+                      ]
+                    ]
+                  ],
                   'provider_id',
                   'provider_specification_id',
                   'created_at',

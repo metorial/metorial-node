@@ -1,3 +1,4 @@
+export * from './connector';
 export * from './create';
 export * from './delete';
 export * from './get';
@@ -5,5 +6,6 @@ export * from './instance-groups';
 export * from './instances';
 export * from './list';
 export * from './providers';
+export * from './service-accounts';
 export * from './setup-sessions';
 export * from './update';

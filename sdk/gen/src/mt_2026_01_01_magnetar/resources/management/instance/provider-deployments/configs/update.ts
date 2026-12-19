@@ -25,6 +25,12 @@ export type ManagementInstanceProviderDeploymentsConfigsUpdateOutput = {
       };
   providerId: string;
   specificationId: string;
+  values: Record<string, any> | null;
+  inheritedFromCredentialsId: string | null;
+  inheritedFields: Record<
+    string,
+    { ruleId: string; source: 'credentials' | 'config'; sourceField: string }
+  > | null;
   deployment: {
     object: 'provider.deployment#preview';
     id: string;
@@ -83,6 +89,8 @@ export let mapManagementInstanceProviderDeploymentsConfigsUpdateOutput =
       ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
       'provider_id',
       'specification_id',
+      'inherited_from_credentials_id',
+      'inherited_fields',
       [
         'deployment',
         0,
@@ -157,9 +165,11 @@ export type ManagementInstanceProviderDeploymentsConfigsUpdateBody = {
       )[]
     | null
     | undefined;
+  value?: Record<string, any> | undefined;
+  detachInheritedFields?: string[] | undefined;
 };
 
 export let mapManagementInstanceProviderDeploymentsConfigsUpdateBody =
   /* @__PURE__ */ mapObject<ManagementInstanceProviderDeploymentsConfigsUpdateBody>(
-    ['tool_filters']
+    ['tool_filters', 'detach_inherited_fields']
   );

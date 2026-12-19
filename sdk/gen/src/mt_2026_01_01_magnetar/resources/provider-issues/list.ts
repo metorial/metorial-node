@@ -5,7 +5,11 @@ export type ProviderIssuesListOutput = {
   items: {
     object: 'provider.issue';
     id: string;
-    type: 'provider_error' | 'auth_error' | 'protoguard_warning';
+    type:
+      | 'provider_error'
+      | 'auth_error'
+      | 'protoguard_warning'
+      | 'health_check_failed';
     subtype: string;
     severity: 'warning' | 'error' | 'critical';
     code: string;
@@ -57,7 +61,13 @@ export type ProviderIssuesListQuery = {
     | 'provider_error'
     | 'auth_error'
     | 'protoguard_warning'
-    | ('provider_error' | 'auth_error' | 'protoguard_warning')[]
+    | 'health_check_failed'
+    | (
+        | 'provider_error'
+        | 'auth_error'
+        | 'protoguard_warning'
+        | 'health_check_failed'
+      )[]
     | undefined;
   severity?:
     | 'warning'

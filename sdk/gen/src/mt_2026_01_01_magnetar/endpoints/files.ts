@@ -43,7 +43,7 @@ export class MetorialFilesEndpoint {
 
   /**
    * @name List files
-   * @description Returns a paginated list of files.
+   * @description Returns a paginated list of files. Files written by exports are left out; download them through the export.
    *
    * @param `query` - DashboardInstanceFilesListQuery
    * @param `opts` - { headers?: Record<string, string> }
@@ -71,7 +71,7 @@ export class MetorialFilesEndpoint {
 
   /**
    * @name Get file
-   * @description Retrieves a file.
+   * @description Retrieves a file. Files written by exports are not found here; read them through the export.
    *
    * @param `fileId` - string
    * @param `opts` - { headers?: Record<string, string> }
@@ -96,7 +96,7 @@ export class MetorialFilesEndpoint {
 
   /**
    * @name Delete file
-   * @description Deletes a file.
+   * @description Deletes a file. Files written by exports are not found here.
    *
    * @param `fileId` - string
    * @param `opts` - { headers?: Record<string, string> }

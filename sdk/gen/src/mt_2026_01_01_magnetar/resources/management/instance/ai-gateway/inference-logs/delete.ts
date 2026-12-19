@@ -36,6 +36,7 @@ export type ManagementInstanceAiGatewayInferenceLogsDeleteOutput = {
     decision: {
       model: string;
       source: 'customer' | 'platform' | null;
+      connection: { id: string; scope: 'pinned' | 'instance_default' } | null;
       cached: boolean;
       forced: string[];
       latencyMs: number;

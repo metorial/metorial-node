@@ -3,6 +3,14 @@ import { mapObject } from '@metorial/util-resource-mapper/compact';
 export type DashboardInstanceProviderDeploymentsConfigsGetConfigSchemaOutput = {
   object: 'provider.capabilities.config.schema';
   schema: { type: 'json_schema'; schema: Record<string, any> } | null;
+  inheritance: {
+    id: string;
+    sources: {
+      from: 'credentials' | 'config';
+      fields: Record<string, string>;
+      requiredSourceFields: string[];
+    }[];
+  }[];
   visibility: 'plain' | 'encrypted';
   specificationId: string;
   providerId: string;
@@ -12,7 +20,17 @@ export type DashboardInstanceProviderDeploymentsConfigsGetConfigSchemaOutput = {
 
 export let mapDashboardInstanceProviderDeploymentsConfigsGetConfigSchemaOutput =
   /* @__PURE__ */ mapObject<DashboardInstanceProviderDeploymentsConfigsGetConfigSchemaOutput>(
-    ['specification_id', 'provider_id', 'created_at', 'updated_at'],
+    [
+      [
+        'inheritance',
+        0,
+        [2, [1, [['sources', 0, [2, [1, ['required_source_fields']]]]]]]
+      ],
+      'specification_id',
+      'provider_id',
+      'created_at',
+      'updated_at'
+    ],
     1
   );
 

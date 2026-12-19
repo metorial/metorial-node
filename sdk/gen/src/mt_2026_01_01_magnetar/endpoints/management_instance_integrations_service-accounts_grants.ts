@@ -1,0 +1,152 @@
+import {
+  BaseMetorialEndpoint,
+  MetorialEndpointManager
+} from '@metorial/util-endpoint';
+
+import {
+  mapDashboardInstanceIntegrationsServiceAccountsGrantsCreateBody,
+  mapDashboardInstanceIntegrationsServiceAccountsGrantsCreateOutput,
+  mapDashboardInstanceIntegrationsServiceAccountsGrantsDeleteOutput,
+  mapDashboardInstanceIntegrationsServiceAccountsGrantsListOutput,
+  mapDashboardInstanceIntegrationsServiceAccountsGrantsListQuery,
+  type DashboardInstanceIntegrationsServiceAccountsGrantsCreateBody,
+  type DashboardInstanceIntegrationsServiceAccountsGrantsCreateOutput,
+  type DashboardInstanceIntegrationsServiceAccountsGrantsDeleteOutput,
+  type DashboardInstanceIntegrationsServiceAccountsGrantsListOutput,
+  type DashboardInstanceIntegrationsServiceAccountsGrantsListQuery
+} from '../resources';
+
+/**
+ * @name Integration Service Accounts controller
+ * @description An integration service account is a shared set of credentials for an integration. Portal consumers it is available to can use it instead of connecting their own account.
+ *
+ * @see https://metorial.com/api
+ * @see https://metorial.com/docs
+ */
+export class MetorialManagementInstanceIntegrationsServiceAccountsGrantsEndpoint {
+  constructor(private readonly _manager: MetorialEndpointManager<any>) {}
+
+  // thin proxies so method bodies stay unchanged
+  private _get(request: any) {
+    return this._manager._get(request);
+  }
+  private _post(request: any) {
+    return this._manager._post(request);
+  }
+  private _put(request: any) {
+    return this._manager._put(request);
+  }
+  private _patch(request: any) {
+    return this._manager._patch(request);
+  }
+  private _delete(request: any) {
+    return this._manager._delete(request);
+  }
+
+  /**
+   * @name List service account grants
+   * @description Returns a paginated list of a service account’s grants.
+   *
+   * @param `instanceId` - string
+   * @param `integrationId` - string
+   * @param `serviceAccountId` - string
+   * @param `query` - DashboardInstanceIntegrationsServiceAccountsGrantsListQuery
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceIntegrationsServiceAccountsGrantsListOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  list(
+    instanceId: string,
+    integrationId: string,
+    serviceAccountId: string,
+    query?: DashboardInstanceIntegrationsServiceAccountsGrantsListQuery,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceIntegrationsServiceAccountsGrantsListOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/integrations/${encodeURIComponent(integrationId)}/service-accounts/${encodeURIComponent(serviceAccountId)}/grants`;
+
+    let request = {
+      path,
+
+      query: query
+        ? mapDashboardInstanceIntegrationsServiceAccountsGrantsListQuery.transformTo(
+            query
+          )
+        : undefined,
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._get(request).transform(
+      mapDashboardInstanceIntegrationsServiceAccountsGrantsListOutput
+    );
+  }
+
+  /**
+   * @name Create service account grant
+   * @description Grants a consumer group, or a single consumer, use of a service account. Granting the same target again returns the existing grant.
+   *
+   * @param `instanceId` - string
+   * @param `integrationId` - string
+   * @param `serviceAccountId` - string
+   * @param `body` - DashboardInstanceIntegrationsServiceAccountsGrantsCreateBody
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceIntegrationsServiceAccountsGrantsCreateOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  create(
+    instanceId: string,
+    integrationId: string,
+    serviceAccountId: string,
+    body: DashboardInstanceIntegrationsServiceAccountsGrantsCreateBody,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceIntegrationsServiceAccountsGrantsCreateOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/integrations/${encodeURIComponent(integrationId)}/service-accounts/${encodeURIComponent(serviceAccountId)}/grants`;
+
+    let request = {
+      path,
+      body: mapDashboardInstanceIntegrationsServiceAccountsGrantsCreateBody.transformTo(
+        body
+      ),
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceIntegrationsServiceAccountsGrantsCreateOutput
+    );
+  }
+
+  /**
+   * @name Delete service account grant
+   * @description Deletes a grant. Consumers that only had the service account through it lose access to it.
+   *
+   * @param `instanceId` - string
+   * @param `integrationId` - string
+   * @param `serviceAccountId` - string
+   * @param `grantId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceIntegrationsServiceAccountsGrantsDeleteOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  delete(
+    instanceId: string,
+    integrationId: string,
+    serviceAccountId: string,
+    grantId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceIntegrationsServiceAccountsGrantsDeleteOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/integrations/${encodeURIComponent(integrationId)}/service-accounts/${encodeURIComponent(serviceAccountId)}/grants/${encodeURIComponent(grantId)}`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._delete(request).transform(
+      mapDashboardInstanceIntegrationsServiceAccountsGrantsDeleteOutput
+    );
+  }
+}
