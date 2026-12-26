@@ -10,6 +10,8 @@ export type DashboardInstanceProviderTemplatesListOutput = {
     description: string | null;
     metadata: Record<string, any>;
     integrationId: string | null;
+    integrationIds: string[];
+    allowPersonalConnections: boolean;
     createdAt: Date;
     updatedAt: Date;
   }[];
@@ -23,7 +25,19 @@ export type DashboardInstanceProviderTemplatesListOutput = {
 
 export let mapDashboardInstanceProviderTemplatesListOutput =
   /* @__PURE__ */ createMapper<DashboardInstanceProviderTemplatesListOutput>(
-    [7, [1, ['integration_id', 'created_at', 'updated_at']]],
+    [
+      7,
+      [
+        1,
+        [
+          'integration_id',
+          'integration_ids',
+          'allow_personal_connections',
+          'created_at',
+          'updated_at'
+        ]
+      ]
+    ],
     1
   );
 

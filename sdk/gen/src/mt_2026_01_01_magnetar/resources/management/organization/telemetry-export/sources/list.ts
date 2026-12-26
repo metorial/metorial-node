@@ -4,7 +4,7 @@ export type ManagementOrganizationTelemetryExportSourcesListOutput = {
   object: 'list';
   items: {
     object: 'organization.telemetry_export.source';
-    kind: 'audit_logs' | 'agent_tracking' | 'ai_gateway';
+    kind: 'audit_logs' | 'agent_tracking' | 'ai_gateway' | 'tool_calls';
     organizationId: string;
     name: string;
     description: string;
@@ -12,11 +12,28 @@ export type ManagementOrganizationTelemetryExportSourcesListOutput = {
     signals: ('log' | 'span' | 'metric')[];
     status: 'active' | 'inactive';
     filter: { projectIds: string[]; instanceIds: string[]; types: string[] };
+    options: {
+      includeToolName?: boolean | undefined;
+      includeInput?: boolean | undefined;
+      includeOutput?: boolean | undefined;
+      includeErrorDetails?: boolean | undefined;
+      includeContent?: boolean | undefined;
+      includeMetadata?: boolean | undefined;
+      includeCost?: boolean | undefined;
+      includeIdentity?: boolean | undefined;
+      includeSessionContext?: boolean | undefined;
+    } | null;
+    deliveryGuarantees: {
+      projectId: string;
+      projectName: string;
+      dataRetentionLevel: 'full' | 'intent_only' | 'none';
+      delivery: 'at_least_once' | 'at_most_once';
+    }[];
     destinationIds: string[];
     targets: {
       object: 'organization.telemetry_export.target';
       destinationId: string | null;
-      sourceKind: 'audit_logs' | 'agent_tracking' | 'ai_gateway';
+      sourceKind: 'audit_logs' | 'agent_tracking' | 'ai_gateway' | 'tool_calls';
       health: 'healthy' | 'failing' | 'paused';
       pendingBatchCount: number;
       deliveredRecordCount: number;
@@ -51,6 +68,29 @@ export let mapManagementOrganizationTelemetryExportSourcesListOutput =
         [
           'organization_id',
           ['filter', 0, [1, ['project_ids', 'instance_ids']]],
+          [
+            'options',
+            0,
+            [
+              1,
+              [
+                'include_tool_name',
+                'include_input',
+                'include_output',
+                'include_error_details',
+                'include_content',
+                'include_metadata',
+                'include_cost',
+                'include_identity',
+                'include_session_context'
+              ]
+            ]
+          ],
+          [
+            'delivery_guarantees',
+            1,
+            [2, [1, ['project_id', 'project_name', 'data_retention_level']]]
+          ],
           'destination_ids',
           [
             'targets',

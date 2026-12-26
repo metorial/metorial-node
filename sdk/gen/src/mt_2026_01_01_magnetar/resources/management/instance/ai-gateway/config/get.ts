@@ -7,6 +7,10 @@ export type ManagementInstanceAiGatewayConfigGetOutput = {
     contentLogging: { retentionDays: number };
     metorialModels: { enabled: boolean };
     fallbacks: { enabled: boolean };
+    claude: {
+      backgroundModel: string | null;
+      safeguardsReviewerModel: string | null;
+    };
   };
   planLimits: {
     metric: 'requests' | 'tokens' | 'metorial_spend_usd';
@@ -31,7 +35,15 @@ export let mapManagementInstanceAiGatewayConfigGetOutput =
         0,
         [
           1,
-          [['content_logging', 1, [1, ['retention_days']]], 'metorial_models']
+          [
+            ['content_logging', 1, [1, ['retention_days']]],
+            'metorial_models',
+            [
+              'claude',
+              0,
+              [1, ['background_model', 'safeguards_reviewer_model']]
+            ]
+          ]
         ]
       ],
       [

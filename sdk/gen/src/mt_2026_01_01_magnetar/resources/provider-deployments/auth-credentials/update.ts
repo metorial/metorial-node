@@ -13,6 +13,9 @@ export type ProviderDeploymentsAuthCredentialsUpdateOutput = {
   metadata: Record<string, any> | null;
   scopes: string[] | null;
   providerId: string;
+  providerAuthMethodId: string | null;
+  authMethodKey: string | null;
+  config: Record<string, any> | null;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -24,6 +27,8 @@ export let mapProviderDeploymentsAuthCredentialsUpdateOutput =
       'is_managed',
       'managed_by',
       'provider_id',
+      'provider_auth_method_id',
+      'auth_method_key',
       'created_at',
       'updated_at'
     ],
@@ -37,10 +42,12 @@ export type ProviderDeploymentsAuthCredentialsUpdateBody = {
   clientId?: string | undefined;
   clientSecret?: string | undefined;
   scopes?: string[] | undefined;
+  credentialsConfig?: Record<string, any> | undefined;
 };
 
 export let mapProviderDeploymentsAuthCredentialsUpdateBody =
   /* @__PURE__ */ mapObject<ProviderDeploymentsAuthCredentialsUpdateBody>([
     'client_id',
-    'client_secret'
+    'client_secret',
+    'credentials_config'
   ]);

@@ -7,6 +7,12 @@ export type AiGatewayProviderConnectionsCreateOutput = {
   description: string | null;
   priority: number;
   provider: { id: string; slug: string; name: string };
+  customProvider: {
+    id: string;
+    slug: string;
+    dialect:
+      'openai_chat_completions' | 'openai_responses' | 'anthropic_messages';
+  } | null;
   config: Record<string, string | number | boolean>;
   features: { zdr: boolean };
   pricingOverride: {
@@ -73,7 +79,9 @@ export type AiGatewayProviderConnectionsCreateOutput = {
     }[];
   } | null;
   credentialHint: string | null;
+  credentialMode: string | null;
   modelCount: number;
+  isDecisionDefault: boolean;
   status: 'pending' | 'valid' | 'invalid' | 'disabled';
   consecutiveFailures: number;
   lastCheck: {
@@ -91,6 +99,7 @@ export type AiGatewayProviderConnectionsCreateOutput = {
 export let mapAiGatewayProviderConnectionsCreateOutput =
   /* @__PURE__ */ mapObject<AiGatewayProviderConnectionsCreateOutput>(
     [
+      'custom_provider',
       [
         'pricing_override',
         1,
@@ -159,7 +168,9 @@ export let mapAiGatewayProviderConnectionsCreateOutput =
         ]
       ],
       'credential_hint',
+      'credential_mode',
       'model_count',
+      'is_decision_default',
       'consecutive_failures',
       ['last_check', 1, [1, ['checked_at']]],
       'last_valid_at',
@@ -173,10 +184,11 @@ export let mapAiGatewayProviderConnectionsCreateOutput =
 
 export type AiGatewayProviderConnectionsCreateBody = {
   provider: string;
+  connectionId?: string | undefined;
   name?: string | undefined;
   description?: string | null | undefined;
   priority?: number | undefined;
-  credentials: Record<string, string>;
+  credentials: Record<string, string | Record<string, string>>;
   config?: Record<string, string | number | boolean> | undefined;
   features?: { zdr?: boolean | undefined } | undefined;
   pricingOverride?:
@@ -265,6 +277,7 @@ export type AiGatewayProviderConnectionsCreateBody = {
 
 export let mapAiGatewayProviderConnectionsCreateBody =
   /* @__PURE__ */ mapObject<AiGatewayProviderConnectionsCreateBody>([
+    'connection_id',
     [
       'pricing_override',
       1,

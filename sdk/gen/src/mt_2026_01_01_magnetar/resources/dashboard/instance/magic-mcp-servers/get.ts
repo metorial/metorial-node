@@ -3,14 +3,16 @@ import { mapObject } from '@metorial/util-resource-mapper/compact';
 export type DashboardInstanceMagicMcpServersGetOutput = {
   object: 'magic_mcp.server';
   id: string;
-  status: 'active' | 'archived' | 'deleted';
+  status: 'active' | 'disabled' | 'archived' | 'deleted';
   source: 'manual' | 'consumer_provider_template' | 'explorer';
   providerManagementMode:
     | 'manual'
     | 'inherited_from_provider_template'
     | 'inherited_from_integration';
   endpoints: { id: string; alias: string; url: string }[];
+  connectorId: string | null;
   providerTemplateId: string | null;
+  integrationId: string | null;
   providers: {
     object: 'magic_mcp.server.provider';
     id: string;
@@ -69,6 +71,18 @@ export type DashboardInstanceMagicMcpServersGetOutput = {
       capabilities: Record<string, any>;
       inputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
       outputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
+      credentialsSchema: {
+        type: 'json_schema';
+        schema: Record<string, any>;
+      } | null;
+      inputInheritance: {
+        id: string;
+        sources: {
+          from: 'credentials' | 'config';
+          fields: Record<string, string>;
+          requiredSourceFields: string[];
+        }[];
+      }[];
       scopes:
         | {
             object: 'provider.capabilities.auth_method.scope';
@@ -97,6 +111,9 @@ export type DashboardInstanceMagicMcpServersGetOutput = {
       metadata: Record<string, any> | null;
       scopes: string[] | null;
       providerId: string;
+      providerAuthMethodId: string | null;
+      authMethodKey: string | null;
+      config: Record<string, any> | null;
       createdAt: Date;
       updatedAt: Date;
     } | null;
@@ -151,7 +168,9 @@ export let mapDashboardInstanceMagicMcpServersGetOutput =
   /* @__PURE__ */ mapObject<DashboardInstanceMagicMcpServersGetOutput>(
     [
       'provider_management_mode',
+      'connector_id',
       'provider_template_id',
+      'integration_id',
       [
         'providers',
         0,
@@ -177,6 +196,18 @@ export let mapDashboardInstanceMagicMcpServersGetOutput =
                   [
                     'input_schema',
                     'output_schema',
+                    'credentials_schema',
+                    [
+                      'input_inheritance',
+                      1,
+                      [
+                        2,
+                        [
+                          1,
+                          [['sources', 0, [2, [1, ['required_source_fields']]]]]
+                        ]
+                      ]
+                    ],
                     'provider_id',
                     'provider_specification_id',
                     'created_at',
@@ -194,6 +225,8 @@ export let mapDashboardInstanceMagicMcpServersGetOutput =
                     'is_managed',
                     'managed_by',
                     'provider_id',
+                    'provider_auth_method_id',
+                    'auth_method_key',
                     'created_at',
                     'updated_at'
                   ]

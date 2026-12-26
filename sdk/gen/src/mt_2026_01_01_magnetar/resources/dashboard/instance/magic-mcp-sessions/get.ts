@@ -6,14 +6,16 @@ export type DashboardInstanceMagicMcpSessionsGetOutput = {
   magicMcpServer: {
     object: 'magic_mcp.server';
     id: string;
-    status: 'active' | 'archived' | 'deleted';
+    status: 'active' | 'disabled' | 'archived' | 'deleted';
     source: 'manual' | 'consumer_provider_template' | 'explorer';
     providerManagementMode:
       | 'manual'
       | 'inherited_from_provider_template'
       | 'inherited_from_integration';
     endpoints: { id: string; alias: string; url: string }[];
+    connectorId: string | null;
     providerTemplateId: string | null;
+    integrationId: string | null;
     providers: {
       object: 'magic_mcp.server.provider';
       id: string;
@@ -78,6 +80,18 @@ export type DashboardInstanceMagicMcpSessionsGetOutput = {
           type: 'json_schema';
           schema: Record<string, any>;
         } | null;
+        credentialsSchema: {
+          type: 'json_schema';
+          schema: Record<string, any>;
+        } | null;
+        inputInheritance: {
+          id: string;
+          sources: {
+            from: 'credentials' | 'config';
+            fields: Record<string, string>;
+            requiredSourceFields: string[];
+          }[];
+        }[];
         scopes:
           | {
               object: 'provider.capabilities.auth_method.scope';
@@ -106,6 +120,9 @@ export type DashboardInstanceMagicMcpSessionsGetOutput = {
         metadata: Record<string, any> | null;
         scopes: string[] | null;
         providerId: string;
+        providerAuthMethodId: string | null;
+        authMethodKey: string | null;
+        config: Record<string, any> | null;
         createdAt: Date;
         updatedAt: Date;
       } | null;
@@ -165,14 +182,21 @@ export type DashboardInstanceMagicMcpSessionsGetOutput = {
     members: {
       object: 'magic_mcp.endpoint.member';
       id: string;
-      type: 'magic_mcp_server';
+      type: 'magic_mcp_server' | 'connection_account';
       magicMcpServer: {
         object: 'magic_mcp.server#preview';
         id: string;
-        status: 'active' | 'archived' | 'deleted';
+        status: 'active' | 'disabled' | 'archived' | 'deleted';
         name: string | null;
         description: string | null;
-      };
+      } | null;
+      connectionAccount: {
+        object: 'consumer.connection.account#preview';
+        id: string;
+        type: 'personal' | 'service_account';
+        status: 'active' | 'needs_reauth' | 'archived';
+        label: string | null;
+      } | null;
       toolFilters:
         | (
             | { type: 'tool_keys'; keys: string[] }
@@ -197,7 +221,7 @@ export type DashboardInstanceMagicMcpSessionsGetOutput = {
     servers: ({
       object: 'magic_mcp.server#preview';
       id: string;
-      status: 'active' | 'archived' | 'deleted';
+      status: 'active' | 'disabled' | 'archived' | 'deleted';
       name: string | null;
       description: string | null;
     } & {
@@ -266,7 +290,9 @@ export let mapDashboardInstanceMagicMcpSessionsGetOutput =
           1,
           [
             'provider_management_mode',
+            'connector_id',
             'provider_template_id',
+            'integration_id',
             [
               'providers',
               0,
@@ -304,6 +330,24 @@ export let mapDashboardInstanceMagicMcpSessionsGetOutput =
                         [
                           'input_schema',
                           'output_schema',
+                          'credentials_schema',
+                          [
+                            'input_inheritance',
+                            1,
+                            [
+                              2,
+                              [
+                                1,
+                                [
+                                  [
+                                    'sources',
+                                    0,
+                                    [2, [1, ['required_source_fields']]]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ],
                           'provider_id',
                           'provider_specification_id',
                           'created_at',
@@ -321,6 +365,8 @@ export let mapDashboardInstanceMagicMcpSessionsGetOutput =
                           'is_managed',
                           'managed_by',
                           'provider_id',
+                          'provider_auth_method_id',
+                          'auth_method_key',
                           'created_at',
                           'updated_at'
                         ]
@@ -391,7 +437,14 @@ export let mapDashboardInstanceMagicMcpSessionsGetOutput =
         [
           1,
           [
-            ['members', 0, [2, [1, ['magic_mcp_server', 'tool_filters']]]],
+            [
+              'members',
+              0,
+              [
+                2,
+                [1, ['magic_mcp_server', 'connection_account', 'tool_filters']]
+              ]
+            ],
             ['servers', 0, [2, [3, [[0, [1, ['tool_filters']]]]]]],
             'enable_skill_editing',
             'enable_skill_resources',

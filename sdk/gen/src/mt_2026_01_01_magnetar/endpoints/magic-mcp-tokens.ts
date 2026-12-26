@@ -231,7 +231,7 @@ export class MetorialMagicMcpTokensEndpoint {
 
   /**
    * @name Remove magic MCP groups from token
-   * @description Removes groups from a magic MCP token.
+   * @description Removes groups from a magic MCP token. The token must keep at least one group.
    *
    * @param `magicMcpTokenId` - string
    * @param `body` - DashboardInstanceMagicMcpTokensRemoveGroupsBody

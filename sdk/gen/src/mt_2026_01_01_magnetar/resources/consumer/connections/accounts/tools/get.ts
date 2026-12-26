@@ -1,0 +1,65 @@
+import { mapObject } from '@metorial/util-resource-mapper/compact';
+
+export type ConsumerConnectionsAccountsToolsGetOutput = {
+  object: 'consumer.connection.account.tools';
+  status: 'ready' | 'discovering' | 'failed' | 'unavailable';
+  isRefreshing: boolean;
+  discoveredAt: Date | null;
+  tools: {
+    object: 'provider.tool';
+    id: string;
+    type: 'tool' | 'prompt' | 'resource_template' | 'protocol_method';
+    key: string;
+    name: string;
+    description: string | null;
+    capabilities: Record<string, any>;
+    constraints: string[];
+    instructions: string[];
+    inputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
+    outputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
+    tags: { destructive: boolean | null; readOnly: boolean | null } | null;
+    toolCategoryKeys: string[];
+    specificationId: string;
+    providerId: string;
+    createdAt: Date;
+    updatedAt: Date;
+  }[];
+  toolCategories: {
+    object: 'provider.tool_category';
+    key: string;
+    name: string;
+    description: string | null;
+    imageUrl: string | null;
+    toolCount: number;
+  }[];
+};
+
+export let mapConsumerConnectionsAccountsToolsGetOutput =
+  /* @__PURE__ */ mapObject<ConsumerConnectionsAccountsToolsGetOutput>(
+    [
+      'is_refreshing',
+      'discovered_at',
+      [
+        'tools',
+        0,
+        [
+          2,
+          [
+            1,
+            [
+              'input_schema',
+              'output_schema',
+              ['tags', 0, [1, ['read_only']]],
+              'tool_category_keys',
+              'specification_id',
+              'provider_id',
+              'created_at',
+              'updated_at'
+            ]
+          ]
+        ]
+      ],
+      ['tool_categories', 1, [2, [1, ['image_url', 'tool_count']]]]
+    ],
+    1
+  );

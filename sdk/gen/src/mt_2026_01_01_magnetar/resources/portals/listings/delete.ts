@@ -7,6 +7,7 @@ export type PortalsListingsDeleteOutput = {
   description: string | null;
   readme: string | null;
   isDiscoverable: boolean;
+  integrationId: string | null;
   access:
     | {
         type: 'provider_template';
@@ -27,7 +28,7 @@ export type PortalsListingsDeleteOutput = {
         magicMcpServer: {
           object: 'magic_mcp.server#preview';
           id: string;
-          status: 'active' | 'archived' | 'deleted';
+          status: 'active' | 'disabled' | 'archived' | 'deleted';
           name: string | null;
           description: string | null;
         };
@@ -93,6 +94,7 @@ export let mapPortalsListingsDeleteOutput =
   /* @__PURE__ */ mapObject<PortalsListingsDeleteOutput>(
     [
       'is_discoverable',
+      'integration_id',
       [
         'access',
         0,

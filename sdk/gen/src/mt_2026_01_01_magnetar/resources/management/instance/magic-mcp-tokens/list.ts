@@ -12,7 +12,7 @@ export type ManagementInstanceMagicMcpTokensListOutput = {
     server: {
       object: 'magic_mcp.server#preview';
       id: string;
-      status: 'active' | 'archived' | 'deleted';
+      status: 'active' | 'disabled' | 'archived' | 'deleted';
       name: string | null;
       description: string | null;
     } | null;

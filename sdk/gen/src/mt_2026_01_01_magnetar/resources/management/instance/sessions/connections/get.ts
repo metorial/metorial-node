@@ -8,6 +8,8 @@ export type ManagementInstanceSessionsConnectionsGetOutput = {
   usage: {
     totalProductiveClientMessageCount: number;
     totalProductiveProviderMessageCount: number;
+    flowBlockedCallCount: number;
+    flowFlaggedCallCount: number;
   };
   mcp: {
     capabilities: Record<string, any>;
@@ -51,7 +53,9 @@ export let mapManagementInstanceSessionsConnectionsGetOutput =
           1,
           [
             'total_productive_client_message_count',
-            'total_productive_provider_message_count'
+            'total_productive_provider_message_count',
+            'flow_blocked_call_count',
+            'flow_flagged_call_count'
           ]
         ]
       ],

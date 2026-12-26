@@ -7,6 +7,12 @@ export type DashboardInstanceAiGatewayProviderConnectionsCheckOutput = {
   description: string | null;
   priority: number;
   provider: { id: string; slug: string; name: string };
+  customProvider: {
+    id: string;
+    slug: string;
+    dialect:
+      'openai_chat_completions' | 'openai_responses' | 'anthropic_messages';
+  } | null;
   config: Record<string, string | number | boolean>;
   features: { zdr: boolean };
   pricingOverride: {
@@ -73,7 +79,9 @@ export type DashboardInstanceAiGatewayProviderConnectionsCheckOutput = {
     }[];
   } | null;
   credentialHint: string | null;
+  credentialMode: string | null;
   modelCount: number;
+  isDecisionDefault: boolean;
   status: 'pending' | 'valid' | 'invalid' | 'disabled';
   consecutiveFailures: number;
   lastCheck: {
@@ -91,6 +99,7 @@ export type DashboardInstanceAiGatewayProviderConnectionsCheckOutput = {
 export let mapDashboardInstanceAiGatewayProviderConnectionsCheckOutput =
   /* @__PURE__ */ mapObject<DashboardInstanceAiGatewayProviderConnectionsCheckOutput>(
     [
+      'custom_provider',
       [
         'pricing_override',
         1,
@@ -159,7 +168,9 @@ export let mapDashboardInstanceAiGatewayProviderConnectionsCheckOutput =
         ]
       ],
       'credential_hint',
+      'credential_mode',
       'model_count',
+      'is_decision_default',
       'consecutive_failures',
       ['last_check', 1, [1, ['checked_at']]],
       'last_valid_at',

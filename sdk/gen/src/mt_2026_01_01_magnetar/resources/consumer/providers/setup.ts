@@ -368,9 +368,12 @@ export let mapConsumerProvidersSetupOutput =
 
 export type ConsumerProvidersSetupBody = {
   providerAuthMethodId?: string | undefined;
+  intent?: 'connect' | 'add_account' | 'reauth' | undefined;
+  providerId?: string | undefined;
 };
 
 export let mapConsumerProvidersSetupBody =
   /* @__PURE__ */ mapObject<ConsumerProvidersSetupBody>([
-    'provider_auth_method_id'
+    'provider_auth_method_id',
+    'provider_id'
   ]);

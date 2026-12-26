@@ -12,11 +12,18 @@ export type ManagementInstanceAgentsGetOutput = {
   actorId: string;
   createdAt: Date;
   updatedAt: Date;
+  lastConnectedAt: Date | null;
   archivedAt: Date | null;
 };
 
 export let mapManagementInstanceAgentsGetOutput =
   /* @__PURE__ */ mapObject<ManagementInstanceAgentsGetOutput>(
-    ['actor_id', 'created_at', 'updated_at', 'archived_at'],
+    [
+      'actor_id',
+      'created_at',
+      'updated_at',
+      'last_connected_at',
+      'archived_at'
+    ],
     1
   );

@@ -10,6 +10,7 @@ export type ConsumerConsumerInternalOauthClientsGetOutput = {
     'client_secret_basic' | 'client_secret_post' | 'none';
   portalId: string | null;
   consumerSurfaceId: string | null;
+  consumerClientId: string | null;
   skillPlugin: { id: string; name: string | null; slug: string | null } | null;
   magicMcpServerId: string | null;
   magicMcpEndpointId: string | null;
@@ -25,6 +26,7 @@ export let mapConsumerConsumerInternalOauthClientsGetOutput =
       'token_endpoint_auth_method',
       'portal_id',
       'consumer_surface_id',
+      'consumer_client_id',
       'skill_plugin',
       'magic_mcp_server_id',
       'magic_mcp_endpoint_id',

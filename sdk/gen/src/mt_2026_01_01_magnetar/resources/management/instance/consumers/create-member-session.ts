@@ -11,10 +11,11 @@ export let mapManagementInstanceConsumersCreateMemberSessionOutput =
   );
 
 export type ManagementInstanceConsumersCreateMemberSessionBody = {
+  connectorId?: string | undefined;
   integrationId?: string | undefined;
 };
 
 export let mapManagementInstanceConsumersCreateMemberSessionBody =
   /* @__PURE__ */ mapObject<ManagementInstanceConsumersCreateMemberSessionBody>(
-    ['integration_id']
+    ['connector_id', 'integration_id']
   );

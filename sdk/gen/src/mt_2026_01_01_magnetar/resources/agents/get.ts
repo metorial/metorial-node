@@ -12,10 +12,11 @@ export type AgentsGetOutput = {
   actorId: string;
   createdAt: Date;
   updatedAt: Date;
+  lastConnectedAt: Date | null;
   archivedAt: Date | null;
 };
 
 export let mapAgentsGetOutput = /* @__PURE__ */ mapObject<AgentsGetOutput>(
-  ['actor_id', 'created_at', 'updated_at', 'archived_at'],
+  ['actor_id', 'created_at', 'updated_at', 'last_connected_at', 'archived_at'],
   1
 );

@@ -5,7 +5,7 @@ export type AiGatewayVirtualModelsValidateOutput = {
   valid: boolean;
   errors: { path: string; message: string }[];
   warnings: {
-    code: 'slug_shadows_model' | 'model_unavailable';
+    code: 'slug_shadows_model' | 'model_unavailable' | 'decision_unavailable';
     message: string;
     path: string | null;
     model: string | null;

@@ -11,13 +11,25 @@ export type DashboardInstanceAiGatewayExportsCreateOutput = {
   filter: {
     tokenId: string[];
     consumerId: string[];
+    sessionId: string[];
+    conversationId: string[];
+    requestClass: (
+      | 'main'
+      | 'subagent'
+      | 'workflow'
+      | 'compaction'
+      | 'auxiliary'
+      | 'connection_check'
+      | 'title_generation'
+    )[];
+    unattributedBackground: boolean | null;
     model: string[];
     virtualModelId: string[];
     ruleId: string[];
     provider: string[];
     providerConnectionId: string[];
     status: ('succeeded' | 'failed' | 'cancelled' | 'rejected')[];
-    source: ('api' | 'playground')[];
+    source: ('api' | 'playground' | 'system')[];
   };
   groupBy:
     | 'model'
@@ -141,6 +153,10 @@ export let mapDashboardInstanceAiGatewayExportsCreateOutput =
           [
             'token_id',
             'consumer_id',
+            'session_id',
+            'conversation_id',
+            'request_class',
+            'unattributed_background',
             'virtual_model_id',
             'rule_id',
             'provider_connection_id'
@@ -262,6 +278,27 @@ export type DashboardInstanceAiGatewayExportsCreateBody = {
   to?: Date | undefined;
   tokenId?: string | string[] | undefined;
   consumerId?: string | string[] | undefined;
+  sessionId?: string | string[] | undefined;
+  conversationId?: string | string[] | undefined;
+  requestClass?:
+    | 'main'
+    | 'subagent'
+    | 'workflow'
+    | 'compaction'
+    | 'auxiliary'
+    | 'connection_check'
+    | 'title_generation'
+    | (
+        | 'main'
+        | 'subagent'
+        | 'workflow'
+        | 'compaction'
+        | 'auxiliary'
+        | 'connection_check'
+        | 'title_generation'
+      )[]
+    | undefined;
+  unattributedBackground?: boolean | undefined;
   model?: string | string[] | undefined;
   virtualModelId?: string | string[] | undefined;
   ruleId?: string | string[] | undefined;
@@ -300,6 +337,10 @@ export let mapDashboardInstanceAiGatewayExportsCreateBody =
     ['to', 0, 4],
     'token_id',
     'consumer_id',
+    'session_id',
+    'conversation_id',
+    'request_class',
+    'unattributed_background',
     'virtual_model_id',
     'rule_id',
     'provider_connection_id',

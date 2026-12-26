@@ -14,6 +14,7 @@ export type ManagementInstanceAgentsListOutput = {
     actorId: string;
     createdAt: Date;
     updatedAt: Date;
+    lastConnectedAt: Date | null;
     archivedAt: Date | null;
   }[];
   pagination: {
@@ -26,7 +27,19 @@ export type ManagementInstanceAgentsListOutput = {
 
 export let mapManagementInstanceAgentsListOutput =
   /* @__PURE__ */ createMapper<ManagementInstanceAgentsListOutput>(
-    [7, [1, ['actor_id', 'created_at', 'updated_at', 'archived_at']]],
+    [
+      7,
+      [
+        1,
+        [
+          'actor_id',
+          'created_at',
+          'updated_at',
+          'last_connected_at',
+          'archived_at'
+        ]
+      ]
+    ],
     1
   );
 
@@ -51,6 +64,9 @@ export type ManagementInstanceAgentsListQuery = {
     | ('mcp_client' | 'custom' | 'tool_call')[]
     | undefined;
   id?: string | string[] | undefined;
+  actorId?: string | string[] | undefined;
+  consumerId?: string | string[] | undefined;
+  consumerProfileId?: string | string[] | undefined;
   createdAt?: { gt?: Date | undefined; lt?: Date | undefined } | undefined;
   updatedAt?: { gt?: Date | undefined; lt?: Date | undefined } | undefined;
 };
@@ -64,6 +80,9 @@ export let mapManagementInstanceAgentsListQuery =
         [
           1,
           [
+            'actor_id',
+            'consumer_id',
+            'consumer_profile_id',
             ['created_at', 1, 5],
             ['updated_at', 1, 5]
           ]

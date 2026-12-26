@@ -21,6 +21,25 @@ export type DashboardInstanceAiGatewayInferenceLogsDeleteOutput = {
   dialect: 'openai_chat' | 'anthropic_messages' | 'open_responses';
   operation: 'generate' | 'stream' | 'embed' | 'count_tokens';
   requestId: string | null;
+  requestClass:
+    | 'main'
+    | 'subagent'
+    | 'workflow'
+    | 'compaction'
+    | 'auxiliary'
+    | 'connection_check'
+    | 'title_generation'
+    | null;
+  sessionId: string | null;
+  sessionSource: 'claude' | 'codex' | 'explicit' | null;
+  conversationId: string | null;
+  threadId: string | null;
+  turnId: string | null;
+  agentId: string | null;
+  parentAgentId: string | null;
+  parentThreadId: string | null;
+  parentTurnId: string | null;
+  rootTurnId: string | null;
   requestedModel: string;
   model: { id: string | null; slug: string; labSlug: string } | null;
   virtualModel: {
@@ -36,6 +55,7 @@ export type DashboardInstanceAiGatewayInferenceLogsDeleteOutput = {
     decision: {
       model: string;
       source: 'customer' | 'platform' | null;
+      connection: { id: string; scope: 'pinned' | 'instance_default' } | null;
       cached: boolean;
       forced: string[];
       latencyMs: number;
@@ -79,7 +99,46 @@ export type DashboardInstanceAiGatewayInferenceLogsDeleteOutput = {
     httpStatus: number | null;
     providerCode: string | null;
   } | null;
+  toolCalls: {
+    received: number;
+    delivered: number;
+    rejected: number;
+    rejectionReasons: (
+      | 'invalid_json'
+      | 'incomplete'
+      | 'truncated'
+      | 'undeclared_tool'
+      | 'disallowed_tool'
+      | 'schema_mismatch'
+      | 'invalid_patch'
+      | 'parallel_disabled'
+      | 'missing_required'
+      | 'unsupported_tool'
+    )[];
+    patchOutcomes: (
+      | 'merged'
+      | 'forwarded_invalid'
+      | 'forwarded_multiple'
+      | 'rejected_multiple'
+      | 'rejected_invalid'
+      | 'rejected_envelope'
+      | 'rejected_incomplete'
+    )[];
+  } | null;
+  clientToolResults: { reported: number; errors: number } | null;
+  safeguardReview: {
+    model: string;
+    requestId: string | null;
+    durationMs: number;
+    costUsd: number | null;
+    verdicts: {
+      toolUseId: string;
+      outcome: 'flagged' | 'not_flagged' | 'unavailable';
+    }[];
+  } | null;
+  safeguardParentId: string | null;
   usage: {
+    webSearchCalls: number;
     input: {
       total: number;
       noCache: number;
@@ -91,6 +150,7 @@ export type DashboardInstanceAiGatewayInferenceLogsDeleteOutput = {
     };
     output: { total: number; text: number; reasoning: number };
   } | null;
+  tokenChargeStatus: 'charged' | 'waived' | 'unknown' | null;
   cost: {
     totalUsd: number;
     customerUsd: number;
@@ -101,7 +161,12 @@ export type DashboardInstanceAiGatewayInferenceLogsDeleteOutput = {
     currency: 'USD';
     priced: boolean;
     unpricedComponents: (
-      'input' | 'cache_read' | 'cache_write' | 'output' | 'reasoning'
+      | 'input'
+      | 'cache_read'
+      | 'cache_write'
+      | 'output'
+      | 'reasoning'
+      | 'web_search'
     )[];
     totalUsd: number;
     components: {
@@ -110,6 +175,7 @@ export type DashboardInstanceAiGatewayInferenceLogsDeleteOutput = {
       cacheWrite: number;
       output: number;
       reasoning: number;
+      webSearch: number;
     };
     pricingSource: 'offering' | 'connection' | 'routing_rule';
   } | null;
@@ -119,6 +185,7 @@ export type DashboardInstanceAiGatewayInferenceLogsDeleteOutput = {
     ageMs: number;
     savedUsd: number;
     servedUsage: {
+      webSearchCalls: number;
       input: {
         total: number;
         noCache: number;
@@ -179,6 +246,17 @@ export let mapDashboardInstanceAiGatewayInferenceLogsDeleteOutput =
       'token_id',
       'actor_id',
       'request_id',
+      'request_class',
+      'session_id',
+      'session_source',
+      'conversation_id',
+      'thread_id',
+      'turn_id',
+      'agent_id',
+      'parent_agent_id',
+      'parent_thread_id',
+      'parent_turn_id',
+      'root_turn_id',
       'requested_model',
       ['model', 0, [1, ['lab_slug']]],
       [
@@ -221,12 +299,29 @@ export let mapDashboardInstanceAiGatewayInferenceLogsDeleteOutput =
       ],
       'finish_reason',
       ['error', 0, [1, ['http_status', 'provider_code']]],
+      ['tool_calls', 1, [1, ['rejection_reasons', 'patch_outcomes']]],
+      'client_tool_results',
+      [
+        'safeguard_review',
+        1,
+        [
+          1,
+          [
+            'request_id',
+            'duration_ms',
+            'cost_usd',
+            ['verdicts', 0, [2, [1, ['tool_use_id']]]]
+          ]
+        ]
+      ],
+      'safeguard_parent_id',
       [
         'usage',
         0,
         [
           1,
           [
+            'web_search_calls',
             [
               'input',
               0,
@@ -238,6 +333,7 @@ export let mapDashboardInstanceAiGatewayInferenceLogsDeleteOutput =
           ]
         ]
       ],
+      'token_charge_status',
       [
         'cost',
         0,
@@ -251,7 +347,7 @@ export let mapDashboardInstanceAiGatewayInferenceLogsDeleteOutput =
           [
             'unpriced_components',
             'total_usd',
-            ['components', 0, [1, ['cache_read', 'cache_write']]],
+            ['components', 0, [1, ['cache_read', 'cache_write', 'web_search']]],
             'pricing_source'
           ]
         ]
@@ -271,6 +367,7 @@ export let mapDashboardInstanceAiGatewayInferenceLogsDeleteOutput =
               [
                 1,
                 [
+                  'web_search_calls',
                   [
                     'input',
                     0,

@@ -1,0 +1,59 @@
+import { mapObject } from '@metorial/util-resource-mapper/compact';
+
+export type DashboardInstanceConnectorsUpdateOutput = {
+  object: 'connector';
+  id: string;
+  status: 'active' | 'archived' | 'deleted';
+  name: string;
+  description: string | null;
+  metadata: Record<string, any>;
+  integrationId: string | null;
+  integrations: {
+    object: 'connector.integration';
+    integrationId: string;
+    position: number;
+    name: string | null;
+  }[];
+  allowPersonalConnections: boolean;
+  personalConnectionAvailability: 'everyone' | 'granted' | 'disabled';
+  flow: {
+    object: 'connector.flow#preview';
+    id: string | null;
+    mode: 'basic' | 'custom';
+    currentVersionId: string | null;
+    hasUnpublishedChanges: boolean;
+  };
+  createdAt: Date;
+  updatedAt: Date;
+  archivedAt: Date | null;
+};
+
+export let mapDashboardInstanceConnectorsUpdateOutput =
+  /* @__PURE__ */ mapObject<DashboardInstanceConnectorsUpdateOutput>(
+    [
+      'integration_id',
+      ['integrations', 0, [2, [1, ['integration_id']]]],
+      'allow_personal_connections',
+      'personal_connection_availability',
+      ['flow', 0, [1, ['current_version_id', 'has_unpublished_changes']]],
+      'created_at',
+      'updated_at',
+      'archived_at'
+    ],
+    1
+  );
+
+export type DashboardInstanceConnectorsUpdateBody = {
+  name?: string | undefined;
+  description?: string | undefined;
+  metadata?: Record<string, any> | undefined;
+  allowPersonalConnections?: boolean | undefined;
+  personalConnectionAvailability?:
+    'everyone' | 'granted' | 'disabled' | undefined;
+};
+
+export let mapDashboardInstanceConnectorsUpdateBody =
+  /* @__PURE__ */ mapObject<DashboardInstanceConnectorsUpdateBody>([
+    'allow_personal_connections',
+    'personal_connection_availability'
+  ]);

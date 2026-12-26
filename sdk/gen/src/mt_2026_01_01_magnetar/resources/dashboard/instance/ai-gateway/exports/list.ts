@@ -13,13 +13,25 @@ export type DashboardInstanceAiGatewayExportsListOutput = {
     filter: {
       tokenId: string[];
       consumerId: string[];
+      sessionId: string[];
+      conversationId: string[];
+      requestClass: (
+        | 'main'
+        | 'subagent'
+        | 'workflow'
+        | 'compaction'
+        | 'auxiliary'
+        | 'connection_check'
+        | 'title_generation'
+      )[];
+      unattributedBackground: boolean | null;
       model: string[];
       virtualModelId: string[];
       ruleId: string[];
       provider: string[];
       providerConnectionId: string[];
       status: ('succeeded' | 'failed' | 'cancelled' | 'rejected')[];
-      source: ('api' | 'playground')[];
+      source: ('api' | 'playground' | 'system')[];
     };
     groupBy:
       | 'model'
@@ -154,6 +166,10 @@ export let mapDashboardInstanceAiGatewayExportsListOutput =
               [
                 'token_id',
                 'consumer_id',
+                'session_id',
+                'conversation_id',
+                'request_class',
+                'unattributed_background',
                 'virtual_model_id',
                 'rule_id',
                 'provider_connection_id'
