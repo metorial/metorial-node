@@ -270,16 +270,12 @@ export type CustomProvidersVersionsCreateBody = {
           encoding?: 'utf-8' | 'base64' | undefined;
         }[];
         env: Record<string, string>;
-        runtime:
-          | { identifier: 'nodejs'; version: '24.x' | '22.x' }
-          | { identifier: 'python'; version: '3.14' | '3.13' | '3.12' };
+        runtime: { identifier: 'nodejs'; version: '24.x' | '22.x' };
       }
     | {
         type: 'function';
         env: Record<string, string>;
-        runtime:
-          | { identifier: 'nodejs'; version: '24.x' | '22.x' }
-          | { identifier: 'python'; version: '3.14' | '3.13' | '3.12' };
+        runtime: { identifier: 'nodejs'; version: '24.x' | '22.x' };
         repository:
           | { repositoryId: string; branch: string; path?: string | undefined }
           | {

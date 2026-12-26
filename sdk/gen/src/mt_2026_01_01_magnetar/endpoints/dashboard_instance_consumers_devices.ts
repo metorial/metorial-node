@@ -4,19 +4,25 @@ import {
 } from '@metorial/util-endpoint';
 
 import {
+  mapDashboardInstanceConsumersDevicesAssignBody,
+  mapDashboardInstanceConsumersDevicesAssignOutput,
   mapDashboardInstanceConsumersDevicesGetOutput,
   mapDashboardInstanceConsumersDevicesListOutput,
   mapDashboardInstanceConsumersDevicesListQuery,
   mapDashboardInstanceConsumersDevicesRevokeOutput,
+  mapDashboardInstanceConsumersDevicesUnassignOutput,
+  type DashboardInstanceConsumersDevicesAssignBody,
+  type DashboardInstanceConsumersDevicesAssignOutput,
   type DashboardInstanceConsumersDevicesGetOutput,
   type DashboardInstanceConsumersDevicesListOutput,
   type DashboardInstanceConsumersDevicesListQuery,
-  type DashboardInstanceConsumersDevicesRevokeOutput
+  type DashboardInstanceConsumersDevicesRevokeOutput,
+  type DashboardInstanceConsumersDevicesUnassignOutput
 } from '../resources';
 
 /**
  * @name Consumer Devices controller
- * @description A consumer device is a Metorial Desktop installation a consumer has enrolled. Revoking a device signs it out and removes its access.
+ * @description A consumer device is a Metorial Desktop installation a consumer has enrolled, or one an enrollment token installed that waits as `pending` for a person to sign in. Revoking a device signs it out and removes its access.
  *
  * @see https://metorial.com/api
  * @see https://metorial.com/docs
@@ -99,6 +105,67 @@ export class MetorialDashboardInstanceConsumersDevicesEndpoint {
 
     return this._get(request).transform(
       mapDashboardInstanceConsumersDevicesGetOutput
+    );
+  }
+
+  /**
+   * @name Assign consumer device
+   * @description Assigns a `pending` device to a consumer profile. The device stays `pending` until a person signs in on it; only the assigned person can then take it over. Returns 412 for a device that is not `pending`.
+   *
+   * @param `instanceId` - string
+   * @param `consumerDeviceId` - string
+   * @param `body` - DashboardInstanceConsumersDevicesAssignBody
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceConsumersDevicesAssignOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  assign(
+    instanceId: string,
+    consumerDeviceId: string,
+    body: DashboardInstanceConsumersDevicesAssignBody,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceConsumersDevicesAssignOutput> {
+    let path = `dashboard/instances/${encodeURIComponent(instanceId)}/consumer-devices/${encodeURIComponent(consumerDeviceId)}/assign`;
+
+    let request = {
+      path,
+      body: mapDashboardInstanceConsumersDevicesAssignBody.transformTo(body),
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceConsumersDevicesAssignOutput
+    );
+  }
+
+  /**
+   * @name Unassign consumer device
+   * @description Clears the person a `pending` device was assigned to, so anyone who signs in on it takes it over. Returns 412 for a device that is not `pending`.
+   *
+   * @param `instanceId` - string
+   * @param `consumerDeviceId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceConsumersDevicesUnassignOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  unassign(
+    instanceId: string,
+    consumerDeviceId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceConsumersDevicesUnassignOutput> {
+    let path = `dashboard/instances/${encodeURIComponent(instanceId)}/consumer-devices/${encodeURIComponent(consumerDeviceId)}/unassign`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceConsumersDevicesUnassignOutput
     );
   }
 

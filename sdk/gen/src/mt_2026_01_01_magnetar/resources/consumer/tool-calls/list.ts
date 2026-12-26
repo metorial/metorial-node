@@ -54,6 +54,7 @@ export type ConsumerToolCallsListOutput = {
     tool: {
       object: 'provider.tool';
       id: string;
+      type: 'tool' | 'prompt' | 'resource_template' | 'protocol_method';
       key: string;
       name: string;
       description: string | null;
@@ -196,8 +197,15 @@ export type ConsumerToolCallsListQuery = {
 } & {
   agentId?: string | undefined;
   toolId?: string | undefined;
+  connectorId?: string | string[] | undefined;
   providerIds?: string | string[] | undefined;
   connectionId?: string | undefined;
+  status?:
+    | 'waiting_for_response'
+    | 'failed'
+    | 'succeeded'
+    | ('waiting_for_response' | 'failed' | 'succeeded')[]
+    | undefined;
   createdAt?: { gt?: Date | undefined; lt?: Date | undefined } | undefined;
 };
 
@@ -212,6 +220,7 @@ export let mapConsumerToolCallsListQuery =
           [
             'agent_id',
             'tool_id',
+            'connector_id',
             'provider_ids',
             'connection_id',
             ['created_at', 1, 5]

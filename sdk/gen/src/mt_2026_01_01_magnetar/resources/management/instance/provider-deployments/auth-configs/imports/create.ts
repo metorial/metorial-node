@@ -65,6 +65,9 @@ export type ManagementInstanceProviderDeploymentsAuthConfigsImportsCreateOutput 
         metadata: Record<string, any> | null;
         scopes: string[] | null;
         providerId: string;
+        providerAuthMethodId: string | null;
+        authMethodKey: string | null;
+        config: Record<string, any> | null;
         createdAt: Date;
         updatedAt: Date;
       } | null;
@@ -84,6 +87,18 @@ export type ManagementInstanceProviderDeploymentsAuthConfigsImportsCreateOutput 
           type: 'json_schema';
           schema: Record<string, any>;
         } | null;
+        credentialsSchema: {
+          type: 'json_schema';
+          schema: Record<string, any>;
+        } | null;
+        inputInheritance: {
+          id: string;
+          sources: {
+            from: 'credentials' | 'config';
+            fields: Record<string, string>;
+            requiredSourceFields: string[];
+          }[];
+        }[];
         scopes:
           | {
               object: 'provider.capabilities.auth_method.scope';
@@ -154,6 +169,8 @@ export let mapManagementInstanceProviderDeploymentsAuthConfigsImportsCreateOutpu
                   'is_managed',
                   'managed_by',
                   'provider_id',
+                  'provider_auth_method_id',
+                  'auth_method_key',
                   'created_at',
                   'updated_at'
                 ]
@@ -167,6 +184,18 @@ export let mapManagementInstanceProviderDeploymentsAuthConfigsImportsCreateOutpu
                 [
                   'input_schema',
                   'output_schema',
+                  'credentials_schema',
+                  [
+                    'input_inheritance',
+                    1,
+                    [
+                      2,
+                      [
+                        1,
+                        [['sources', 0, [2, [1, ['required_source_fields']]]]]
+                      ]
+                    ]
+                  ],
                   'provider_id',
                   'provider_specification_id',
                   'created_at',

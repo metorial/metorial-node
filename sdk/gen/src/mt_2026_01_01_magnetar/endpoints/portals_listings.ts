@@ -24,7 +24,7 @@ import {
 
 /**
  * @name Portal Listings controller
- * @description A portal listing is the shared catalog entry for one integration, skill, or skill set on a portal. Access rules decide which consumer groups see it.
+ * @description A portal listing is the shared catalog entry for one connector, server, skill, or skill set on a portal. Access rules decide which consumer groups see it.
  *
  * @see https://metorial.com/api
  * @see https://metorial.com/docs

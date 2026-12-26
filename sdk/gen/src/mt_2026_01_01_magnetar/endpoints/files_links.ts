@@ -47,7 +47,7 @@ export class MetorialFilesLinksEndpoint {
 
   /**
    * @name List file links
-   * @description Returns a paginated list of file links.
+   * @description Returns a paginated list of file links. Links to files written by exports are left out.
    *
    * @param `query` - DashboardInstanceFilesLinksListQuery
    * @param `opts` - { headers?: Record<string, string> }
@@ -77,7 +77,7 @@ export class MetorialFilesLinksEndpoint {
 
   /**
    * @name Get file link
-   * @description Retrieves a file link.
+   * @description Retrieves a file link. Links to files written by exports are not found here.
    *
    * @param `linkId` - string
    * @param `opts` - { headers?: Record<string, string> }
@@ -104,7 +104,7 @@ export class MetorialFilesLinksEndpoint {
 
   /**
    * @name Create file link
-   * @description Creates a link for a file.
+   * @description Creates a link for a file. Files written by exports cannot be linked here; create a download link through the export instead.
    *
    * @param `body` - DashboardInstanceFilesLinksCreateBody
    * @param `opts` - { headers?: Record<string, string> }

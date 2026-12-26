@@ -52,6 +52,7 @@ export type DashboardInstanceToolCallsGetOutput = {
   tool: {
     object: 'provider.tool';
     id: string;
+    type: 'tool' | 'prompt' | 'resource_template' | 'protocol_method';
     key: string;
     name: string;
     description: string | null;

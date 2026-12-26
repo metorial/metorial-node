@@ -80,63 +80,6 @@ export class MetorialProviderDeploymentsAuthConfigsImportsEndpoint {
   }
 
   /**
-   * @name Get provider auth import
-   * @description Retrieves a specific provider auth import by ID.
-   *
-   * @param `providerAuthImportId` - string
-   * @param `opts` - { headers?: Record<string, string> }
-   * @returns DashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput
-   * @see https://metorial.com/api
-   * @see https://metorial.com/docs
-   */
-  get(
-    providerAuthImportId: string,
-    opts?: { headers?: Record<string, string> }
-  ): Promise<DashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput> {
-    let path = `provider-auth-config-imports/${encodeURIComponent(providerAuthImportId)}`;
-
-    let request = {
-      path,
-
-      ...(opts?.headers ? { headers: opts.headers } : {})
-    } as any;
-
-    return this._get(request).transform(
-      mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput
-    );
-  }
-
-  /**
-   * @name Create provider auth import
-   * @description Imports existing authentication credentials into Metorial.
-   *
-   * @param `body` - DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody
-   * @param `opts` - { headers?: Record<string, string> }
-   * @returns DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput
-   * @see https://metorial.com/api
-   * @see https://metorial.com/docs
-   */
-  create(
-    body: DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody,
-    opts?: { headers?: Record<string, string> }
-  ): Promise<DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput> {
-    let path = 'provider-auth-config-imports';
-
-    let request = {
-      path,
-      body: mapDashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody.transformTo(
-        body
-      ),
-
-      ...(opts?.headers ? { headers: opts.headers } : {})
-    } as any;
-
-    return this._post(request).transform(
-      mapDashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput
-    );
-  }
-
-  /**
    * @name Get auth import schema
    * @description Retrieves the JSON Schema for importing authentication credentials.
    *
@@ -165,6 +108,63 @@ export class MetorialProviderDeploymentsAuthConfigsImportsEndpoint {
 
     return this._get(request).transform(
       mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput
+    );
+  }
+
+  /**
+   * @name Get provider auth import
+   * @description Retrieves a specific provider auth import by ID.
+   *
+   * @param `providerAuthImportId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  get(
+    providerAuthImportId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput> {
+    let path = `provider-auth-config-imports/${encodeURIComponent(providerAuthImportId)}`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._get(request).transform(
+      mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput
+    );
+  }
+
+  /**
+   * @name Create provider auth import
+   * @description Imports existing authentication credentials into Metorial. The project must explicitly enable auth config imports.
+   *
+   * @param `body` - DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  create(
+    body: DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput> {
+    let path = 'provider-auth-config-imports';
+
+    let request = {
+      path,
+      body: mapDashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody.transformTo(
+        body
+      ),
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput
     );
   }
 }

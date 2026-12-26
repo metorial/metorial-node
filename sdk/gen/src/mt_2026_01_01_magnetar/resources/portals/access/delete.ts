@@ -4,9 +4,11 @@ export type PortalsAccessDeleteOutput = {
   object: 'consumer.access';
   id: string;
   accessLevel: 'read' | 'write' | 'manage' | null;
+  origin: 'share' | 'audience';
   name: string;
   description: string | null;
   readme: string | null;
+  integrationId: string | null;
   listing: {
     id: string;
     name: string;
@@ -33,7 +35,7 @@ export type PortalsAccessDeleteOutput = {
         magicMcpServer: {
           object: 'magic_mcp.server#preview';
           id: string;
-          status: 'active' | 'archived' | 'deleted';
+          status: 'active' | 'disabled' | 'archived' | 'deleted';
           name: string | null;
           description: string | null;
         };
@@ -103,6 +105,7 @@ export let mapPortalsAccessDeleteOutput =
   /* @__PURE__ */ mapObject<PortalsAccessDeleteOutput>(
     [
       'access_level',
+      'integration_id',
       ['listing', 0, [1, ['is_discoverable']]],
       [
         'access',

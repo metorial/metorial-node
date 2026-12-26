@@ -120,7 +120,7 @@ export class MetorialDashboardInstanceSkillsFilesEndpoint {
 
   /**
    * @name Write skill file
-   * @description Creates or replaces the file at a path. Parent directories are created automatically.
+   * @description Creates or replaces the file at a path. Parent directories are created automatically. Consumers can only write files their portal's skill configuration allows.
    *
    * @param `instanceId` - string
    * @param `skillId` - string

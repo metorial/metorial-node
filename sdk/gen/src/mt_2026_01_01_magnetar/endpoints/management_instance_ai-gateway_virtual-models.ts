@@ -433,7 +433,7 @@ export class MetorialManagementInstanceAiGatewayVirtualModelsEndpoint {
 
   /**
    * @name Replay AI gateway virtual model requests
-   * @description Routes the virtual model's most recent logged requests again, through the current definition or a draft, and shows which would be routed differently. Only requests whose content was logged are replayed. Logged decision model answers are reused while the signals are unchanged; otherwise the decision model is called and billed.
+   * @description Routes the virtual model's most recent logged requests again, through the current definition or a draft, and shows which would be routed differently. Only requests whose content was logged are replayed. Logged decision model answers are reused while the signals are unchanged; otherwise the decision model is called and billed. Requires access to inference logs.
    *
    * @param `instanceId` - string
    * @param `virtualModelId` - string

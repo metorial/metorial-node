@@ -235,6 +235,27 @@ export type DashboardInstanceAiGatewayUsageBreakdownQuery = {
   to: Date;
   tokenId?: string | string[] | undefined;
   consumerId?: string | string[] | undefined;
+  sessionId?: string | string[] | undefined;
+  conversationId?: string | string[] | undefined;
+  requestClass?:
+    | 'main'
+    | 'subagent'
+    | 'workflow'
+    | 'compaction'
+    | 'auxiliary'
+    | 'connection_check'
+    | 'title_generation'
+    | (
+        | 'main'
+        | 'subagent'
+        | 'workflow'
+        | 'compaction'
+        | 'auxiliary'
+        | 'connection_check'
+        | 'title_generation'
+      )[]
+    | undefined;
+  unattributedBackground?: boolean | undefined;
   model?: string | string[] | undefined;
   virtualModelId?: string | string[] | undefined;
   ruleId?: string | string[] | undefined;
@@ -274,6 +295,10 @@ export let mapDashboardInstanceAiGatewayUsageBreakdownQuery =
     ['to', 0, 4],
     'token_id',
     'consumer_id',
+    'session_id',
+    'conversation_id',
+    'request_class',
+    'unattributed_background',
     'virtual_model_id',
     'rule_id',
     'provider_connection_id',
