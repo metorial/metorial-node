@@ -4,15 +4,12 @@ Fetch utilities for Metorial. Provides enhanced fetch functionality with automat
 
 ## Installation
 
-```bash
-npm install @metorial/fetch
-# or
-yarn add @metorial/fetch
-# or
-pnpm add @metorial/fetch
-# or
-bun add @metorial/fetch
-```
+| Package manager | Command |
+| --- | --- |
+| npm | `npm install @metorial/fetch` |
+| Yarn | `yarn add @metorial/fetch` |
+| pnpm | `pnpm add @metorial/fetch` |
+| Bun | `bun add @metorial/fetch` |
 
 ## Usage
 
@@ -21,14 +18,12 @@ bun add @metorial/fetch
 ```typescript
 import { createFetchWithRetry } from '@metorial/fetch';
 
-// Create a fetch function with retry capabilities
 let fetchWithRetry = createFetchWithRetry({
   retries: 3,
   baseDelayMs: 1000,
   timeoutMs: 5000
 });
 
-// Use it like regular fetch
 async function fetchUserData(userId: string) {
   try {
     let response = await fetchWithRetry(`https://api.example.com/users/${userId}`);
@@ -45,16 +40,14 @@ async function fetchUserData(userId: string) {
 ```typescript
 import { createFetchWithRetry } from '@metorial/fetch';
 
-// Configure with all options
 let fetchWithRetry = createFetchWithRetry({
-  retries: 5, // Maximum number of retry attempts
-  baseDelayMs: 2000, // Base delay between retries
-  timeoutMs: 10000, // Request timeout in milliseconds
-  backoffStrategy: 'exponential', // 'linear' or 'exponential'
-  respectRateLimitReset: true // Respect RateLimit-Reset headers
+  retries: 5,
+  baseDelayMs: 2000,
+  timeoutMs: 10000,
+  backoffStrategy: 'exponential',
+  respectRateLimitReset: true
 });
 
-// Use for API calls
 async function makeApiCall(endpoint: string, options?: RequestInit) {
   let response = await fetchWithRetry(endpoint, {
     method: 'POST',
@@ -79,31 +72,19 @@ async function makeApiCall(endpoint: string, options?: RequestInit) {
 ```typescript
 import { createFetchWithRetry } from '@metorial/fetch';
 
-// Configure to respect rate limits
 let fetchWithRetry = createFetchWithRetry({
   retries: 3,
-  respectRateLimitReset: true, // Automatically wait for rate limit reset
-  timeoutMs: 30000 // Longer timeout for rate-limited requests
+  respectRateLimitReset: true,
+  timeoutMs: 30000
 });
 
 async function fetchWithRateLimitHandling(url: string) {
-  try {
-    let response = await fetchWithRetry(url);
-
-    // Check rate limit headers
-    let remaining = response.headers.get('X-RateLimit-Remaining');
-    let reset = response.headers.get('X-RateLimit-Reset');
-
-    console.log(`Rate limit remaining: ${remaining}`);
-    console.log(`Rate limit resets at: ${reset}`);
-
-    return await response.json();
-  } catch (error) {
-    if (error.message.includes('429')) {
-      console.log('Rate limited - request will be retried automatically');
-    }
-    throw error;
+  let response = await fetchWithRetry(url);
+  if (response.status === 429) {
+    console.log('Still rate limited', response.headers.get('RateLimit-Reset'));
   }
+
+  return response;
 }
 ```
 
@@ -112,26 +93,21 @@ async function fetchWithRateLimitHandling(url: string) {
 ```typescript
 import { createFetchWithRetry } from '@metorial/fetch';
 
-// Linear backoff: 1s, 2s, 3s, 4s, 5s
 let linearFetch = createFetchWithRetry({
   retries: 5,
   baseDelayMs: 1000,
   backoffStrategy: 'linear'
 });
 
-// Exponential backoff: 1s, 2s, 4s, 8s, 16s
 let exponentialFetch = createFetchWithRetry({
   retries: 5,
   baseDelayMs: 1000,
   backoffStrategy: 'exponential'
 });
 
-// Use for different types of requests
 async function fetchData() {
-  // Use linear backoff for simple requests
   let simpleData = await linearFetch('https://api.example.com/simple');
 
-  // Use exponential backoff for complex requests
   let complexData = await exponentialFetch('https://api.example.com/complex');
 }
 ```
@@ -150,7 +126,6 @@ async function robustApiCall(url: string) {
   try {
     let response = await fetchWithRetry(url);
 
-    // Handle different response statuses
     if (response.status === 404) {
       throw new Error('Resource not found');
     }
@@ -165,10 +140,9 @@ async function robustApiCall(url: string) {
 
     return await response.json();
   } catch (error) {
-    // Handle different types of errors
     if (error.name === 'TypeError' && error.message.includes('fetch')) {
       console.error('Network error - check your connection');
-    } else if (error.message.includes('timeout')) {
+    } else if (error.message.includes('timed out')) {
       console.error('Request timed out');
     } else if (error.message.includes('429')) {
       console.error('Rate limited');
@@ -247,7 +221,6 @@ class ApiClient {
   }
 }
 
-// Usage
 let apiClient = new ApiClient('https://api.example.com', 'your-api-key');
 
 try {
@@ -270,7 +243,7 @@ Creates an enhanced fetch function with retry capabilities.
 
 **Options:**
 
-- `retries`: Maximum number of retry attempts (default: 5)
+- `retries` sets the maximum number of attempts, including the first. The default is 5. Set it to 0 or 1 to make a single attempt.
 - `baseDelayMs`: Base delay between retries in milliseconds (default: 1000)
 - `timeoutMs`: Request timeout in milliseconds (default: 10000)
 - `backoffStrategy`: Backoff strategy ('linear' | 'exponential', default: 'linear')
@@ -280,20 +253,16 @@ Creates an enhanced fetch function with retry capabilities.
 
 ### Retry Behavior
 
-- **Linear Backoff**: Delay increases linearly (baseDelay, baseDelay*2, baseDelay*3, ...)
-- **Exponential Backoff**: Delay increases exponentially (baseDelay, baseDelay*2, baseDelay*4, ...)
-- **Rate Limiting**: Automatically waits for rate limit reset when `respectRateLimitReset` is true
-- **Timeout**: Each request has a configurable timeout
-- **Error Handling**: Retries on network errors and non-2xx responses (except 400)
+Only bodyless GET, HEAD and OPTIONS requests are retried. Other requests run once, even on a timeout or HTTP 429. A server may already have committed a write when the connection fails.
+
+- Network errors, timeouts and HTTP 5xx responses (including Cloudflare 52x errors) can trigger another attempt. HTTP 501 and 505 are returned immediately.
+- The linear strategy waits `baseDelayMs` between attempts. Exponential backoff doubles that delay after each retry.
+- Each attempt has up to `timeoutMs`. The total budget, including waits, is `timeoutMs` multiplied by the maximum number of attempts.
+- A timeout aborts the pending fetch. Aborting the caller’s signal stops both pending requests and retry waits.
 
 ### Rate Limit Support
 
-The enhanced fetch function automatically handles rate limiting by:
-
-- Detecting 429 status codes
-- Reading `RateLimit-Reset` headers
-- Waiting for the specified reset time before retrying
-- Continuing with normal retry logic after rate limit reset
+With `respectRateLimitReset` enabled, HTTP 429 can trigger a retry after the number of seconds in `Retry-After`. If that header is absent, `RateLimit-Reset` can specify a delay in seconds or a Unix timestamp in seconds. If the delay is invalid, the wait would exhaust the budget, or no attempts remain, the function returns the 429 response.
 
 ## License
 
