@@ -52,9 +52,7 @@ export class MetorialMcpTransport implements Transport {
     this.abortController = new AbortController();
   }
 
-  async close(): Promise<void> {
-    // Transport is connectionless so no cleanup is necessary
-  }
+  async close(): Promise<void> {}
 
   async send(message: JSONRPCMessage | JSONRPCMessage[]): Promise<void> {
     try {
@@ -67,9 +65,10 @@ export class MetorialMcpTransport implements Transport {
         method: 'POST',
         headers,
         body: JSON.stringify(message),
-        signal: this.abortController?.signal
+        signal: this.requestInit?.signal ?? this.abortController?.signal
       };
 
+      init.signal?.throwIfAborted();
       let response = await (this.fetch ?? fetch)(this.url, init);
 
       let sessionId = response.headers.get('mcp-session-id');

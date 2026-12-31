@@ -61,25 +61,6 @@ let enforceStrictSchema = (schema: JsonSchema): JsonSchema => {
   return result as JsonSchema;
 };
 
-const MAX_RETRIES = 10;
-
-let runWithRetries = async <T>(
-  action: () => Promise<T>,
-  retries: number = MAX_RETRIES
-): Promise<T> => {
-  let err: Error | undefined;
-
-  for (let i = 0; i < retries; i++) {
-    try {
-      return await action();
-    } catch (error) {
-      err = error as Error;
-    }
-  }
-
-  throw err!;
-};
-
 export class MetorialMcpTool {
   #id: string;
   #name: string;
@@ -124,10 +105,7 @@ export class MetorialMcpTool {
 
   getParametersAs(
     as:
-      | 'json-schema'
-      | 'strict-json-schema'
-      | 'openapi-3.0.0'
-      | 'openapi-3.1.0' = 'json-schema'
+      'json-schema' | 'strict-json-schema' | 'openapi-3.0.0' | 'openapi-3.1.0' = 'json-schema'
   ) {
     if (as == 'json-schema') {
       return stripMetaKeywords(this.#parameters);
@@ -165,17 +143,10 @@ export class MetorialMcpTool {
         description: tool.description ?? null,
         parameters: tool.inputSchema
       },
-      async params =>
-        runWithRetries(async () => {
-          let client = await session.getClient();
-
-          let result = await client.callTool({
-            name: tool.name,
-            arguments: params
-          });
-
-          return result;
-        }, MAX_RETRIES)
+      async params => {
+        let client = await session.getClient();
+        return client.callTool({ name: tool.name, arguments: params });
+      }
     );
   }
 
@@ -208,18 +179,10 @@ export class MetorialMcpTool {
           additionalProperties: false
         }
       },
-      async params =>
-        runWithRetries(async () => {
-          let client = await session.getClient();
-
-          let finalUri = uri.expand(params);
-
-          let result = await client.readResource({
-            uri: finalUri
-          });
-
-          return result;
-        }, MAX_RETRIES)
+      async params => {
+        let client = await session.getClient();
+        return client.readResource({ uri: uri.expand(params) });
+      }
     );
   }
 
