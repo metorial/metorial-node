@@ -405,6 +405,21 @@
         "vitest": "^4.1.11",
       },
     },
+    "packages/iac": {
+      "name": "@metorial/iac",
+      "version": "0.1.0",
+      "bin": {
+        "metorial-iac": "dist/cli.js",
+      },
+      "dependencies": {
+        "jiti": "^2.6.1",
+      },
+      "devDependencies": {
+        "tsup": "^8.5.1",
+        "typescript": "^5.9.3",
+        "vitest": "^4.1.11",
+      },
+    },
     "packages/json-schema": {
       "name": "@metorial/json-schema",
       "version": "3.0.0",
@@ -775,6 +790,8 @@
     "@metorial/generated": ["@metorial/generated@workspace:sdk/gen"],
 
     "@metorial/google": ["@metorial/google@workspace:mcp/google"],
+
+    "@metorial/iac": ["@metorial/iac@workspace:packages/iac"],
 
     "@metorial/json-schema": ["@metorial/json-schema@workspace:packages/json-schema"],
 
@@ -1255,6 +1272,8 @@
     "isexe": ["isexe@2.0.0", "", {}, "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw=="],
 
     "jackspeak": ["jackspeak@3.4.3", "", { "dependencies": { "@isaacs/cliui": "^8.0.2" }, "optionalDependencies": { "@pkgjs/parseargs": "^0.11.0" } }, "sha512-OGlZQpz2yfahA/Rd1Y8Cd9SIEsqvXkLVoSw/cgwhnhFMDbsQFeZYoJJ7bIZBS9BcamUW96asq/npPWugM+RQBw=="],
+
+    "jiti": ["jiti@2.7.0", "", { "bin": { "jiti": "lib/jiti-cli.mjs" } }, "sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ=="],
 
     "jose": ["jose@6.2.12", "", {}, "sha512-9NiFmJEex0sy2Dk58j2UGBSHgUs2ypF9eZSu4L6vjOX3Dp96Sw1F3uL+H+D1sx02jZZdzUT0HgvCy59CuvXcWw=="],
 
