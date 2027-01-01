@@ -1,14 +1,10 @@
-name: 'Publish'
-
+name: Validate npm trusted publishing
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    tags: ['npm-oidc-test-20270101']
 
 jobs:
   publish:
-    name: 'Publish'
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -16,7 +12,6 @@ jobs:
       id-token: write
     env:
       NODE_OPTIONS: --max-old-space-size=6144
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -39,5 +34,56 @@ jobs:
       - name: Test
         run: bun run test
 
-      - name: Publish
-        run: bun run changeset publish
+      - name: Check manifests and publish only oidc-test prereleases
+        shell: bash
+        run: |
+          node <<'NODE'
+          let fs = require('node:fs');
+          let packages = [
+            ["mcp/ai-sdk", "@metorial/ai-sdk", "3.0.9", "3.0.10-oidc-test.0"],
+            ["mcp/anthropic", "@metorial/anthropic", "3.0.11", "3.0.12-oidc-test.0"],
+            ["mcp/deepseek", "@metorial/deepseek", "3.0.11", "3.0.12-oidc-test.0"],
+            ["mcp/google", "@metorial/google", "3.0.11", "3.0.12-oidc-test.0"],
+            ["mcp/langchain", "@metorial/langchain", "3.0.9", "3.0.10-oidc-test.0"],
+            ["mcp/mcp-session", "@metorial/mcp-session", "3.0.5", "3.0.6-oidc-test.0"],
+            ["mcp/mistral", "@metorial/mistral", "3.0.9", "3.0.10-oidc-test.0"],
+            ["mcp/openai-compatible", "@metorial/openai-compatible", "3.0.9", "3.0.10-oidc-test.0"],
+            ["mcp/openai", "@metorial/openai", "3.0.11", "3.0.12-oidc-test.0"],
+            ["mcp/togetherai", "@metorial/togetherai", "3.0.11", "3.0.12-oidc-test.0"],
+            ["mcp/xai", "@metorial/xai", "3.0.11", "3.0.12-oidc-test.0"],
+            ["packages/fetch", "@metorial/fetch", "3.0.0", "3.0.1-oidc-test.0"],
+            ["packages/iac", "@metorial/iac", "0.1.0", "0.1.1-oidc-test.0"],
+            ["packages/json-schema", "@metorial/json-schema", "3.0.0", "3.0.1-oidc-test.0"],
+            ["packages/mcp-sdk-utils", "@metorial/mcp-sdk-utils", "3.0.7", "3.0.8-oidc-test.0"],
+            ["packages/util-async-iterator", "@metorial/util-async-iterator", "3.0.0", "3.0.1-oidc-test.0"],
+            ["packages/util-endpoint", "@metorial/util-endpoint", "3.0.0", "3.0.1-oidc-test.0"],
+            ["packages/util-memo", "@metorial/util-memo", "3.0.0", "3.0.1-oidc-test.0"],
+            ["packages/util-react-fetch", "@metorial/util-react-fetch", "3.0.0", "3.0.1-oidc-test.0"],
+            ["packages/util-resource-mapper", "@metorial/util-resource-mapper", "3.2.0", "3.2.1-oidc-test.0"],
+            ["packages/util-resource", "@metorial/util-resource", "3.0.0", "3.0.1-oidc-test.0"],
+            ["packages/util-websocket", "@metorial/util-websocket", "3.0.0", "3.0.1-oidc-test.0"],
+            ["sdk/core", "@metorial/core", "3.3.1", "3.3.2-oidc-test.0"],
+            ["sdk/gen", "@metorial/generated", "3.3.1", "3.3.2-oidc-test.0"],
+            ["sdk/metorial", "metorial", "3.3.6", "3.3.7-oidc-test.0"],
+            ["sdk/sdk", "@metorial/sdk", "3.3.6", "3.3.7-oidc-test.0"],
+          ];
+          for (let [dir, name, latest, version] of packages) {
+            let file = dir + '/package.json';
+            let pkg = JSON.parse(fs.readFileSync(file));
+            if (pkg.private || pkg.name !== name || pkg.publishConfig?.tag ||
+                pkg.publishConfig?.registry || !version.endsWith('-oidc-test.0') ||
+                ![latest, version].includes(pkg.version)) throw Error(name);
+            pkg.version = version;
+            if (JSON.stringify(pkg).includes('workspace:')) throw Error(name);
+            fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + '\n');
+          }
+          fs.writeFileSync('publish-list.tsv', packages.map(row => row.join('\t') + '\n').join(''));
+          NODE
+          while IFS=$'\t' read -r dir name latest version; do
+            test "$(npm view "$name" dist-tags.latest)" = "$latest"
+            if [[ "$(npm view "$name" dist-tags.oidc-test)" == "$version" ]]; then
+              continue
+            fi
+            (cd "$dir" && npm publish --access public --tag oidc-test --provenance)
+            test "$(npm view "$name" dist-tags.latest)" = "$latest"
+          done < publish-list.tsv
