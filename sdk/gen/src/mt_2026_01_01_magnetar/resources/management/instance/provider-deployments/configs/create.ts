@@ -1,3 +1,4 @@
+import { withRecordValues } from '../../../../../recordValues';
 import {
   createMapper,
   mapObject
@@ -28,6 +29,12 @@ export type ManagementInstanceProviderDeploymentsConfigsCreateOutput = {
       };
   providerId: string;
   specificationId: string;
+  values: Record<string, any> | null;
+  inheritedFromCredentialsId: string | null;
+  inheritedFields: Record<
+    string,
+    { ruleId: string; source: 'credentials' | 'config'; sourceField: string }
+  > | null;
   deployment: {
     object: 'provider.deployment#preview';
     id: string;
@@ -79,13 +86,15 @@ export type ManagementInstanceProviderDeploymentsConfigsCreateOutput = {
   updatedAt: Date;
 };
 
-export let mapManagementInstanceProviderDeploymentsConfigsCreateOutput =
+let mapManagementInstanceProviderDeploymentsConfigsCreateOutputBase =
   /* @__PURE__ */ mapObject<ManagementInstanceProviderDeploymentsConfigsCreateOutput>(
     [
       'is_default',
       ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
       'provider_id',
       'specification_id',
+      'inherited_from_credentials_id',
+      'inherited_fields',
       [
         'deployment',
         0,
@@ -135,9 +144,17 @@ export let mapManagementInstanceProviderDeploymentsConfigsCreateOutput =
     1
   );
 
+export let mapManagementInstanceProviderDeploymentsConfigsCreateOutput =
+  /* @__PURE__ */ withRecordValues(
+    mapManagementInstanceProviderDeploymentsConfigsCreateOutputBase,
+    ['inheritedFields'],
+    /* @__PURE__ */ mapObject<unknown>(['rule_id', 'source_field'])
+  );
+
 export type ManagementInstanceProviderDeploymentsConfigsCreateBody = {
   providerId: string;
   providerDeploymentId?: string | undefined;
+  providerAuthCredentialsId?: string | undefined;
   name?: string | undefined;
   description?: string | undefined;
   metadata?: Record<string, any> | undefined;
@@ -176,6 +193,7 @@ export let mapManagementInstanceProviderDeploymentsConfigsCreateBody =
             [
               'provider_id',
               'provider_deployment_id',
+              'provider_auth_credentials_id',
               'tool_filters',
               'provider_config_vault_id'
             ]

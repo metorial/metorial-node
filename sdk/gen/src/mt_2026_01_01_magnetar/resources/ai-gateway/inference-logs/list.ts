@@ -23,6 +23,25 @@ export type AiGatewayInferenceLogsListOutput = {
     dialect: 'openai_chat' | 'anthropic_messages' | 'open_responses';
     operation: 'generate' | 'stream' | 'embed' | 'count_tokens';
     requestId: string | null;
+    requestClass:
+      | 'main'
+      | 'subagent'
+      | 'workflow'
+      | 'compaction'
+      | 'auxiliary'
+      | 'connection_check'
+      | 'title_generation'
+      | null;
+    sessionId: string | null;
+    sessionSource: 'claude' | 'codex' | 'explicit' | null;
+    conversationId: string | null;
+    threadId: string | null;
+    turnId: string | null;
+    agentId: string | null;
+    parentAgentId: string | null;
+    parentThreadId: string | null;
+    parentTurnId: string | null;
+    rootTurnId: string | null;
     requestedModel: string;
     model: { id: string | null; slug: string; labSlug: string } | null;
     virtualModel: {
@@ -31,6 +50,9 @@ export type AiGatewayInferenceLogsListOutput = {
       versionId: string;
       versionNumber: number;
       ruleId: string | null;
+      comparisonId: string | null;
+      evaluationScore: number | null;
+      estimatedCostUsd: number | null;
       reason: 'rule' | 'default' | 'sticky';
       trace: { ruleId: string; outcome: string; error: string | null }[];
       targets: string[];
@@ -38,6 +60,7 @@ export type AiGatewayInferenceLogsListOutput = {
       decision: {
         model: string;
         source: 'customer' | 'platform' | null;
+        connection: { id: string; scope: 'pinned' | 'instance_default' } | null;
         cached: boolean;
         forced: string[];
         latencyMs: number;
@@ -48,6 +71,20 @@ export type AiGatewayInferenceLogsListOutput = {
       } | null;
     } | null;
     metadata: Record<string, string>;
+    caseCode: string | null;
+    caseCodeInvalid: boolean;
+    feedback: {
+      reason:
+        | 'incorrect'
+        | 'ignored_instructions'
+        | 'incomplete'
+        | 'too_slow'
+        | 'other';
+      note: string | null;
+      createdAt: Date;
+      updatedAt: Date;
+    } | null;
+    costGroup: { id: string; name: string; costCenter: string | null } | null;
     route: {
       provider: string;
       connectionOwner: 'customer' | 'platform';
@@ -82,7 +119,46 @@ export type AiGatewayInferenceLogsListOutput = {
       httpStatus: number | null;
       providerCode: string | null;
     } | null;
+    toolCalls: {
+      received: number;
+      delivered: number;
+      rejected: number;
+      rejectionReasons: (
+        | 'invalid_json'
+        | 'incomplete'
+        | 'truncated'
+        | 'undeclared_tool'
+        | 'disallowed_tool'
+        | 'schema_mismatch'
+        | 'invalid_patch'
+        | 'parallel_disabled'
+        | 'missing_required'
+        | 'unsupported_tool'
+      )[];
+      patchOutcomes: (
+        | 'merged'
+        | 'forwarded_invalid'
+        | 'forwarded_multiple'
+        | 'rejected_multiple'
+        | 'rejected_invalid'
+        | 'rejected_envelope'
+        | 'rejected_incomplete'
+      )[];
+    } | null;
+    clientToolResults: { reported: number; errors: number } | null;
+    safeguardReview: {
+      model: string;
+      requestId: string | null;
+      durationMs: number;
+      costUsd: number | null;
+      verdicts: {
+        toolUseId: string;
+        outcome: 'flagged' | 'not_flagged' | 'unavailable';
+      }[];
+    } | null;
+    safeguardParentId: string | null;
     usage: {
+      webSearchCalls: number;
       input: {
         total: number;
         noCache: number;
@@ -94,17 +170,24 @@ export type AiGatewayInferenceLogsListOutput = {
       };
       output: { total: number; text: number; reasoning: number };
     } | null;
+    tokenChargeStatus: 'charged' | 'waived' | 'unknown' | null;
     cost: {
       totalUsd: number;
       customerUsd: number;
       metorialUsd: number;
       decisionUsd: number;
+      gatewayFeeUsd: number;
     };
     billedCost: {
       currency: 'USD';
       priced: boolean;
       unpricedComponents: (
-        'input' | 'cache_read' | 'cache_write' | 'output' | 'reasoning'
+        | 'input'
+        | 'cache_read'
+        | 'cache_write'
+        | 'output'
+        | 'reasoning'
+        | 'web_search'
       )[];
       totalUsd: number;
       components: {
@@ -113,6 +196,7 @@ export type AiGatewayInferenceLogsListOutput = {
         cacheWrite: number;
         output: number;
         reasoning: number;
+        webSearch: number;
       };
       pricingSource: 'offering' | 'connection' | 'routing_rule';
     } | null;
@@ -122,6 +206,7 @@ export type AiGatewayInferenceLogsListOutput = {
       ageMs: number;
       savedUsd: number;
       servedUsage: {
+        webSearchCalls: number;
         input: {
           total: number;
           noCache: number;
@@ -150,6 +235,7 @@ export type AiGatewayInferenceLogsListOutput = {
       kind: 'global' | 'shared' | 'custom';
       name: string | null;
       tier: 'token' | 'consumer' | 'group' | 'global';
+      groups: { id: string; name: string }[];
     }[];
     timing: {
       receivedAt: Date;
@@ -193,6 +279,17 @@ export let mapAiGatewayInferenceLogsListOutput =
           'token_id',
           'actor_id',
           'request_id',
+          'request_class',
+          'session_id',
+          'session_source',
+          'conversation_id',
+          'thread_id',
+          'turn_id',
+          'agent_id',
+          'parent_agent_id',
+          'parent_thread_id',
+          'parent_turn_id',
+          'root_turn_id',
           'requested_model',
           ['model', 0, [1, ['lab_slug']]],
           [
@@ -204,12 +301,19 @@ export let mapAiGatewayInferenceLogsListOutput =
                 'version_id',
                 'version_number',
                 'rule_id',
+                'comparison_id',
+                'evaluation_score',
+                'estimated_cost_usd',
                 ['trace', 0, [2, [1, ['rule_id']]]],
                 'skipped_targets',
                 ['decision', 0, [1, ['latency_ms', 'input_tokens', 'cost_usd']]]
               ]
             ]
           ],
+          'case_code',
+          'case_code_invalid',
+          ['feedback', 0, 8],
+          ['cost_group', 1, [1, ['cost_center']]],
           [
             'route',
             0,
@@ -235,12 +339,29 @@ export let mapAiGatewayInferenceLogsListOutput =
           ],
           'finish_reason',
           ['error', 0, [1, ['http_status', 'provider_code']]],
+          ['tool_calls', 1, [1, ['rejection_reasons', 'patch_outcomes']]],
+          'client_tool_results',
+          [
+            'safeguard_review',
+            1,
+            [
+              1,
+              [
+                'request_id',
+                'duration_ms',
+                'cost_usd',
+                ['verdicts', 0, [2, [1, ['tool_use_id']]]]
+              ]
+            ]
+          ],
+          'safeguard_parent_id',
           [
             'usage',
             0,
             [
               1,
               [
+                'web_search_calls',
                 [
                   'input',
                   0,
@@ -256,10 +377,20 @@ export let mapAiGatewayInferenceLogsListOutput =
               ]
             ]
           ],
+          'token_charge_status',
           [
             'cost',
             0,
-            [1, ['total_usd', 'customer_usd', 'metorial_usd', 'decision_usd']]
+            [
+              1,
+              [
+                'total_usd',
+                'customer_usd',
+                'metorial_usd',
+                'decision_usd',
+                'gateway_fee_usd'
+              ]
+            ]
           ],
           [
             'billed_cost',
@@ -269,7 +400,11 @@ export let mapAiGatewayInferenceLogsListOutput =
               [
                 'unpriced_components',
                 'total_usd',
-                ['components', 0, [1, ['cache_read', 'cache_write']]],
+                [
+                  'components',
+                  0,
+                  [1, ['cache_read', 'cache_write', 'web_search']]
+                ],
                 'pricing_source'
               ]
             ]
@@ -289,6 +424,7 @@ export let mapAiGatewayInferenceLogsListOutput =
                   [
                     1,
                     [
+                      'web_search_calls',
                       [
                         'input',
                         0,
@@ -350,6 +486,30 @@ export type AiGatewayInferenceLogsListQuery = {
 } & {
   tokenId?: string | string[] | undefined;
   consumerId?: string | string[] | undefined;
+  caseCode?: string | string[] | undefined;
+  consumerGroupId?: string | string[] | undefined;
+  costCenter?: string | string[] | undefined;
+  sessionId?: string | string[] | undefined;
+  conversationId?: string | string[] | undefined;
+  requestClass?:
+    | 'main'
+    | 'subagent'
+    | 'workflow'
+    | 'compaction'
+    | 'auxiliary'
+    | 'connection_check'
+    | 'title_generation'
+    | (
+        | 'main'
+        | 'subagent'
+        | 'workflow'
+        | 'compaction'
+        | 'auxiliary'
+        | 'connection_check'
+        | 'title_generation'
+      )[]
+    | undefined;
+  unattributedBackground?: boolean | undefined;
   model?: string | string[] | undefined;
   virtualModelId?: string | string[] | undefined;
   ruleId?: string | string[] | undefined;
@@ -364,6 +524,7 @@ export type AiGatewayInferenceLogsListQuery = {
     | undefined;
   source?: 'api' | 'playground' | ('api' | 'playground')[] | undefined;
   cacheHit?: boolean | undefined;
+  flagged?: boolean | undefined;
   guardrailCheck?: string | undefined;
   guardrailAction?: 'block' | 'redact' | 'flag' | undefined;
   id?: string | string[] | undefined;
@@ -383,6 +544,13 @@ export let mapAiGatewayInferenceLogsListQuery =
           [
             'token_id',
             'consumer_id',
+            'case_code',
+            'consumer_group_id',
+            'cost_center',
+            'session_id',
+            'conversation_id',
+            'request_class',
+            'unattributed_background',
             'virtual_model_id',
             'rule_id',
             'provider_connection_id',

@@ -238,7 +238,7 @@ export class MetorialDashboardInstanceAiGatewayVirtualModelsEndpoint {
 
   /**
    * @name Test AI gateway virtual model draft
-   * @description Routes a request through an unsaved definition and shows which rule and models it picks. Nothing is sent to a provider, but the decision model is called and billed when a rule reads signals.
+   * @description Shows which rule and models an unsaved definition selects without generating a response. Rules that need signals can trigger a paid decision call. Self-hosted calls use your configured cost estimate.
    *
    * @param `instanceId` - string
    * @param `body` - DashboardInstanceAiGatewayVirtualModelsTestDraftBody
@@ -302,7 +302,7 @@ export class MetorialDashboardInstanceAiGatewayVirtualModelsEndpoint {
 
   /**
    * @name Update AI gateway virtual model
-   * @description Updates the name, description or definition of a virtual model. A new definition becomes a new version and takes effect right away.
+   * @description Updates the name, description or definition of a virtual model. A new definition becomes a new version and takes effect right away. Fails with `model_comparison_required` when the instance requires comparisons and requests would move to a model that has not passed one.
    *
    * @param `instanceId` - string
    * @param `virtualModelId` - string
@@ -365,7 +365,7 @@ export class MetorialDashboardInstanceAiGatewayVirtualModelsEndpoint {
 
   /**
    * @name Roll back AI gateway virtual model
-   * @description Makes an earlier version current again without creating a new version. Later versions stay in the history.
+   * @description Makes an earlier version current again without creating a new version. Later versions stay in the history. A version with `comparison_missing` needs passing comparisons, or a new `bypass_reason`.
    *
    * @param `instanceId` - string
    * @param `virtualModelId` - string
@@ -399,7 +399,7 @@ export class MetorialDashboardInstanceAiGatewayVirtualModelsEndpoint {
 
   /**
    * @name Test AI gateway virtual model
-   * @description Routes a request through the virtual model and shows which rule and models it picks. Nothing is sent to a provider, but the decision model is called and billed when a rule reads signals.
+   * @description Shows which rule and models the virtual model selects without generating a response. Rules that need signals can trigger a paid decision call. Self-hosted calls use your configured cost estimate.
    *
    * @param `instanceId` - string
    * @param `virtualModelId` - string
@@ -433,7 +433,7 @@ export class MetorialDashboardInstanceAiGatewayVirtualModelsEndpoint {
 
   /**
    * @name Replay AI gateway virtual model requests
-   * @description Routes the virtual model's most recent logged requests again, through the current definition or a draft, and shows which would be routed differently. Only requests whose content was logged are replayed. Logged decision model answers are reused while the signals are unchanged; otherwise the decision model is called and billed.
+   * @description Previews live or draft rules on recent API generation requests with logged content. Uses instance permissions and a fixed draw, without simulating provider failover. Decision calls can incur charges. Self-hosted models run again whenever signals are needed. Requires inference log access.
    *
    * @param `instanceId` - string
    * @param `virtualModelId` - string

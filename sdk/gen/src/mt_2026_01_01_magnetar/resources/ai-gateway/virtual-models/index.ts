@@ -1,4 +1,5 @@
 export * from './apply-template';
+export * from './comparisons';
 export * from './create-from-template';
 export * from './create';
 export * from './delete';

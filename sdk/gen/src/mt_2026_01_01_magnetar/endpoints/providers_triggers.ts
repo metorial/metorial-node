@@ -50,7 +50,7 @@ export class MetorialProvidersTriggersEndpoint {
    * @see https://metorial.com/docs
    */
   list(
-    query?: ManagementInstanceProvidersTriggersListQuery,
+    query: ManagementInstanceProvidersTriggersListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<ManagementInstanceProvidersTriggersListOutput> {
     let path = 'provider-triggers';

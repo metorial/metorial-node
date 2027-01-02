@@ -54,7 +54,7 @@ export class MetorialDashboardInstanceAiGatewayUsageEndpoint {
    */
   breakdown(
     instanceId: string,
-    query?: DashboardInstanceAiGatewayUsageBreakdownQuery,
+    query: DashboardInstanceAiGatewayUsageBreakdownQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayUsageBreakdownOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/ai-gateway/usage/breakdown`;
@@ -86,7 +86,7 @@ export class MetorialDashboardInstanceAiGatewayUsageEndpoint {
    */
   timeline(
     instanceId: string,
-    query?: DashboardInstanceAiGatewayUsageTimelineQuery,
+    query: DashboardInstanceAiGatewayUsageTimelineQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayUsageTimelineOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/ai-gateway/usage/timeline`;

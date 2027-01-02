@@ -7,9 +7,35 @@ export type CustomProvidersListOutput = {
     id: string;
     status: 'active' | 'archived' | 'deleted';
     type: 'function' | 'container' | 'remote';
+    latestVersionStatus:
+      | 'queued'
+      | 'deploying'
+      | 'deployment_succeeded'
+      | 'deployment_failed'
+      | null;
     name: string;
     description: string | null;
     metadata: Record<string, any> | null;
+    imageUrl: string;
+    readme: string | null;
+    categories: {
+      object: 'provider.listing_category';
+      id: string;
+      name: string;
+      description: string;
+      slug: string;
+      createdAt: Date;
+      updatedAt: Date;
+    }[];
+    groups: {
+      object: 'provider.listing_group';
+      id: string;
+      name: string;
+      description: string | null;
+      slug: string;
+      createdAt: Date;
+      updatedAt: Date;
+    }[];
     draft: {
       object:
         | 'custom_provider.draft#function'
@@ -28,8 +54,10 @@ export type CustomProvidersListOutput = {
             object: 'custom_provider.draft.remote';
             url: string;
             transport: 'sse' | 'streamable_http' | 'stateless';
+            oauthConfig: Record<string, any> | null;
           }
         | undefined;
+      runtime?: { identifier: string; version: string } | undefined;
       config: {
         object: 'custom_provider.draft.config';
         schema: { type: 'json_schema'; schema: Record<string, any> };
@@ -109,6 +137,10 @@ export let mapCustomProvidersListOutput =
       [
         1,
         [
+          'latest_version_status',
+          'image_url',
+          ['categories', 0, [2, 8]],
+          ['groups', 0, [2, 8]],
           [
             'draft',
             0,
@@ -127,7 +159,7 @@ export let mapCustomProvidersListOutput =
                     ]
                   ]
                 ],
-                'remote_mcp_server'
+                ['remote_mcp_server', 1, [1, ['oauth_config']]]
               ]
             ]
           ],
@@ -185,6 +217,7 @@ export type CustomProvidersListQuery = {
     | 'remote'
     | ('container' | 'function' | 'remote')[]
     | undefined;
+  isDeployed?: boolean | undefined;
   id?: string | string[] | undefined;
   providerId?: string | string[] | undefined;
   search?: string | undefined;
@@ -195,5 +228,18 @@ export type CustomProvidersListQuery = {
 export let mapCustomProvidersListQuery =
   /* @__PURE__ */ createMapper<CustomProvidersListQuery>([
     3,
-    [[0, [1, ['provider_id', ['created_at', 1, 5], ['updated_at', 1, 5]]]]]
+    [
+      [
+        0,
+        [
+          1,
+          [
+            'is_deployed',
+            'provider_id',
+            ['created_at', 1, 5],
+            ['updated_at', 1, 5]
+          ]
+        ]
+      ]
+    ]
   ]);

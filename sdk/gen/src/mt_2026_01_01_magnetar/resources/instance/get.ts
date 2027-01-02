@@ -18,6 +18,7 @@ export type InstanceGetOutput = {
     slug: string;
     name: string;
     assistantEnabled: boolean;
+    allowAuthConfigImport: boolean;
     organizationId: string;
     createdAt: Date;
     updatedAt: Date;
@@ -33,7 +34,16 @@ export let mapInstanceGetOutput = /* @__PURE__ */ mapObject<InstanceGetOutput>(
     [
       'project',
       0,
-      [1, ['assistant_enabled', 'organization_id', 'created_at', 'updated_at']]
+      [
+        1,
+        [
+          'assistant_enabled',
+          'allow_auth_config_import',
+          'organization_id',
+          'created_at',
+          'updated_at'
+        ]
+      ]
     ]
   ],
   1

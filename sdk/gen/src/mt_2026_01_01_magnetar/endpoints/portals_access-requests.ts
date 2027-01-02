@@ -106,7 +106,7 @@ export class MetorialPortalsAccessRequestsEndpoint {
 
   /**
    * @name Review portal access request
-   * @description Approves or rejects a portal access request. Approving with a consumer group grants access through that group.
+   * @description Approves or rejects a portal access request. Approving through a cost group or a group that grants access to server lookups requires AI Gateway management permission.
    *
    * @param `portalId` - string
    * @param `accessRequestId` - string

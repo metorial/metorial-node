@@ -14,6 +14,7 @@ export type AgentsListOutput = {
     actorId: string;
     createdAt: Date;
     updatedAt: Date;
+    lastConnectedAt: Date | null;
     archivedAt: Date | null;
   }[];
   pagination: {
@@ -25,7 +26,19 @@ export type AgentsListOutput = {
 };
 
 export let mapAgentsListOutput = /* @__PURE__ */ createMapper<AgentsListOutput>(
-  [7, [1, ['actor_id', 'created_at', 'updated_at', 'archived_at']]],
+  [
+    7,
+    [
+      1,
+      [
+        'actor_id',
+        'created_at',
+        'updated_at',
+        'last_connected_at',
+        'archived_at'
+      ]
+    ]
+  ],
   1
 );
 
@@ -50,6 +63,9 @@ export type AgentsListQuery = {
     | ('mcp_client' | 'custom' | 'tool_call')[]
     | undefined;
   id?: string | string[] | undefined;
+  actorId?: string | string[] | undefined;
+  consumerId?: string | string[] | undefined;
+  consumerProfileId?: string | string[] | undefined;
   createdAt?: { gt?: Date | undefined; lt?: Date | undefined } | undefined;
   updatedAt?: { gt?: Date | undefined; lt?: Date | undefined } | undefined;
 };
@@ -62,6 +78,9 @@ export let mapAgentsListQuery = /* @__PURE__ */ createMapper<AgentsListQuery>([
       [
         1,
         [
+          'actor_id',
+          'consumer_id',
+          'consumer_profile_id',
           ['created_at', 1, 5],
           ['updated_at', 1, 5]
         ]

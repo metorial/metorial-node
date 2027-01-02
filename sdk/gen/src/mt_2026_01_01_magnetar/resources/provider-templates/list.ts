@@ -10,6 +10,8 @@ export type ProviderTemplatesListOutput = {
     description: string | null;
     metadata: Record<string, any>;
     integrationId: string | null;
+    integrationIds: string[];
+    allowPersonalConnections: boolean;
     createdAt: Date;
     updatedAt: Date;
   }[];
@@ -23,7 +25,19 @@ export type ProviderTemplatesListOutput = {
 
 export let mapProviderTemplatesListOutput =
   /* @__PURE__ */ createMapper<ProviderTemplatesListOutput>(
-    [7, [1, ['integration_id', 'created_at', 'updated_at']]],
+    [
+      7,
+      [
+        1,
+        [
+          'integration_id',
+          'integration_ids',
+          'allow_personal_connections',
+          'created_at',
+          'updated_at'
+        ]
+      ]
+    ],
     1
   );
 

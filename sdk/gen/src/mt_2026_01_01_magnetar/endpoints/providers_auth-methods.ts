@@ -50,7 +50,7 @@ export class MetorialProvidersAuthMethodsEndpoint {
    * @see https://metorial.com/docs
    */
   list(
-    query?: DashboardInstanceProvidersAuthMethodsListQuery,
+    query: DashboardInstanceProvidersAuthMethodsListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceProvidersAuthMethodsListOutput> {
     let path = 'provider-auth-methods';

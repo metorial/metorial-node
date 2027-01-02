@@ -10,6 +10,7 @@ export type ConsumerSurfacesListOutput = {
     description: string | null;
     allowConsumerSkillAuthoring: boolean;
     allowConsumerSkillPublishing: boolean;
+    allowConsumerAiRequests: boolean;
     skillConfiguration: {
       id: string;
       isDefault: boolean;
@@ -42,6 +43,7 @@ export let mapConsumerSurfacesListOutput =
         [
           'allow_consumer_skill_authoring',
           'allow_consumer_skill_publishing',
+          'allow_consumer_ai_requests',
           [
             'skill_configuration',
             1,

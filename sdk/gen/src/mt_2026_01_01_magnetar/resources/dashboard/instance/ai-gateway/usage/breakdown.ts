@@ -15,6 +15,9 @@ export type DashboardInstanceAiGatewayUsageBreakdownOutput = {
     | 'status'
     | 'error_code'
     | 'source'
+    | 'case_code'
+    | 'consumer_group'
+    | 'cost_center'
     | null;
   rows: {
     key: string | null;
@@ -27,6 +30,7 @@ export type DashboardInstanceAiGatewayUsageBreakdownOutput = {
     inputTokens: number;
     outputTokens: number;
     costUsd: number;
+    gatewayFeeUsd: number;
     metorialCostUsd: number;
     cacheReadTokens: number;
     cacheWriteTokens: number;
@@ -39,6 +43,7 @@ export type DashboardInstanceAiGatewayUsageBreakdownOutput = {
     servedOutputTokens: number;
     guardrailBlocked: number;
     guardrailFlagged: number;
+    flagged: number | null;
     latencyMs: { p50: number | null; p95: number | null; avg: number | null };
     timeToFirstTokenMs: { p50: number | null; avg: number | null };
   }[];
@@ -51,6 +56,7 @@ export type DashboardInstanceAiGatewayUsageBreakdownOutput = {
     inputTokens: number;
     outputTokens: number;
     costUsd: number;
+    gatewayFeeUsd: number;
     metorialCostUsd: number;
     cacheReadTokens: number;
     cacheWriteTokens: number;
@@ -63,6 +69,7 @@ export type DashboardInstanceAiGatewayUsageBreakdownOutput = {
     servedOutputTokens: number;
     guardrailBlocked: number;
     guardrailFlagged: number;
+    flagged: number | null;
     latencyMs: { p50: number | null; p95: number | null; avg: number | null };
     timeToFirstTokenMs: { p50: number | null; avg: number | null };
   } | null;
@@ -75,6 +82,7 @@ export type DashboardInstanceAiGatewayUsageBreakdownOutput = {
     inputTokens: number;
     outputTokens: number;
     costUsd: number;
+    gatewayFeeUsd: number;
     metorialCostUsd: number;
     cacheReadTokens: number;
     cacheWriteTokens: number;
@@ -87,6 +95,7 @@ export type DashboardInstanceAiGatewayUsageBreakdownOutput = {
     servedOutputTokens: number;
     guardrailBlocked: number;
     guardrailFlagged: number;
+    flagged: number | null;
     latencyMs: { p50: number | null; p95: number | null; avg: number | null };
     timeToFirstTokenMs: { p50: number | null; avg: number | null };
   };
@@ -99,6 +108,7 @@ export type DashboardInstanceAiGatewayUsageBreakdownOutput = {
     inputTokens: number;
     outputTokens: number;
     costUsd: number;
+    gatewayFeeUsd: number;
     metorialCostUsd: number;
     cacheReadTokens: number;
     cacheWriteTokens: number;
@@ -111,6 +121,7 @@ export type DashboardInstanceAiGatewayUsageBreakdownOutput = {
     servedOutputTokens: number;
     guardrailBlocked: number;
     guardrailFlagged: number;
+    flagged: number | null;
     latencyMs: { p50: number | null; p95: number | null; avg: number | null };
     timeToFirstTokenMs: { p50: number | null; avg: number | null };
   } | null;
@@ -132,6 +143,7 @@ export let mapDashboardInstanceAiGatewayUsageBreakdownOutput =
             'input_tokens',
             'output_tokens',
             'cost_usd',
+            'gateway_fee_usd',
             'metorial_cost_usd',
             'cache_read_tokens',
             'cache_write_tokens',
@@ -159,6 +171,7 @@ export let mapDashboardInstanceAiGatewayUsageBreakdownOutput =
           'input_tokens',
           'output_tokens',
           'cost_usd',
+          'gateway_fee_usd',
           'metorial_cost_usd',
           'cache_read_tokens',
           'cache_write_tokens',
@@ -185,6 +198,7 @@ export let mapDashboardInstanceAiGatewayUsageBreakdownOutput =
           'input_tokens',
           'output_tokens',
           'cost_usd',
+          'gateway_fee_usd',
           'metorial_cost_usd',
           'cache_read_tokens',
           'cache_write_tokens',
@@ -211,6 +225,7 @@ export let mapDashboardInstanceAiGatewayUsageBreakdownOutput =
           'input_tokens',
           'output_tokens',
           'cost_usd',
+          'gateway_fee_usd',
           'metorial_cost_usd',
           'cache_read_tokens',
           'cache_write_tokens',
@@ -235,6 +250,30 @@ export type DashboardInstanceAiGatewayUsageBreakdownQuery = {
   to: Date;
   tokenId?: string | string[] | undefined;
   consumerId?: string | string[] | undefined;
+  caseCode?: string | string[] | undefined;
+  consumerGroupId?: string | string[] | undefined;
+  costCenter?: string | string[] | undefined;
+  sessionId?: string | string[] | undefined;
+  conversationId?: string | string[] | undefined;
+  requestClass?:
+    | 'main'
+    | 'subagent'
+    | 'workflow'
+    | 'compaction'
+    | 'auxiliary'
+    | 'connection_check'
+    | 'title_generation'
+    | (
+        | 'main'
+        | 'subagent'
+        | 'workflow'
+        | 'compaction'
+        | 'auxiliary'
+        | 'connection_check'
+        | 'title_generation'
+      )[]
+    | undefined;
+  unattributedBackground?: boolean | undefined;
   model?: string | string[] | undefined;
   virtualModelId?: string | string[] | undefined;
   ruleId?: string | string[] | undefined;
@@ -249,6 +288,7 @@ export type DashboardInstanceAiGatewayUsageBreakdownQuery = {
     | undefined;
   source?: 'api' | 'playground' | ('api' | 'playground')[] | undefined;
   cacheHit?: boolean | undefined;
+  flagged?: boolean | undefined;
   guardrailCheck?: string | undefined;
   guardrailAction?: 'block' | 'redact' | 'flag' | undefined;
   groupBy?:
@@ -262,6 +302,9 @@ export type DashboardInstanceAiGatewayUsageBreakdownQuery = {
     | 'status'
     | 'error_code'
     | 'source'
+    | 'case_code'
+    | 'consumer_group'
+    | 'cost_center'
     | undefined;
   orderBy?: 'requests' | 'cost' | 'tokens' | undefined;
   limit?: number | undefined;
@@ -274,6 +317,13 @@ export let mapDashboardInstanceAiGatewayUsageBreakdownQuery =
     ['to', 0, 4],
     'token_id',
     'consumer_id',
+    'case_code',
+    'consumer_group_id',
+    'cost_center',
+    'session_id',
+    'conversation_id',
+    'request_class',
+    'unattributed_background',
     'virtual_model_id',
     'rule_id',
     'provider_connection_id',

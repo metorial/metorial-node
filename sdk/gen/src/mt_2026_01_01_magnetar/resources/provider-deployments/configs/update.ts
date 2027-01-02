@@ -1,3 +1,4 @@
+import { withRecordValues } from '../../../recordValues';
 import { mapObject } from '@metorial/util-resource-mapper/compact';
 
 export type ProviderDeploymentsConfigsUpdateOutput = {
@@ -25,6 +26,12 @@ export type ProviderDeploymentsConfigsUpdateOutput = {
       };
   providerId: string;
   specificationId: string;
+  values: Record<string, any> | null;
+  inheritedFromCredentialsId: string | null;
+  inheritedFields: Record<
+    string,
+    { ruleId: string; source: 'credentials' | 'config'; sourceField: string }
+  > | null;
   deployment: {
     object: 'provider.deployment#preview';
     id: string;
@@ -76,13 +83,15 @@ export type ProviderDeploymentsConfigsUpdateOutput = {
   updatedAt: Date;
 };
 
-export let mapProviderDeploymentsConfigsUpdateOutput =
+let mapProviderDeploymentsConfigsUpdateOutputBase =
   /* @__PURE__ */ mapObject<ProviderDeploymentsConfigsUpdateOutput>(
     [
       'is_default',
       ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
       'provider_id',
       'specification_id',
+      'inherited_from_credentials_id',
+      'inherited_fields',
       [
         'deployment',
         0,
@@ -132,10 +141,17 @@ export let mapProviderDeploymentsConfigsUpdateOutput =
     1
   );
 
+export let mapProviderDeploymentsConfigsUpdateOutput =
+  /* @__PURE__ */ withRecordValues(
+    mapProviderDeploymentsConfigsUpdateOutputBase,
+    ['inheritedFields'],
+    /* @__PURE__ */ mapObject<unknown>(['rule_id', 'source_field'])
+  );
+
 export type ProviderDeploymentsConfigsUpdateBody = {
-  name?: string | undefined;
-  description?: string | undefined;
-  metadata?: Record<string, any> | undefined;
+  name?: string | null | undefined;
+  description?: string | null | undefined;
+  metadata?: Record<string, any> | null | undefined;
   toolFilters?:
     | (
         | { type: 'tool_keys'; keys: string[] }
@@ -157,9 +173,12 @@ export type ProviderDeploymentsConfigsUpdateBody = {
       )[]
     | null
     | undefined;
+  value?: Record<string, any> | undefined;
+  detachInheritedFields?: string[] | undefined;
 };
 
 export let mapProviderDeploymentsConfigsUpdateBody =
   /* @__PURE__ */ mapObject<ProviderDeploymentsConfigsUpdateBody>([
-    'tool_filters'
+    'tool_filters',
+    'detach_inherited_fields'
   ]);

@@ -141,7 +141,7 @@ export class MetorialDashboardOrganizationsTelemetryExportDestinationsEndpoint {
 
   /**
    * @name Update data export destination
-   * @description Updates a data export destination. Config keys you send replace the stored ones; keys you leave out keep their value.
+   * @description Updates a data export destination. Omitted config keys keep their current values. When you change the Splunk `endpoint`, include its `token` in the same request.
    *
    * @param `organizationId` - string
    * @param `destinationId` - string

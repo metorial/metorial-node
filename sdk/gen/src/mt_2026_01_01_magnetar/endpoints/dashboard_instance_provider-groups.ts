@@ -8,6 +8,7 @@ import {
   mapDashboardInstanceProviderGroupsAddListingOutput,
   mapDashboardInstanceProviderGroupsCreateBody,
   mapDashboardInstanceProviderGroupsCreateOutput,
+  mapDashboardInstanceProviderGroupsDeleteOutput,
   mapDashboardInstanceProviderGroupsGetOutput,
   mapDashboardInstanceProviderGroupsListOutput,
   mapDashboardInstanceProviderGroupsListQuery,
@@ -18,6 +19,7 @@ import {
   type DashboardInstanceProviderGroupsAddListingOutput,
   type DashboardInstanceProviderGroupsCreateBody,
   type DashboardInstanceProviderGroupsCreateOutput,
+  type DashboardInstanceProviderGroupsDeleteOutput,
   type DashboardInstanceProviderGroupsGetOutput,
   type DashboardInstanceProviderGroupsListOutput,
   type DashboardInstanceProviderGroupsListQuery,
@@ -173,6 +175,35 @@ export class MetorialDashboardInstanceProviderGroupsEndpoint {
 
     return this._patch(request).transform(
       mapDashboardInstanceProviderGroupsUpdateOutput
+    );
+  }
+
+  /**
+   * @name Delete provider group
+   * @description Permanently deletes a provider group. The providers in the group are not affected.
+   *
+   * @param `instanceId` - string
+   * @param `providerGroupId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceProviderGroupsDeleteOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  delete(
+    instanceId: string,
+    providerGroupId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceProviderGroupsDeleteOutput> {
+    let path = `dashboard/instances/${encodeURIComponent(instanceId)}/provider-groups/${encodeURIComponent(providerGroupId)}`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._delete(request).transform(
+      mapDashboardInstanceProviderGroupsDeleteOutput
     );
   }
 

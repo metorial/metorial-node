@@ -1,3 +1,4 @@
+import { withRecordValues } from '../../../../../recordValues';
 import { mapObject } from '@metorial/util-resource-mapper/compact';
 
 export type DashboardInstanceProviderDeploymentsConfigsDeleteOutput = {
@@ -25,6 +26,12 @@ export type DashboardInstanceProviderDeploymentsConfigsDeleteOutput = {
       };
   providerId: string;
   specificationId: string;
+  values: Record<string, any> | null;
+  inheritedFromCredentialsId: string | null;
+  inheritedFields: Record<
+    string,
+    { ruleId: string; source: 'credentials' | 'config'; sourceField: string }
+  > | null;
   deployment: {
     object: 'provider.deployment#preview';
     id: string;
@@ -76,13 +83,15 @@ export type DashboardInstanceProviderDeploymentsConfigsDeleteOutput = {
   updatedAt: Date;
 };
 
-export let mapDashboardInstanceProviderDeploymentsConfigsDeleteOutput =
+let mapDashboardInstanceProviderDeploymentsConfigsDeleteOutputBase =
   /* @__PURE__ */ mapObject<DashboardInstanceProviderDeploymentsConfigsDeleteOutput>(
     [
       'is_default',
       ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
       'provider_id',
       'specification_id',
+      'inherited_from_credentials_id',
+      'inherited_fields',
       [
         'deployment',
         0,
@@ -130,4 +139,11 @@ export let mapDashboardInstanceProviderDeploymentsConfigsDeleteOutput =
       'updated_at'
     ],
     1
+  );
+
+export let mapDashboardInstanceProviderDeploymentsConfigsDeleteOutput =
+  /* @__PURE__ */ withRecordValues(
+    mapDashboardInstanceProviderDeploymentsConfigsDeleteOutputBase,
+    ['inheritedFields'],
+    /* @__PURE__ */ mapObject<unknown>(['rule_id', 'source_field'])
   );

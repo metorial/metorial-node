@@ -1,3 +1,4 @@
+import { withRecordValues } from '../../../../../recordValues';
 import { mapObject } from '@metorial/util-resource-mapper/compact';
 
 export type ManagementInstanceProviderDeploymentsConfigsUpdateOutput = {
@@ -25,6 +26,12 @@ export type ManagementInstanceProviderDeploymentsConfigsUpdateOutput = {
       };
   providerId: string;
   specificationId: string;
+  values: Record<string, any> | null;
+  inheritedFromCredentialsId: string | null;
+  inheritedFields: Record<
+    string,
+    { ruleId: string; source: 'credentials' | 'config'; sourceField: string }
+  > | null;
   deployment: {
     object: 'provider.deployment#preview';
     id: string;
@@ -76,13 +83,15 @@ export type ManagementInstanceProviderDeploymentsConfigsUpdateOutput = {
   updatedAt: Date;
 };
 
-export let mapManagementInstanceProviderDeploymentsConfigsUpdateOutput =
+let mapManagementInstanceProviderDeploymentsConfigsUpdateOutputBase =
   /* @__PURE__ */ mapObject<ManagementInstanceProviderDeploymentsConfigsUpdateOutput>(
     [
       'is_default',
       ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
       'provider_id',
       'specification_id',
+      'inherited_from_credentials_id',
+      'inherited_fields',
       [
         'deployment',
         0,
@@ -132,10 +141,17 @@ export let mapManagementInstanceProviderDeploymentsConfigsUpdateOutput =
     1
   );
 
+export let mapManagementInstanceProviderDeploymentsConfigsUpdateOutput =
+  /* @__PURE__ */ withRecordValues(
+    mapManagementInstanceProviderDeploymentsConfigsUpdateOutputBase,
+    ['inheritedFields'],
+    /* @__PURE__ */ mapObject<unknown>(['rule_id', 'source_field'])
+  );
+
 export type ManagementInstanceProviderDeploymentsConfigsUpdateBody = {
-  name?: string | undefined;
-  description?: string | undefined;
-  metadata?: Record<string, any> | undefined;
+  name?: string | null | undefined;
+  description?: string | null | undefined;
+  metadata?: Record<string, any> | null | undefined;
   toolFilters?:
     | (
         | { type: 'tool_keys'; keys: string[] }
@@ -157,9 +173,11 @@ export type ManagementInstanceProviderDeploymentsConfigsUpdateBody = {
       )[]
     | null
     | undefined;
+  value?: Record<string, any> | undefined;
+  detachInheritedFields?: string[] | undefined;
 };
 
 export let mapManagementInstanceProviderDeploymentsConfigsUpdateBody =
   /* @__PURE__ */ mapObject<ManagementInstanceProviderDeploymentsConfigsUpdateBody>(
-    ['tool_filters']
+    ['tool_filters', 'detach_inherited_fields']
   );

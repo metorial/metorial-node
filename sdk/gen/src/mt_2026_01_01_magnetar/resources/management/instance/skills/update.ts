@@ -633,7 +633,7 @@ export type ManagementInstanceSkillsUpdateBody = {
   name?: string | undefined;
   description?: string | null | undefined;
   clientName?: string | undefined;
-  clientDescription?: string | undefined;
+  clientDescription?: string | null | undefined;
   license?: string | null | undefined;
   compatibility?: string | null | undefined;
   clientMetadata?: Record<string, any> | null | undefined;

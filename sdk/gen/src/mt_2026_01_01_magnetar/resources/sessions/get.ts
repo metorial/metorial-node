@@ -10,6 +10,8 @@ export type SessionsGetOutput = {
   connectionState: 'connected' | 'disconnected';
   connectionUrl: string;
   clientSecret: string | null;
+  toolMode: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code';
+  allowClientToolMode: boolean;
   usage: {
     totalProductiveClientMessageCount: number;
     totalProductiveProviderMessageCount: number;
@@ -95,6 +97,8 @@ export let mapSessionsGetOutput = /* @__PURE__ */ mapObject<SessionsGetOutput>(
     'connection_state',
     'connection_url',
     'client_secret',
+    'tool_mode',
+    'allow_client_tool_mode',
     [
       'usage',
       0,

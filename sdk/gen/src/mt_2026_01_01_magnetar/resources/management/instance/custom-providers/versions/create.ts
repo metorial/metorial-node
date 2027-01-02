@@ -38,6 +38,7 @@ export type ManagementInstanceCustomProvidersVersionsCreateOutput = {
         object: 'bucket.scm_repo';
         isLinked: 'true';
         path: string | null;
+        branch: string;
         repository: {
           object: 'scm.repository';
           id: string;
@@ -259,7 +260,7 @@ export type ManagementInstanceCustomProvidersVersionsCreateBody = {
     | {
         type: 'remote';
         remoteUrl: string;
-        oauthConfig?: Record<string, any> | undefined;
+        oauthConfig?: Record<string, any> | null | undefined;
         protocol: 'sse' | 'streamable_http' | 'stateless';
       }
     | {
@@ -269,17 +270,13 @@ export type ManagementInstanceCustomProvidersVersionsCreateBody = {
           content: string;
           encoding?: 'utf-8' | 'base64' | undefined;
         }[];
-        env: Record<string, string>;
-        runtime:
-          | { identifier: 'nodejs'; version: '24.x' | '22.x' }
-          | { identifier: 'python'; version: '3.14' | '3.13' | '3.12' };
+        env?: Record<string, string> | undefined;
+        runtime: { identifier: 'nodejs'; version: '24.x' | '22.x' };
       }
     | {
         type: 'function';
-        env: Record<string, string>;
-        runtime:
-          | { identifier: 'nodejs'; version: '24.x' | '22.x' }
-          | { identifier: 'python'; version: '3.14' | '3.13' | '3.12' };
+        env?: Record<string, string> | undefined;
+        runtime: { identifier: 'nodejs'; version: '24.x' | '22.x' };
         repository:
           | { repositoryId: string; branch: string; path?: string | undefined }
           | {

@@ -15,6 +15,7 @@ export type ConsumerProvidersRequestAccessOutput = {
     name: string;
     email: string;
   };
+  integrationId: string | null;
   target:
     | {
         type: 'provider_template';
@@ -35,7 +36,7 @@ export type ConsumerProvidersRequestAccessOutput = {
         magicMcpServer: {
           object: 'magic_mcp.server#preview';
           id: string;
-          status: 'active' | 'archived' | 'deleted';
+          status: 'active' | 'disabled' | 'archived' | 'deleted';
           name: string | null;
           description: string | null;
         };
@@ -50,6 +51,7 @@ export let mapConsumerProvidersRequestAccessOutput =
     [
       'resolution_message',
       'consumer_profile',
+      'integration_id',
       [
         'target',
         0,

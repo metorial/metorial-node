@@ -27,6 +27,7 @@ export type DashboardInstanceCustomProvidersDeploymentsGetOutput = {
       object: 'bucket.scm_repo';
       isLinked: 'true';
       path: string | null;
+      branch: string;
       repository: {
         object: 'scm.repository';
         id: string;

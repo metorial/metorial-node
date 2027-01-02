@@ -52,7 +52,7 @@ export class MetorialManagementInstanceProvidersTriggersEndpoint {
    */
   list(
     instanceId: string,
-    query?: ManagementInstanceProvidersTriggersListQuery,
+    query: ManagementInstanceProvidersTriggersListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<ManagementInstanceProvidersTriggersListOutput> {
     let path = `instances/${encodeURIComponent(instanceId)}/provider-triggers`;

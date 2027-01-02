@@ -11,10 +11,12 @@ export let mapDashboardInstanceConsumersCreateMemberSessionOutput =
   );
 
 export type DashboardInstanceConsumersCreateMemberSessionBody = {
+  connectorId?: string | undefined;
   integrationId?: string | undefined;
 };
 
 export let mapDashboardInstanceConsumersCreateMemberSessionBody =
   /* @__PURE__ */ mapObject<DashboardInstanceConsumersCreateMemberSessionBody>([
+    'connector_id',
     'integration_id'
   ]);

@@ -86,6 +86,7 @@ export type SessionsMessagesListOutput = {
       tool: {
         object: 'provider.tool';
         id: string;
+        type: 'tool' | 'prompt' | 'resource_template' | 'protocol_method';
         key: string;
         name: string;
         description: string | null;
@@ -115,6 +116,7 @@ export type SessionsMessagesListOutput = {
         data: Record<string, any>;
         status: 'processing' | 'processed';
         sessionId: string;
+        sessionProviderId: string | null;
         providerRunId: string | null;
         connectionId: string | null;
         groupId: string | null;
@@ -170,6 +172,7 @@ export type SessionsMessagesListOutput = {
       data: Record<string, any>;
       status: 'processing' | 'processed';
       sessionId: string;
+      sessionProviderId: string | null;
       providerRunId: string | null;
       connectionId: string | null;
       groupId: string | null;
@@ -278,6 +281,7 @@ export let mapSessionsMessagesListOutput =
                     1,
                     [
                       'session_id',
+                      'session_provider_id',
                       'provider_run_id',
                       'connection_id',
                       'group_id',
@@ -336,6 +340,7 @@ export let mapSessionsMessagesListOutput =
               1,
               [
                 'session_id',
+                'session_provider_id',
                 'provider_run_id',
                 'connection_id',
                 'group_id',
@@ -382,6 +387,29 @@ export type SessionsMessagesListQuery = {
   errorId?: string | string[] | undefined;
   participantId?: string | string[] | undefined;
   parentMessageId?: string | string[] | undefined;
+  issueId?: string | string[] | undefined;
+  onlyToolCalls?: 'true' | undefined;
+  agentId?: string | string[] | undefined;
+  actorId?: string | string[] | undefined;
+  consumerProfileId?: string | string[] | undefined;
+  connectorId?: string | string[] | undefined;
+  providerId?: string | string[] | undefined;
+  providerDeploymentId?: string | string[] | undefined;
+  providerConfigId?: string | string[] | undefined;
+  providerAuthConfigId?: string | string[] | undefined;
+  toolId?: string | string[] | undefined;
+  consumerGroupId?: string | string[] | undefined;
+  outcome?:
+    | 'waiting_for_response'
+    | 'succeeded'
+    | 'failed'
+    | 'blocked'
+    | 'flagged'
+    | (
+        'waiting_for_response' | 'succeeded' | 'failed' | 'blocked' | 'flagged'
+      )[]
+    | undefined;
+  search?: string | undefined;
   createdAt?: { gt?: Date | undefined; lt?: Date | undefined } | undefined;
   updatedAt?: { gt?: Date | undefined; lt?: Date | undefined } | undefined;
 };
@@ -402,6 +430,18 @@ export let mapSessionsMessagesListQuery =
             'error_id',
             'participant_id',
             'parent_message_id',
+            'issue_id',
+            'only_tool_calls',
+            'agent_id',
+            'actor_id',
+            'consumer_profile_id',
+            'connector_id',
+            'provider_id',
+            'provider_deployment_id',
+            'provider_config_id',
+            'provider_auth_config_id',
+            'tool_id',
+            'consumer_group_id',
             ['created_at', 1, 5],
             ['updated_at', 1, 5]
           ]

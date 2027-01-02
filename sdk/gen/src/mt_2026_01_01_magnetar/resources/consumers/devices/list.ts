@@ -5,8 +5,12 @@ export type ConsumersDevicesListOutput = {
   items: {
     object: 'consumer.device';
     id: string;
-    status: 'active' | 'signed_out' | 'revoked';
-    consumerProfileId: string;
+    status: 'active' | 'signed_out' | 'revoked' | 'pending';
+    consumerProfileId: string | null;
+    assignedConsumerProfileId: string | null;
+    assignedConsumerProfile: { id: string; name: string; email: string } | null;
+    enrollmentTokenId: string | null;
+    enrollmentToken: { id: string; name: string } | null;
     name: string;
     os: string;
     arch: string;
@@ -58,6 +62,10 @@ export let mapConsumersDevicesListOutput =
         1,
         [
           'consumer_profile_id',
+          'assigned_consumer_profile_id',
+          'assigned_consumer_profile',
+          'enrollment_token_id',
+          'enrollment_token',
           'app_version',
           [
             'clients',
@@ -114,7 +122,8 @@ export type ConsumersDevicesListQuery = {
     | 'active'
     | 'signed_out'
     | 'revoked'
-    | ('active' | 'signed_out' | 'revoked')[]
+    | 'pending'
+    | ('active' | 'signed_out' | 'revoked' | 'pending')[]
     | undefined;
 };
 

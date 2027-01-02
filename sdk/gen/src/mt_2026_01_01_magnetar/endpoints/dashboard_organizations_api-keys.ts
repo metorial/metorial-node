@@ -68,7 +68,7 @@ export class MetorialDashboardOrganizationsApiKeysEndpoint {
    */
   list(
     organizationId: string,
-    query?: DashboardOrganizationsApiKeysListQuery,
+    query: DashboardOrganizationsApiKeysListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardOrganizationsApiKeysListOutput> {
     let path = `dashboard/organizations/${encodeURIComponent(organizationId)}/api-keys`;

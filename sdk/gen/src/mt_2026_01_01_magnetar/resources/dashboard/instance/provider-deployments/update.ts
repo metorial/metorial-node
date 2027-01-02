@@ -24,6 +24,11 @@ export type DashboardInstanceProviderDeploymentsUpdateOutput = {
         ignoreParentFilters: boolean;
       };
   providerId: string;
+  healthChecksEnabled: boolean;
+  health: {
+    status: 'healthy' | 'degraded' | 'unhealthy' | 'unsupported';
+    checkedAt: Date | null;
+  } | null;
   lockedVersion: {
     object: 'provider.version';
     id: string;
@@ -58,6 +63,8 @@ export let mapDashboardInstanceProviderDeploymentsUpdateOutput =
       'is_default',
       ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
       'provider_id',
+      'health_checks_enabled',
+      ['health', 0, [1, ['checked_at']]],
       [
         'locked_version',
         1,
@@ -109,10 +116,12 @@ export type DashboardInstanceProviderDeploymentsUpdateBody = {
     | null
     | undefined;
   lockedProviderVersionId?: string | null | undefined;
+  healthChecksEnabled?: boolean | undefined;
 };
 
 export let mapDashboardInstanceProviderDeploymentsUpdateBody =
   /* @__PURE__ */ mapObject<DashboardInstanceProviderDeploymentsUpdateBody>([
     'tool_filters',
-    'locked_provider_version_id'
+    'locked_provider_version_id',
+    'health_checks_enabled'
   ]);

@@ -11,8 +11,9 @@ export type AiGatewayVirtualModelsApplyTemplateOutput = {
     id: string;
     number: number;
     definition: {
+      maxEstimatedRequestCostUsd: number | null;
       decision: {
-        model: 'clef-flash' | 'clef' | 'jev';
+        model: 'clef-flash' | 'clef' | 'jev' | 'self-hosted';
         connectionId: string | null;
         timeoutMs: number | null;
         onError: 'default' | 'fail' | null;
@@ -38,6 +39,11 @@ export type AiGatewayVirtualModelsApplyTemplateOutput = {
         description: string | null;
         when: string;
         models: { model: string; weight: number | null }[];
+        optimization: {
+          priority: 'weighted' | 'lowest_cost' | 'highest_quality' | null;
+          maxEstimatedCostUsd: number | null;
+          minQuality: number | null;
+        } | null;
         overrides: {
           reasoningEffort: 'minimal' | 'low' | 'medium' | 'high' | null;
           maxOutputTokens: number | null;
@@ -46,6 +52,11 @@ export type AiGatewayVirtualModelsApplyTemplateOutput = {
       }[];
       default: {
         models: { model: string; weight: number | null }[];
+        optimization: {
+          priority: 'weighted' | 'lowest_cost' | 'highest_quality' | null;
+          maxEstimatedCostUsd: number | null;
+          minQuality: number | null;
+        } | null;
         overrides: {
           reasoningEffort: 'minimal' | 'low' | 'medium' | 'high' | null;
           maxOutputTokens: number | null;
@@ -55,10 +66,13 @@ export type AiGatewayVirtualModelsApplyTemplateOutput = {
       stickiness: { metadataKey: string; ttlSeconds: number | null } | null;
     };
     targetModels: string[];
+    comparisonIds: string[];
+    comparisonMissing: boolean;
+    bypassReason: string | null;
     createdAt: Date;
   } | null;
   warnings: {
-    code: 'slug_shadows_model' | 'model_unavailable';
+    code: 'slug_shadows_model' | 'model_unavailable' | 'case_code_unavailable';
     message: string;
     parameter: string | null;
     model: string | null;
@@ -83,6 +97,7 @@ export let mapAiGatewayVirtualModelsApplyTemplateOutput =
               [
                 1,
                 [
+                  'max_estimated_request_cost_usd',
                   [
                     'decision',
                     0,
@@ -117,6 +132,11 @@ export let mapAiGatewayVirtualModelsApplyTemplateOutput =
                         1,
                         [
                           [
+                            'optimization',
+                            0,
+                            [1, ['max_estimated_cost_usd', 'min_quality']]
+                          ],
+                          [
                             'overrides',
                             0,
                             [1, ['reasoning_effort', 'max_output_tokens']]
@@ -132,6 +152,11 @@ export let mapAiGatewayVirtualModelsApplyTemplateOutput =
                       1,
                       [
                         [
+                          'optimization',
+                          0,
+                          [1, ['max_estimated_cost_usd', 'min_quality']]
+                        ],
+                        [
                           'overrides',
                           0,
                           [1, ['reasoning_effort', 'max_output_tokens']]
@@ -144,6 +169,9 @@ export let mapAiGatewayVirtualModelsApplyTemplateOutput =
               ]
             ],
             'target_models',
+            'comparison_ids',
+            'comparison_missing',
+            'bypass_reason',
             'created_at'
           ]
         ]
@@ -158,9 +186,11 @@ export let mapAiGatewayVirtualModelsApplyTemplateOutput =
 export type AiGatewayVirtualModelsApplyTemplateBody = {
   template: string;
   starterVersionId: string;
+  bypassReason?: string | undefined;
 };
 
 export let mapAiGatewayVirtualModelsApplyTemplateBody =
   /* @__PURE__ */ mapObject<AiGatewayVirtualModelsApplyTemplateBody>([
-    'starter_version_id'
+    'starter_version_id',
+    'bypass_reason'
   ]);

@@ -5,9 +5,12 @@ export type DashboardInstanceSessionsConnectionsGetOutput = {
   id: string;
   connectionState: 'connected' | 'disconnected';
   transport: 'mcp' | 'tool_call' | 'metorial_protocol' | 'system';
+  toolMode: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code' | null;
   usage: {
     totalProductiveClientMessageCount: number;
     totalProductiveProviderMessageCount: number;
+    flowBlockedCallCount: number;
+    flowFlaggedCallCount: number;
   };
   mcp: {
     capabilities: Record<string, any>;
@@ -44,6 +47,7 @@ export let mapDashboardInstanceSessionsConnectionsGetOutput =
   /* @__PURE__ */ mapObject<DashboardInstanceSessionsConnectionsGetOutput>(
     [
       'connection_state',
+      'tool_mode',
       [
         'usage',
         0,
@@ -51,7 +55,9 @@ export let mapDashboardInstanceSessionsConnectionsGetOutput =
           1,
           [
             'total_productive_client_message_count',
-            'total_productive_provider_message_count'
+            'total_productive_provider_message_count',
+            'flow_blocked_call_count',
+            'flow_flagged_call_count'
           ]
         ]
       ],

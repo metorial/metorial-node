@@ -10,9 +10,15 @@ import {
   mapDashboardInstanceAiGatewayProviderConnectionsDeleteOutput,
   mapDashboardInstanceAiGatewayProviderConnectionsDisableOutput,
   mapDashboardInstanceAiGatewayProviderConnectionsEnableOutput,
+  mapDashboardInstanceAiGatewayProviderConnectionsGetFederationSetupOutput,
+  mapDashboardInstanceAiGatewayProviderConnectionsGetFederationSetupQuery,
   mapDashboardInstanceAiGatewayProviderConnectionsGetOutput,
   mapDashboardInstanceAiGatewayProviderConnectionsListOutput,
   mapDashboardInstanceAiGatewayProviderConnectionsListQuery,
+  mapDashboardInstanceAiGatewayProviderConnectionsPrepareFederationBody,
+  mapDashboardInstanceAiGatewayProviderConnectionsPrepareFederationOutput,
+  mapDashboardInstanceAiGatewayProviderConnectionsSetDecisionDefaultOutput,
+  mapDashboardInstanceAiGatewayProviderConnectionsUnsetDecisionDefaultOutput,
   mapDashboardInstanceAiGatewayProviderConnectionsUpdateBody,
   mapDashboardInstanceAiGatewayProviderConnectionsUpdateOutput,
   type DashboardInstanceAiGatewayProviderConnectionsCheckOutput,
@@ -21,9 +27,15 @@ import {
   type DashboardInstanceAiGatewayProviderConnectionsDeleteOutput,
   type DashboardInstanceAiGatewayProviderConnectionsDisableOutput,
   type DashboardInstanceAiGatewayProviderConnectionsEnableOutput,
+  type DashboardInstanceAiGatewayProviderConnectionsGetFederationSetupOutput,
+  type DashboardInstanceAiGatewayProviderConnectionsGetFederationSetupQuery,
   type DashboardInstanceAiGatewayProviderConnectionsGetOutput,
   type DashboardInstanceAiGatewayProviderConnectionsListOutput,
   type DashboardInstanceAiGatewayProviderConnectionsListQuery,
+  type DashboardInstanceAiGatewayProviderConnectionsPrepareFederationBody,
+  type DashboardInstanceAiGatewayProviderConnectionsPrepareFederationOutput,
+  type DashboardInstanceAiGatewayProviderConnectionsSetDecisionDefaultOutput,
+  type DashboardInstanceAiGatewayProviderConnectionsUnsetDecisionDefaultOutput,
   type DashboardInstanceAiGatewayProviderConnectionsUpdateBody,
   type DashboardInstanceAiGatewayProviderConnectionsUpdateOutput
 } from '../resources';
@@ -151,6 +163,74 @@ export class MetorialManagementInstanceAiGatewayProviderConnectionsEndpoint {
   }
 
   /**
+   * @name Prepare AI gateway provider connection federation
+   * @description Reserves the ID of a new provider connection that signs in through cloud identity federation, and returns the issuer, subject and audiences to trust in your cloud. Create the trust, then create the connection with the returned `connection_id`.
+   *
+   * @param `instanceId` - string
+   * @param `body` - DashboardInstanceAiGatewayProviderConnectionsPrepareFederationBody
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceAiGatewayProviderConnectionsPrepareFederationOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  prepareFederation(
+    instanceId: string,
+    body: DashboardInstanceAiGatewayProviderConnectionsPrepareFederationBody,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceAiGatewayProviderConnectionsPrepareFederationOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/ai-gateway/provider-connections/federation-setup`;
+
+    let request = {
+      path,
+      body: mapDashboardInstanceAiGatewayProviderConnectionsPrepareFederationBody.transformTo(
+        body
+      ),
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceAiGatewayProviderConnectionsPrepareFederationOutput
+    );
+  }
+
+  /**
+   * @name Get AI gateway provider connection federation setup
+   * @description Returns the issuer, subject and audiences to trust in your cloud, so the connection can sign in through cloud identity federation.
+   *
+   * @param `instanceId` - string
+   * @param `connectionId` - string
+   * @param `query` - DashboardInstanceAiGatewayProviderConnectionsGetFederationSetupQuery
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceAiGatewayProviderConnectionsGetFederationSetupOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  getFederationSetup(
+    instanceId: string,
+    connectionId: string,
+    query?: DashboardInstanceAiGatewayProviderConnectionsGetFederationSetupQuery,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceAiGatewayProviderConnectionsGetFederationSetupOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/ai-gateway/provider-connections/${encodeURIComponent(connectionId)}/federation-setup`;
+
+    let request = {
+      path,
+
+      query: query
+        ? mapDashboardInstanceAiGatewayProviderConnectionsGetFederationSetupQuery.transformTo(
+            query
+          )
+        : undefined,
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._get(request).transform(
+      mapDashboardInstanceAiGatewayProviderConnectionsGetFederationSetupOutput
+    );
+  }
+
+  /**
    * @name Update AI gateway provider connection
    * @description Updates a provider connection. New credentials or config are checked with the provider first, and the request fails if the provider rejects them.
    *
@@ -268,6 +348,64 @@ export class MetorialManagementInstanceAiGatewayProviderConnectionsEndpoint {
 
     return this._post(request).transform(
       mapDashboardInstanceAiGatewayProviderConnectionsEnableOutput
+    );
+  }
+
+  /**
+   * @name Set AI gateway decision default
+   * @description Makes a decision model connection the instance's default for its provider. Virtual models that don't name a connection run their decision model through it, instead of Metorial's key. Replaces the provider's previous default.
+   *
+   * @param `instanceId` - string
+   * @param `connectionId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceAiGatewayProviderConnectionsSetDecisionDefaultOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  setDecisionDefault(
+    instanceId: string,
+    connectionId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceAiGatewayProviderConnectionsSetDecisionDefaultOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/ai-gateway/provider-connections/${encodeURIComponent(connectionId)}/set-decision-default`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceAiGatewayProviderConnectionsSetDecisionDefaultOutput
+    );
+  }
+
+  /**
+   * @name Unset AI gateway decision default
+   * @description Stops using a connection as the instance's default for its decision model provider. Virtual models that don't name a connection fall back to Metorial's key where it is available.
+   *
+   * @param `instanceId` - string
+   * @param `connectionId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceAiGatewayProviderConnectionsUnsetDecisionDefaultOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  unsetDecisionDefault(
+    instanceId: string,
+    connectionId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceAiGatewayProviderConnectionsUnsetDecisionDefaultOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/ai-gateway/provider-connections/${encodeURIComponent(connectionId)}/unset-decision-default`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceAiGatewayProviderConnectionsUnsetDecisionDefaultOutput
     );
   }
 

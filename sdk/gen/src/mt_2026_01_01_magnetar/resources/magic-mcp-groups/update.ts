@@ -17,7 +17,7 @@ export let mapMagicMcpGroupsUpdateOutput =
 
 export type MagicMcpGroupsUpdateBody = {
   name?: string | undefined;
-  description?: string | undefined;
+  description?: string | null | undefined;
   metadata?: Record<string, any> | undefined;
 };
 

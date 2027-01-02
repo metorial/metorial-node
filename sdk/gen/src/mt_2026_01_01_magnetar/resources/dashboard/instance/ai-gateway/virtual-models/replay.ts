@@ -5,7 +5,11 @@ export type DashboardInstanceAiGatewayVirtualModelsReplayOutput = {
   results: {
     inferenceLogId: string;
     receivedAt: Date;
-    original: { ruleId: string | null; model: string | null };
+    original: {
+      ruleId: string | null;
+      target: string | null;
+      model: string | null;
+    };
     replayed: {
       ruleId: string | null;
       model: string | null;
@@ -15,7 +19,7 @@ export type DashboardInstanceAiGatewayVirtualModelsReplayOutput = {
         error: string | null;
       }[];
       decision: {
-        model: 'clef-flash' | 'clef' | 'jev';
+        model: 'clef-flash' | 'clef' | 'jev' | 'self-hosted';
         source: 'customer' | 'platform' | null;
         cached: boolean;
         forced: string[];
@@ -56,7 +60,12 @@ export type DashboardInstanceAiGatewayVirtualModelsReplayOutput = {
     changed: boolean;
     error: string | null;
   }[];
-  summary: { replayed: number; changed: number; decisionCostUsd: number };
+  summary: {
+    replayed: number;
+    changed: number;
+    decisionCalls: number;
+    decisionCostUsd: number;
+  };
 };
 
 export let mapDashboardInstanceAiGatewayVirtualModelsReplayOutput =
@@ -93,7 +102,7 @@ export let mapDashboardInstanceAiGatewayVirtualModelsReplayOutput =
           ]
         ]
       ],
-      ['summary', 0, [1, ['decision_cost_usd']]]
+      ['summary', 0, [1, ['decision_calls', 'decision_cost_usd']]]
     ],
     1
   );
@@ -101,9 +110,10 @@ export let mapDashboardInstanceAiGatewayVirtualModelsReplayOutput =
 export type DashboardInstanceAiGatewayVirtualModelsReplayBody = {
   definition?:
     | {
+        maxEstimatedRequestCostUsd?: number | undefined;
         decision?:
           | {
-              model: 'clef-flash' | 'clef' | 'jev';
+              model: 'clef-flash' | 'clef' | 'jev' | 'self-hosted';
               connectionId?: string | undefined;
               timeoutMs?: number | undefined;
               onError?: 'default' | 'fail' | undefined;
@@ -134,6 +144,14 @@ export type DashboardInstanceAiGatewayVirtualModelsReplayBody = {
           description?: string | undefined;
           when: string;
           models: { model: string; weight?: number | undefined }[];
+          optimization?:
+            | {
+                priority?:
+                  'weighted' | 'lowest_cost' | 'highest_quality' | undefined;
+                maxEstimatedCostUsd?: number | undefined;
+                minQuality?: number | undefined;
+              }
+            | undefined;
           overrides?:
             | {
                 reasoningEffort?:
@@ -145,6 +163,14 @@ export type DashboardInstanceAiGatewayVirtualModelsReplayBody = {
         }[];
         default: {
           models: { model: string; weight?: number | undefined }[];
+          optimization?:
+            | {
+                priority?:
+                  'weighted' | 'lowest_cost' | 'highest_quality' | undefined;
+                maxEstimatedCostUsd?: number | undefined;
+                minQuality?: number | undefined;
+              }
+            | undefined;
           overrides?:
             | {
                 reasoningEffort?:
@@ -169,6 +195,7 @@ export let mapDashboardInstanceAiGatewayVirtualModelsReplayBody =
       [
         1,
         [
+          'max_estimated_request_cost_usd',
           [
             'decision',
             0,
@@ -203,6 +230,11 @@ export let mapDashboardInstanceAiGatewayVirtualModelsReplayBody =
                 1,
                 [
                   [
+                    'optimization',
+                    0,
+                    [1, ['max_estimated_cost_usd', 'min_quality']]
+                  ],
+                  [
                     'overrides',
                     0,
                     [1, ['reasoning_effort', 'max_output_tokens']]
@@ -216,7 +248,14 @@ export let mapDashboardInstanceAiGatewayVirtualModelsReplayBody =
             0,
             [
               1,
-              [['overrides', 0, [1, ['reasoning_effort', 'max_output_tokens']]]]
+              [
+                [
+                  'optimization',
+                  0,
+                  [1, ['max_estimated_cost_usd', 'min_quality']]
+                ],
+                ['overrides', 0, [1, ['reasoning_effort', 'max_output_tokens']]]
+              ]
             ]
           ],
           ['stickiness', 0, [1, ['metadata_key', 'ttl_seconds']]]

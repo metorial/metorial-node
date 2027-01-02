@@ -324,6 +324,22 @@ export type DashboardInstanceIntegrationsInstancesListQuery = {
     | ('draft' | 'active' | 'archived' | 'deleted')[]
     | undefined;
   id?: string | string[] | undefined;
+  purpose?:
+    | 'standard'
+    | 'consumer_connection'
+    | 'service_account'
+    | 'magic_mcp_backing'
+    | 'adapter_backing'
+    | 'all'
+    | (
+        | 'standard'
+        | 'consumer_connection'
+        | 'service_account'
+        | 'magic_mcp_backing'
+        | 'adapter_backing'
+        | 'all'
+      )[]
+    | undefined;
   integrationId?: string | string[] | undefined;
   providerId?: string | string[] | undefined;
   integrationProviderId?: string | string[] | undefined;

@@ -1,3 +1,4 @@
+import { withRecordValues } from '../../../../../recordValues';
 import { mapObject } from '@metorial/util-resource-mapper/compact';
 
 export type DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput = {
@@ -39,6 +40,18 @@ export type DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput = {
     capabilities: Record<string, any>;
     inputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
     outputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
+    credentialsSchema: {
+      type: 'json_schema';
+      schema: Record<string, any>;
+    } | null;
+    inputInheritance: {
+      id: string;
+      sources: {
+        from: 'credentials' | 'config';
+        fields: Record<string, string>;
+        requiredSourceFields: string[];
+      }[];
+    }[];
     scopes:
       | {
           object: 'provider.capabilities.auth_method.scope';
@@ -78,6 +91,9 @@ export type DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput = {
     metadata: Record<string, any> | null;
     scopes: string[] | null;
     providerId: string;
+    providerAuthMethodId: string | null;
+    authMethodKey: string | null;
+    config: Record<string, any> | null;
     createdAt: Date;
     updatedAt: Date;
   } | null;
@@ -138,6 +154,9 @@ export type DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput = {
       metadata: Record<string, any> | null;
       scopes: string[] | null;
       providerId: string;
+      providerAuthMethodId: string | null;
+      authMethodKey: string | null;
+      config: Record<string, any> | null;
       createdAt: Date;
       updatedAt: Date;
     } | null;
@@ -151,6 +170,18 @@ export type DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput = {
       capabilities: Record<string, any>;
       inputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
       outputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
+      credentialsSchema: {
+        type: 'json_schema';
+        schema: Record<string, any>;
+      } | null;
+      inputInheritance: {
+        id: string;
+        sources: {
+          from: 'credentials' | 'config';
+          fields: Record<string, string>;
+          requiredSourceFields: string[];
+        }[];
+      }[];
       scopes:
         | {
             object: 'provider.capabilities.auth_method.scope';
@@ -209,6 +240,12 @@ export type DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput = {
         };
     providerId: string;
     specificationId: string;
+    values: Record<string, any> | null;
+    inheritedFromCredentialsId: string | null;
+    inheritedFields: Record<
+      string,
+      { ruleId: string; source: 'credentials' | 'config'; sourceField: string }
+    > | null;
     deployment: {
       object: 'provider.deployment#preview';
       id: string;
@@ -267,7 +304,7 @@ export type DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput = {
   expiresAt: Date;
 };
 
-export let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutput =
+let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutputBase =
   /* @__PURE__ */ mapObject<DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput>(
     [
       'provider_id',
@@ -302,6 +339,12 @@ export let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutput =
           [
             'input_schema',
             'output_schema',
+            'credentials_schema',
+            [
+              'input_inheritance',
+              1,
+              [2, [1, [['sources', 0, [2, [1, ['required_source_fields']]]]]]]
+            ],
             'provider_id',
             'provider_specification_id',
             'created_at',
@@ -324,6 +367,8 @@ export let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutput =
             'is_managed',
             'managed_by',
             'provider_id',
+            'provider_auth_method_id',
+            'auth_method_key',
             'created_at',
             'updated_at'
           ]
@@ -354,6 +399,8 @@ export let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutput =
                   'is_managed',
                   'managed_by',
                   'provider_id',
+                  'provider_auth_method_id',
+                  'auth_method_key',
                   'created_at',
                   'updated_at'
                 ]
@@ -367,6 +414,18 @@ export let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutput =
                 [
                   'input_schema',
                   'output_schema',
+                  'credentials_schema',
+                  [
+                    'input_inheritance',
+                    1,
+                    [
+                      2,
+                      [
+                        1,
+                        [['sources', 0, [2, [1, ['required_source_fields']]]]]
+                      ]
+                    ]
+                  ],
                   'provider_id',
                   'provider_specification_id',
                   'created_at',
@@ -410,6 +469,8 @@ export let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutput =
             ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
             'provider_id',
             'specification_id',
+            'inherited_from_credentials_id',
+            'inherited_fields',
             [
               'deployment',
               0,
@@ -470,6 +531,13 @@ export let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutput =
     1
   );
 
+export let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutput =
+  /* @__PURE__ */ withRecordValues(
+    mapDashboardInstanceProviderDeploymentsSetupSessionsCreateOutputBase,
+    ['config', 'inheritedFields'],
+    /* @__PURE__ */ mapObject<unknown>(['rule_id', 'source_field'])
+  );
+
 export type DashboardInstanceProviderDeploymentsSetupSessionsCreateBody = {
   providerId?: string | undefined;
   providerDeploymentId?: string | undefined;
@@ -478,6 +546,7 @@ export type DashboardInstanceProviderDeploymentsSetupSessionsCreateBody = {
   metadata?: Record<string, any> | undefined;
   providerAuthMethodId?: string | undefined;
   providerAuthCredentialsId?: string | undefined;
+  providerConfigId?: string | undefined;
   identityId?: string | undefined;
   consumerId?: string | undefined;
   redirectUrl?: string | undefined;
@@ -510,6 +579,7 @@ export let mapDashboardInstanceProviderDeploymentsSetupSessionsCreateBody =
       'provider_deployment_id',
       'provider_auth_method_id',
       'provider_auth_credentials_id',
+      'provider_config_id',
       'identity_id',
       'consumer_id',
       'redirect_url',

@@ -13,6 +13,9 @@ export type ManagementInstanceProviderDeploymentsAuthCredentialsDeleteOutput = {
   metadata: Record<string, any> | null;
   scopes: string[] | null;
   providerId: string;
+  providerAuthMethodId: string | null;
+  authMethodKey: string | null;
+  config: Record<string, any> | null;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -24,6 +27,8 @@ export let mapManagementInstanceProviderDeploymentsAuthCredentialsDeleteOutput =
       'is_managed',
       'managed_by',
       'provider_id',
+      'provider_auth_method_id',
+      'auth_method_key',
       'created_at',
       'updated_at'
     ],

@@ -1,3 +1,4 @@
+import { withRecordValues } from '../../../../../recordValues';
 import { mapObject } from '@metorial/util-resource-mapper/compact';
 
 export type DashboardInstanceProviderDeploymentsConfigsUpdateOutput = {
@@ -25,6 +26,12 @@ export type DashboardInstanceProviderDeploymentsConfigsUpdateOutput = {
       };
   providerId: string;
   specificationId: string;
+  values: Record<string, any> | null;
+  inheritedFromCredentialsId: string | null;
+  inheritedFields: Record<
+    string,
+    { ruleId: string; source: 'credentials' | 'config'; sourceField: string }
+  > | null;
   deployment: {
     object: 'provider.deployment#preview';
     id: string;
@@ -76,13 +83,15 @@ export type DashboardInstanceProviderDeploymentsConfigsUpdateOutput = {
   updatedAt: Date;
 };
 
-export let mapDashboardInstanceProviderDeploymentsConfigsUpdateOutput =
+let mapDashboardInstanceProviderDeploymentsConfigsUpdateOutputBase =
   /* @__PURE__ */ mapObject<DashboardInstanceProviderDeploymentsConfigsUpdateOutput>(
     [
       'is_default',
       ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
       'provider_id',
       'specification_id',
+      'inherited_from_credentials_id',
+      'inherited_fields',
       [
         'deployment',
         0,
@@ -132,10 +141,17 @@ export let mapDashboardInstanceProviderDeploymentsConfigsUpdateOutput =
     1
   );
 
+export let mapDashboardInstanceProviderDeploymentsConfigsUpdateOutput =
+  /* @__PURE__ */ withRecordValues(
+    mapDashboardInstanceProviderDeploymentsConfigsUpdateOutputBase,
+    ['inheritedFields'],
+    /* @__PURE__ */ mapObject<unknown>(['rule_id', 'source_field'])
+  );
+
 export type DashboardInstanceProviderDeploymentsConfigsUpdateBody = {
-  name?: string | undefined;
-  description?: string | undefined;
-  metadata?: Record<string, any> | undefined;
+  name?: string | null | undefined;
+  description?: string | null | undefined;
+  metadata?: Record<string, any> | null | undefined;
   toolFilters?:
     | (
         | { type: 'tool_keys'; keys: string[] }
@@ -157,9 +173,11 @@ export type DashboardInstanceProviderDeploymentsConfigsUpdateBody = {
       )[]
     | null
     | undefined;
+  value?: Record<string, any> | undefined;
+  detachInheritedFields?: string[] | undefined;
 };
 
 export let mapDashboardInstanceProviderDeploymentsConfigsUpdateBody =
   /* @__PURE__ */ mapObject<DashboardInstanceProviderDeploymentsConfigsUpdateBody>(
-    ['tool_filters']
+    ['tool_filters', 'detach_inherited_fields']
   );

@@ -17,6 +17,8 @@ export type ManagementInstanceAiGatewayTokensRevokeOutput = {
   lastUsedAt: Date | null;
   lastUsedUserAgent: string | null;
   expiresAt: Date | null;
+  suspendedAt: Date | null;
+  suspensionReason: 'consumer_lost_access' | 'restore_required' | null;
   revokedAt: Date | null;
   createdAt: Date;
 };
@@ -28,6 +30,8 @@ export let mapManagementInstanceAiGatewayTokensRevokeOutput =
       'last_used_at',
       'last_used_user_agent',
       'expires_at',
+      'suspended_at',
+      'suspension_reason',
       'revoked_at',
       'created_at'
     ],

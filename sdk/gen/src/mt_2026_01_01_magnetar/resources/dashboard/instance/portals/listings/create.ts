@@ -7,6 +7,7 @@ export type DashboardInstancePortalsListingsCreateOutput = {
   description: string | null;
   readme: string | null;
   isDiscoverable: boolean;
+  integrationId: string | null;
   access:
     | {
         type: 'provider_template';
@@ -27,7 +28,7 @@ export type DashboardInstancePortalsListingsCreateOutput = {
         magicMcpServer: {
           object: 'magic_mcp.server#preview';
           id: string;
-          status: 'active' | 'archived' | 'deleted';
+          status: 'active' | 'disabled' | 'archived' | 'deleted';
           name: string | null;
           description: string | null;
         };
@@ -93,6 +94,7 @@ export let mapDashboardInstancePortalsListingsCreateOutput =
   /* @__PURE__ */ mapObject<DashboardInstancePortalsListingsCreateOutput>(
     [
       'is_discoverable',
+      'integration_id',
       [
         'access',
         0,
@@ -132,7 +134,12 @@ export type DashboardInstancePortalsListingsCreateBody = {
   readme?: string | null | undefined;
   isDiscoverable?: boolean | undefined;
   access:
-    | { type: 'provider_template'; providerTemplateId: string }
+    | {
+        type: 'provider_template';
+        connectorId?: string | undefined;
+        providerTemplateId?: string | undefined;
+      }
+    | { type: 'integration'; integrationId: string }
     | { type: 'magic_mcp_server'; magicMcpServerId: string }
     | { type: 'skill'; skillId: string }
     | { type: 'skill_template'; skillTemplateId: string }
@@ -154,7 +161,9 @@ export let mapDashboardInstancePortalsListingsCreateBody =
             [
               1,
               [
+                'connector_id',
                 'provider_template_id',
+                'integration_id',
                 'magic_mcp_server_id',
                 'skill_id',
                 'skill_template_id',

@@ -9,6 +9,9 @@ export type DashboardInstancePortalsCreateOutput = {
   description: string | null;
   allowConsumerSkillAuthoring: boolean;
   allowConsumerSkillPublishing: boolean;
+  allowConsumerAiRequests: boolean;
+  toolMode: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code';
+  allowClientToolMode: boolean;
   skillConfiguration: {
     object: 'portal.skill_configuration';
     id: string;
@@ -33,6 +36,9 @@ export let mapDashboardInstancePortalsCreateOutput =
     [
       'allow_consumer_skill_authoring',
       'allow_consumer_skill_publishing',
+      'allow_consumer_ai_requests',
+      'tool_mode',
+      'allow_client_tool_mode',
       [
         'skill_configuration',
         1,
@@ -65,6 +71,9 @@ export type DashboardInstancePortalsCreateBody = {
   sessionExpiryTimeInSeconds?: number | undefined;
   allowConsumerSkillAuthoring?: boolean | undefined;
   allowConsumerSkillPublishing?: boolean | undefined;
+  allowConsumerAiRequests?: boolean | undefined;
+  toolMode?: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code' | undefined;
+  allowClientToolMode?: boolean | undefined;
 };
 
 export let mapDashboardInstancePortalsCreateBody =
@@ -72,5 +81,8 @@ export let mapDashboardInstancePortalsCreateBody =
     'allowed_redirect_url_filters',
     'session_expiry_time_in_seconds',
     'allow_consumer_skill_authoring',
-    'allow_consumer_skill_publishing'
+    'allow_consumer_skill_publishing',
+    'allow_consumer_ai_requests',
+    'tool_mode',
+    'allow_client_tool_mode'
   ]);

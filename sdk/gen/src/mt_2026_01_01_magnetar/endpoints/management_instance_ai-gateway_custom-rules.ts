@@ -54,7 +54,7 @@ export class MetorialManagementInstanceAiGatewayCustomRulesEndpoint {
    */
   get(
     instanceId: string,
-    query?: DashboardInstanceAiGatewayCustomRulesGetQuery,
+    query: DashboardInstanceAiGatewayCustomRulesGetQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayCustomRulesGetOutput> {
     let path = `instances/${encodeURIComponent(instanceId)}/ai-gateway/custom-rules`;

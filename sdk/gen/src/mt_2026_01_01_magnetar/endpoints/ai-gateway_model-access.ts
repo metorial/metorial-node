@@ -60,7 +60,7 @@ export class MetorialAiGatewayModelAccessEndpoint {
    * @see https://metorial.com/docs
    */
   getPolicy(
-    query?: DashboardInstanceAiGatewayModelAccessGetPolicyQuery,
+    query: DashboardInstanceAiGatewayModelAccessGetPolicyQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayModelAccessGetPolicyOutput> {
     let path = 'ai-gateway/model-access/policy';
@@ -154,7 +154,7 @@ export class MetorialAiGatewayModelAccessEndpoint {
    * @see https://metorial.com/docs
    */
   evaluate(
-    query?: DashboardInstanceAiGatewayModelAccessEvaluateQuery,
+    query: DashboardInstanceAiGatewayModelAccessEvaluateQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayModelAccessEvaluateOutput> {
     let path = 'ai-gateway/model-access/evaluate';

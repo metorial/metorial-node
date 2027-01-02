@@ -10,6 +10,7 @@ export type AiGatewayVirtualModelsInsightsGetOutput = {
     requests: number;
     failed: number;
     billedUsd: number;
+    gatewayFeeUsd: number;
     inputTokens: number;
     outputTokens: number;
     avgTotalMs: number | null;
@@ -22,6 +23,7 @@ export type AiGatewayVirtualModelsInsightsGetOutput = {
     avgLatencyMs: number | null;
   };
   billedUsd: number;
+  gatewayFeeUsd: number;
   savings: {
     baselineModel: string;
     baselineUsd: number;
@@ -44,6 +46,7 @@ export let mapAiGatewayVirtualModelsInsightsGetOutput =
           [
             'rule_id',
             'billed_usd',
+            'gateway_fee_usd',
             'input_tokens',
             'output_tokens',
             'avg_total_ms'
@@ -53,6 +56,7 @@ export let mapAiGatewayVirtualModelsInsightsGetOutput =
     ],
     ['decision', 0, [1, ['cost_usd', 'avg_latency_ms']]],
     'billed_usd',
+    'gateway_fee_usd',
     [
       'savings',
       0,

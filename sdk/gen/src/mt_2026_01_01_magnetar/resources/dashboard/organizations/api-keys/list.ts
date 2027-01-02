@@ -72,6 +72,7 @@ export type DashboardOrganizationsApiKeysListOutput = {
           slug: string;
           name: string;
           assistantEnabled: boolean;
+          allowAuthConfigImport: boolean;
           organizationId: string;
           createdAt: Date;
           updatedAt: Date;
@@ -171,6 +172,7 @@ export let mapDashboardOrganizationsApiKeysListOutput =
                           1,
                           [
                             'assistant_enabled',
+                            'allow_auth_config_import',
                             'organization_id',
                             'created_at',
                             'updated_at'

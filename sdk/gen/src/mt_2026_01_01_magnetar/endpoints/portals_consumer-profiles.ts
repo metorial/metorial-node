@@ -179,7 +179,7 @@ export class MetorialPortalsConsumerProfilesEndpoint {
 
   /**
    * @name Assign portal consumer profile groups
-   * @description Assigns one or more groups to a portal consumer profile.
+   * @description Assigns one or more groups to a portal consumer profile. Cost groups and groups that grant access to server lookups require AI Gateway management permission.
    *
    * @param `portalId` - string
    * @param `consumerProfileId` - string
@@ -213,7 +213,7 @@ export class MetorialPortalsConsumerProfilesEndpoint {
 
   /**
    * @name Unassign portal consumer profile groups
-   * @description Removes one or more groups from a portal consumer profile.
+   * @description Removes one or more groups from a portal consumer profile. Cost groups and groups that grant access to server lookups require AI Gateway management permission.
    *
    * @param `portalId` - string
    * @param `consumerProfileId` - string

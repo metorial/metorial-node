@@ -104,6 +104,7 @@ export type AiGatewayCustomRulesUpdateBody = {
   scope: 'instance' | 'token' | 'consumer';
   tokenId?: string | undefined;
   consumerId?: string | undefined;
+  expectedUpdatedAt?: Date | undefined;
   config: {
     guardrails?:
       | {
@@ -179,24 +180,28 @@ export type AiGatewayCustomRulesUpdateBody = {
 };
 
 export let mapAiGatewayCustomRulesUpdateBody =
-  /* @__PURE__ */ mapObject<AiGatewayCustomRulesUpdateBody>([
-    'token_id',
-    'consumer_id',
+  /* @__PURE__ */ mapObject<AiGatewayCustomRulesUpdateBody>(
     [
-      'config',
-      0,
+      'token_id',
+      'consumer_id',
+      'expected_updated_at',
       [
-        1,
+        'config',
+        0,
         [
+          1,
           [
-            'guardrails',
-            0,
-            [1, [['blocked_terms', 1, [1, ['include_inherited']]]]]
-          ],
-          ['response_cache', 1, [1, ['ttl_seconds']]],
-          'prompt_caching',
-          ['data', 0, [1, ['content_logging']]]
+            [
+              'guardrails',
+              0,
+              [1, [['blocked_terms', 1, [1, ['include_inherited']]]]]
+            ],
+            ['response_cache', 1, [1, ['ttl_seconds']]],
+            'prompt_caching',
+            ['data', 0, [1, ['content_logging']]]
+          ]
         ]
       ]
-    ]
-  ]);
+    ],
+    1
+  );
