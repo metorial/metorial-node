@@ -686,165 +686,6 @@ export interface CustomProvider extends Resource {
   readonly id: Ref<'custom_provider'>;
 }
 
-export type MagicMcpEndpointArgs = {
-  /** Display name. */
-  name?: Input<string>;
-  /** Free-text description. */
-  description?: Input<string>;
-  /** Custom data to identify or organize the endpoint. Replaces existing metadata. */
-  metadata?: Record<string, Input<string>>;
-  /** Expose skill editing tools on this endpoint so the connecting consumer can read and edit the skills they have access to. Only connections authenticated with a magic MCP token bound to a single consumer get the tools; connections using a publishable key do not. Requires skills to be enabled for the instance and consumer skill editing to be allowed for the project. The tools disappear if either is turned off later. */
-  enableSkillEditing?: Input<boolean>;
-  /** Serve skills on this endpoint over MCP (the skills extension: skill:// resources, skills/list and skills/get) so the connecting consumer can read the skills they have access to. Only connections authenticated with a magic MCP token bound to a single consumer get the skills. Requires skills to be enabled for the instance. */
-  enableSkillResources?: Input<boolean>;
-  /** Which skills the endpoint exposes, both as skill resources and through the skill editing tools. Defaults to all skills the consumer has access to. A `selected` selection on a consumer-owned endpoint requires the project to allow skill selection. */
-  skillSelection?: {
-    /** Expose every skill the consumer has access to. */
-    type: Input<'all' | 'selected'>;
-    /** IDs of the skills to expose. */
-    skillIds?: (Ref<'skill'> | string)[];
-    /** IDs of the skill groups to expose. Membership is resolved on every request. */
-    skillGroupIds?: (Ref<'skill_group'> | string)[];
-  };
-  /** What the endpoint routes to. */
-  members?: {
-    /** Server to route to. */
-    magicMcpServerId: Ref<'magic_mcp_server'> | string;
-    /** Limits which tools the provider can call. Omitted allows all tools. */
-    toolFilters?: {
-      type: Input<
-        | 'tool_keys'
-        | 'tool_categories'
-        | 'tool_regex'
-        | 'resource_regex'
-        | 'resource_uris'
-        | 'prompt_keys'
-        | 'prompt_regex'
-      >;
-      keys?: Input<string>[];
-      pattern?: Input<string>;
-      uris?: Input<string>[];
-    }[];
-  }[];
-};
-
-export interface MagicMcpEndpoint extends Resource {
-  /** Display name. */
-  readonly name: Expression<string>;
-  /** Free-text description. */
-  readonly description: Expression<string>;
-  /** Custom data to identify or organize the endpoint. Replaces existing metadata. */
-  readonly metadata: ExpressionMap;
-  /** Expose skill editing tools on this endpoint so the connecting consumer can read and edit the skills they have access to. Only connections authenticated with a magic MCP token bound to a single consumer get the tools; connections using a publishable key do not. Requires skills to be enabled for the instance and consumer skill editing to be allowed for the project. The tools disappear if either is turned off later. */
-  readonly enableSkillEditing: Expression<boolean>;
-  /** Serve skills on this endpoint over MCP (the skills extension: skill:// resources, skills/list and skills/get) so the connecting consumer can read the skills they have access to. Only connections authenticated with a magic MCP token bound to a single consumer get the skills. Requires skills to be enabled for the instance. */
-  readonly enableSkillResources: Expression<boolean>;
-  /** Which skills the endpoint exposes, both as skill resources and through the skill editing tools. Defaults to all skills the consumer has access to. A `selected` selection on a consumer-owned endpoint requires the project to allow skill selection. */
-  readonly skillSelection: Expression<unknown>;
-  /** What the endpoint routes to. */
-  readonly members: Expression<unknown>;
-  /** URL-safe name, unique within the instance. */
-  readonly slug: Expression<string>;
-  /** Connection URL for the endpoint. */
-  readonly url: Expression<string>;
-  /** Unique ID. */
-  readonly id: Ref<'magic_mcp_endpoint'>;
-}
-
-export type MagicMcpGroupArgs = {
-  /** Display name. */
-  name: Input<string>;
-  /** Free-text description. */
-  description?: Input<string>;
-  /** Custom data to identify or organize the group. Replaces existing metadata. */
-  metadata?: Record<string, Input<string>>;
-  /** Servers to add to the group. */
-  magicMcpServerIds?: (Ref<'magic_mcp_server'> | string)[];
-};
-
-export interface MagicMcpGroup extends Resource {
-  /** Display name. */
-  readonly name: Expression<string>;
-  /** Free-text description. */
-  readonly description: Expression<string>;
-  /** Custom data to identify or organize the group. Replaces existing metadata. */
-  readonly metadata: ExpressionMap;
-  /** Servers to add to the group. */
-  readonly magicMcpServerIds: Expression<unknown>;
-  /** URL-safe name, unique within the instance. */
-  readonly slug: Expression<string>;
-  /** Unique ID. */
-  readonly id: Ref<'magic_mcp_group'>;
-}
-
-export type MagicMcpServerArgs = {
-  /** Display name. */
-  name?: Input<string>;
-  /** Free-text description. */
-  description?: Input<string>;
-  /** Custom data to identify or organize the server. Replaces existing metadata. */
-  metadata?: Record<string, Input<string>>;
-  /** Connector to make the server from. The server uses one of its providers. To use several, make a server for each and combine them in a `metorial_magic_mcp_endpoint`. */
-  connectorId: Ref<'connector'> | string;
-  /** Which `metorial_provider` setup of the connector it uses. Defaults to the first one. */
-  providerSetupId?: Ref<'provider'> | string;
-  /** Account the server signs in with. Removing it from the config keeps the account that is set. */
-  authConfigId?: Ref<'provider_auth_config'> | string;
-};
-
-export interface MagicMcpServer extends Resource {
-  /** Display name. */
-  readonly name: Expression<string>;
-  /** Free-text description. */
-  readonly description: Expression<string>;
-  /** Custom data to identify or organize the server. Replaces existing metadata. */
-  readonly metadata: ExpressionMap;
-  /** Connector to make the server from. The server uses one of its providers. To use several, make a server for each and combine them in a `metorial_magic_mcp_endpoint`. */
-  readonly connectorId: Ref<'connector'>;
-  /** Which `metorial_provider` setup of the connector it uses. Defaults to the first one. */
-  readonly providerSetupId: Ref<'provider'>;
-  /** Account the server signs in with. Removing it from the config keeps the account that is set. */
-  readonly authConfigId: Ref<'provider_auth_config'>;
-  /** Connection targets for the server. */
-  readonly endpoints: Expression<unknown>;
-  /** Unique ID. */
-  readonly id: Ref<'magic_mcp_server'>;
-}
-
-export type MagicMcpTokenArgs = {
-  /** Display name. */
-  name: Input<string>;
-  /** Free-text description. */
-  description?: Input<string>;
-  /** Custom data to identify or organize the token. Replaces existing metadata. */
-  metadata?: Record<string, Input<string>>;
-  /** Server to bind the token to. */
-  magicMcpServerId?: Ref<'magic_mcp_server'> | string;
-  /** Endpoint to bind the token to. */
-  magicMcpEndpointId?: Ref<'magic_mcp_endpoint'> | string;
-  /** Limits the token to the servers of these groups. Removing the last group makes a new token, because the old one would reach every server. */
-  magicMcpGroupIds?: (Ref<'magic_mcp_group'> | string)[];
-};
-
-export interface MagicMcpToken extends Resource {
-  /** Display name. */
-  readonly name: Expression<string>;
-  /** Free-text description. */
-  readonly description: Expression<string>;
-  /** Custom data to identify or organize the token. Replaces existing metadata. */
-  readonly metadata: ExpressionMap;
-  /** Server to bind the token to. */
-  readonly magicMcpServerId: Ref<'magic_mcp_server'>;
-  /** Endpoint to bind the token to. */
-  readonly magicMcpEndpointId: Ref<'magic_mcp_endpoint'>;
-  /** Limits the token to the servers of these groups. Removing the last group makes a new token, because the old one would reach every server. */
-  readonly magicMcpGroupIds: Expression<unknown>;
-  /** Bearer token used against the connection API. */
-  readonly secret: Expression<string>;
-  /** Unique ID. */
-  readonly id: Ref<'magic_mcp_token'>;
-}
-
 export type PortalArgs = {
   /** Display name. */
   name: Input<string>;
@@ -902,7 +743,7 @@ export interface Portal extends Resource {
   /** URL-safe name, unique across Metorial. */
   readonly slug: Expression<string>;
   /** The MCP connection URL for the portal. */
-  readonly magicMcpUrl: Expression<string>;
+  readonly mcpUrl: Expression<string>;
   /** Addresses consumers open the portal at. */
   readonly urls: Expression<unknown>;
   /** Unique ID. */
@@ -924,7 +765,6 @@ export type PortalAccessArgs = {
   | {
       /** Connector the group gets access to. */
       connectorId: Ref<'connector'> | string;
-      magicMcpServerId?: never;
       skillId?: never;
       skillTemplateId?: never;
       skillGroupId?: never;
@@ -934,18 +774,6 @@ export type PortalAccessArgs = {
     }
   | {
       connectorId?: never;
-      /** Magic MCP server the rule grants access to. */
-      magicMcpServerId: Ref<'magic_mcp_server'> | string;
-      skillId?: never;
-      skillTemplateId?: never;
-      skillGroupId?: never;
-      skillMarketplaceId?: never;
-      skillPluginId?: never;
-      permission?: never;
-    }
-  | {
-      connectorId?: never;
-      magicMcpServerId?: never;
       /** Skill the rule grants access to. */
       skillId: Ref<'skill'> | string;
       skillTemplateId?: never;
@@ -957,7 +785,6 @@ export type PortalAccessArgs = {
     }
   | {
       connectorId?: never;
-      magicMcpServerId?: never;
       skillId?: never;
       /** Skill template the rule grants access to. */
       skillTemplateId: Ref<'skill_template'> | string;
@@ -968,7 +795,6 @@ export type PortalAccessArgs = {
     }
   | {
       connectorId?: never;
-      magicMcpServerId?: never;
       skillId?: never;
       skillTemplateId?: never;
       /** Skill group the rule grants access to. */
@@ -980,7 +806,6 @@ export type PortalAccessArgs = {
     }
   | {
       connectorId?: never;
-      magicMcpServerId?: never;
       skillId?: never;
       skillTemplateId?: never;
       skillGroupId?: never;
@@ -992,7 +817,6 @@ export type PortalAccessArgs = {
     }
   | {
       connectorId?: never;
-      magicMcpServerId?: never;
       skillId?: never;
       skillTemplateId?: never;
       skillGroupId?: never;
@@ -1017,8 +841,6 @@ export interface PortalAccess extends Resource {
   readonly readme: Expression<string>;
   /** Connector the group gets access to. */
   readonly connectorId: Ref<'connector'>;
-  /** Magic MCP server the rule grants access to. */
-  readonly magicMcpServerId: Ref<'magic_mcp_server'>;
   /** Skill the rule grants access to. */
   readonly skillId: Ref<'skill'>;
   /** What the group can do with the skill. */
@@ -1050,7 +872,6 @@ export type PortalListingArgs = {
   | {
       /** Connector the listing is for. */
       connectorId: Ref<'connector'> | string;
-      magicMcpServerId?: never;
       skillId?: never;
       skillTemplateId?: never;
       skillGroupId?: never;
@@ -1058,16 +879,6 @@ export type PortalListingArgs = {
     }
   | {
       connectorId?: never;
-      /** Magic MCP server the listing is for. */
-      magicMcpServerId: Ref<'magic_mcp_server'> | string;
-      skillId?: never;
-      skillTemplateId?: never;
-      skillGroupId?: never;
-      skillMarketplaceId?: never;
-    }
-  | {
-      connectorId?: never;
-      magicMcpServerId?: never;
       /** Skill the listing is for. */
       skillId: Ref<'skill'> | string;
       skillTemplateId?: never;
@@ -1076,7 +887,6 @@ export type PortalListingArgs = {
     }
   | {
       connectorId?: never;
-      magicMcpServerId?: never;
       skillId?: never;
       /** Skill template the listing is for. */
       skillTemplateId: Ref<'skill_template'> | string;
@@ -1085,7 +895,6 @@ export type PortalListingArgs = {
     }
   | {
       connectorId?: never;
-      magicMcpServerId?: never;
       skillId?: never;
       skillTemplateId?: never;
       /** Skill group the listing is for. */
@@ -1094,7 +903,6 @@ export type PortalListingArgs = {
     }
   | {
       connectorId?: never;
-      magicMcpServerId?: never;
       skillId?: never;
       skillTemplateId?: never;
       skillGroupId?: never;
@@ -1116,8 +924,6 @@ export interface PortalListing extends Resource {
   readonly isDiscoverable: Expression<boolean>;
   /** Connector the listing is for. */
   readonly connectorId: Ref<'connector'>;
-  /** Magic MCP server the listing is for. */
-  readonly magicMcpServerId: Ref<'magic_mcp_server'>;
   /** Skill the listing is for. */
   readonly skillId: Ref<'skill'>;
   /** Skill template the listing is for. */
@@ -1717,7 +1523,7 @@ export interface PortalData {
   /** URL-safe name, unique across Metorial. */
   readonly slug: Expression<string>;
   /** The MCP connection URL for the portal. */
-  readonly magicMcpUrl: Expression<string>;
+  readonly mcpUrl: Expression<string>;
   /** Addresses consumers open the portal at. */
   readonly urls: Expression<unknown>;
   /** Unique ID. */
@@ -1904,30 +1710,6 @@ export interface Resources {
     args: CustomProviderArgs,
     options?: ResourceOptions
   ): CustomProvider;
-  /** A magic MCP endpoint is one connection URL that routes to several members, each a magic MCP server the endpoint exposes tools from. */
-  magicMcpEndpoint(
-    name: string,
-    args: MagicMcpEndpointArgs,
-    options?: ResourceOptions
-  ): MagicMcpEndpoint;
-  /** A magic MCP group is a set of magic MCP servers that a token can be scoped to. */
-  magicMcpGroup(
-    name: string,
-    args: MagicMcpGroupArgs,
-    options?: ResourceOptions
-  ): MagicMcpGroup;
-  /** A magic MCP server is a stable MCP entrypoint with its own providers and tool filters. Servers can be grouped and bound to tokens, or combined behind an endpoint. */
-  magicMcpServer(
-    name: string,
-    args: MagicMcpServerArgs,
-    options?: ResourceOptions
-  ): MagicMcpServer;
-  /** A magic MCP token is a credential that authorizes access to magic MCP servers and endpoints. */
-  magicMcpToken(
-    name: string,
-    args: MagicMcpTokenArgs,
-    options?: ResourceOptions
-  ): MagicMcpToken;
   /** A portal is a branded catalog of connectors and skills for the people you share them with. Each portal has its own people, groups and access rules. */
   portal(name: string, args: PortalArgs, options?: ResourceOptions): Portal;
   /** Gives a consumer group access to one thing in a portal, such as a connector or a skill. */

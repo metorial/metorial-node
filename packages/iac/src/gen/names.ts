@@ -972,70 +972,6 @@ export let resourceNames: Record<string, [string, Names]> = {
       providerId: 'provider_id'
     }
   ],
-  magicMcpEndpoint: [
-    'magic_mcp_endpoint',
-    {
-      id: 'id',
-      name: 'name',
-      description: 'description',
-      metadata: 'metadata',
-      enableSkillEditing: 'enable_skill_editing',
-      enableSkillResources: 'enable_skill_resources',
-      skillSelection: [
-        'skill_selection',
-        { type: 'type', skillIds: 'skill_ids', skillGroupIds: 'skill_group_ids' }
-      ],
-      members: [
-        'members',
-        {
-          magicMcpServerId: 'magic_mcp_server_id',
-          toolFilters: [
-            'tool_filters',
-            { type: 'type', keys: 'keys', pattern: 'pattern', uris: 'uris' }
-          ]
-        }
-      ],
-      slug: 'slug',
-      url: 'url'
-    }
-  ],
-  magicMcpGroup: [
-    'magic_mcp_group',
-    {
-      id: 'id',
-      name: 'name',
-      description: 'description',
-      metadata: 'metadata',
-      magicMcpServerIds: 'magic_mcp_server_ids',
-      slug: 'slug'
-    }
-  ],
-  magicMcpServer: [
-    'magic_mcp_server',
-    {
-      id: 'id',
-      name: 'name',
-      description: 'description',
-      metadata: 'metadata',
-      connectorId: 'connector_id',
-      providerSetupId: 'provider_setup_id',
-      authConfigId: 'auth_config_id',
-      endpoints: ['endpoints', { id: 'id', alias: 'alias', url: 'url' }]
-    }
-  ],
-  magicMcpToken: [
-    'magic_mcp_token',
-    {
-      id: 'id',
-      name: 'name',
-      description: 'description',
-      metadata: 'metadata',
-      magicMcpServerId: 'magic_mcp_server_id',
-      magicMcpEndpointId: 'magic_mcp_endpoint_id',
-      magicMcpGroupIds: 'magic_mcp_group_ids',
-      secret: 'secret'
-    }
-  ],
   portal: [
     'portal',
     {
@@ -1058,7 +994,7 @@ export let resourceNames: Record<string, [string, Names]> = {
         }
       ],
       slug: 'slug',
-      magicMcpUrl: 'magic_mcp_url',
+      mcpUrl: 'mcp_url',
       urls: ['urls', { type: 'type', url: 'url' }]
     }
   ],
@@ -1072,7 +1008,6 @@ export let resourceNames: Record<string, [string, Names]> = {
       description: 'description',
       readme: 'readme',
       connectorId: 'connector_id',
-      magicMcpServerId: 'magic_mcp_server_id',
       skillId: 'skill_id',
       permission: 'permission',
       skillTemplateId: 'skill_template_id',
@@ -1091,7 +1026,6 @@ export let resourceNames: Record<string, [string, Names]> = {
       readme: 'readme',
       isDiscoverable: 'is_discoverable',
       connectorId: 'connector_id',
-      magicMcpServerId: 'magic_mcp_server_id',
       skillId: 'skill_id',
       skillTemplateId: 'skill_template_id',
       skillGroupId: 'skill_group_id',
@@ -1322,7 +1256,7 @@ export let dataSourceNames: Record<string, [string, Names]> = {
         }
       ],
       slug: 'slug',
-      magicMcpUrl: 'magic_mcp_url',
+      mcpUrl: 'mcp_url',
       urls: ['urls', { type: 'type', url: 'url' }]
     }
   ],
