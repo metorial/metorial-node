@@ -5,9 +5,35 @@ export type DashboardInstanceCustomProvidersCreateOutput = {
   id: string;
   status: 'active' | 'archived' | 'deleted';
   type: 'function' | 'container' | 'remote';
+  latestVersionStatus:
+    | 'queued'
+    | 'deploying'
+    | 'deployment_succeeded'
+    | 'deployment_failed'
+    | null;
   name: string;
   description: string | null;
   metadata: Record<string, any> | null;
+  imageUrl: string;
+  readme: string | null;
+  categories: {
+    object: 'provider.listing_category';
+    id: string;
+    name: string;
+    description: string;
+    slug: string;
+    createdAt: Date;
+    updatedAt: Date;
+  }[];
+  groups: {
+    object: 'provider.listing_group';
+    id: string;
+    name: string;
+    description: string | null;
+    slug: string;
+    createdAt: Date;
+    updatedAt: Date;
+  }[];
   draft: {
     object:
       | 'custom_provider.draft#function'
@@ -26,8 +52,10 @@ export type DashboardInstanceCustomProvidersCreateOutput = {
           object: 'custom_provider.draft.remote';
           url: string;
           transport: 'sse' | 'streamable_http' | 'stateless';
+          oauthConfig: Record<string, any> | null;
         }
       | undefined;
+    runtime?: { identifier: string; version: string } | undefined;
     config: {
       object: 'custom_provider.draft.config';
       schema: { type: 'json_schema'; schema: Record<string, any> };
@@ -96,6 +124,10 @@ export type DashboardInstanceCustomProvidersCreateOutput = {
 export let mapDashboardInstanceCustomProvidersCreateOutput =
   /* @__PURE__ */ mapObject<DashboardInstanceCustomProvidersCreateOutput>(
     [
+      'latest_version_status',
+      'image_url',
+      ['categories', 0, [2, 8]],
+      ['groups', 0, [2, 8]],
       [
         'draft',
         0,
@@ -110,7 +142,7 @@ export let mapDashboardInstanceCustomProvidersCreateOutput =
                 ['container_registry', 'container_image_tag', 'container_image']
               ]
             ],
-            'remote_mcp_server'
+            ['remote_mcp_server', 1, [1, ['oauth_config']]]
           ]
         ]
       ],
@@ -152,6 +184,9 @@ export type DashboardInstanceCustomProvidersCreateBody = {
   name: string;
   description?: string | undefined;
   metadata?: Record<string, any> | undefined;
+  imageFileId?: string | null | undefined;
+  categoryIds?: string[] | undefined;
+  groupIds?: string[] | undefined;
   from:
     | {
         type: 'container';
@@ -162,7 +197,7 @@ export type DashboardInstanceCustomProvidersCreateBody = {
     | {
         type: 'remote';
         remoteUrl: string;
-        oauthConfig?: Record<string, any> | undefined;
+        oauthConfig?: Record<string, any> | null | undefined;
         protocol: 'sse' | 'streamable_http' | 'stateless';
       }
     | {
@@ -172,17 +207,13 @@ export type DashboardInstanceCustomProvidersCreateBody = {
           content: string;
           encoding?: 'utf-8' | 'base64' | undefined;
         }[];
-        env: Record<string, string>;
-        runtime:
-          | { identifier: 'nodejs'; version: '24.x' | '22.x' }
-          | { identifier: 'python'; version: '3.14' | '3.13' | '3.12' };
+        env?: Record<string, string> | undefined;
+        runtime: { identifier: 'nodejs'; version: '24.x' | '22.x' };
       }
     | {
         type: 'function';
-        env: Record<string, string>;
-        runtime:
-          | { identifier: 'nodejs'; version: '24.x' | '22.x' }
-          | { identifier: 'python'; version: '3.14' | '3.13' | '3.12' };
+        env?: Record<string, string> | undefined;
+        runtime: { identifier: 'nodejs'; version: '24.x' | '22.x' };
         repository:
           | { repositoryId: string; branch: string; path?: string | undefined }
           | {
@@ -197,6 +228,9 @@ export type DashboardInstanceCustomProvidersCreateBody = {
 
 export let mapDashboardInstanceCustomProvidersCreateBody =
   /* @__PURE__ */ mapObject<DashboardInstanceCustomProvidersCreateBody>([
+    'image_file_id',
+    'category_ids',
+    'group_ids',
     [
       'from',
       0,

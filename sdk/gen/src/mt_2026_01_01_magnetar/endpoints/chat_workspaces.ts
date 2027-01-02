@@ -52,7 +52,7 @@ export class MetorialChatWorkspacesEndpoint {
    * @see https://metorial.com/docs
    */
   list(
-    query?: DashboardInstanceChatWorkspacesListQuery,
+    query: DashboardInstanceChatWorkspacesListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceChatWorkspacesListOutput> {
     let path = 'chat/workspaces';
@@ -84,7 +84,7 @@ export class MetorialChatWorkspacesEndpoint {
    */
   get(
     chatWorkspaceId: string,
-    query?: DashboardInstanceChatWorkspacesGetQuery,
+    query: DashboardInstanceChatWorkspacesGetQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceChatWorkspacesGetOutput> {
     let path = `chat/workspaces/${encodeURIComponent(chatWorkspaceId)}`;

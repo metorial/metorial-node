@@ -7,9 +7,12 @@ export type SessionsConnectionsListOutput = {
     id: string;
     connectionState: 'connected' | 'disconnected';
     transport: 'mcp' | 'tool_call' | 'metorial_protocol' | 'system';
+    toolMode: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code' | null;
     usage: {
       totalProductiveClientMessageCount: number;
       totalProductiveProviderMessageCount: number;
+      flowBlockedCallCount: number;
+      flowFlaggedCallCount: number;
     };
     mcp: {
       capabilities: Record<string, any>;
@@ -57,6 +60,7 @@ export let mapSessionsConnectionsListOutput =
         1,
         [
           'connection_state',
+          'tool_mode',
           [
             'usage',
             0,
@@ -64,7 +68,9 @@ export let mapSessionsConnectionsListOutput =
               1,
               [
                 'total_productive_client_message_count',
-                'total_productive_provider_message_count'
+                'total_productive_provider_message_count',
+                'flow_blocked_call_count',
+                'flow_flagged_call_count'
               ]
             ]
           ],
@@ -120,6 +126,37 @@ export type SessionsConnectionsListQuery = {
   sessionId?: string | string[] | undefined;
   sessionProviderId?: string | string[] | undefined;
   participantId?: string | string[] | undefined;
+  connectorId?: string | string[] | undefined;
+  providerId?: string | string[] | undefined;
+  providerDeploymentId?: string | string[] | undefined;
+  providerConfigId?: string | string[] | undefined;
+  providerAuthConfigId?: string | string[] | undefined;
+  toolId?: string | string[] | undefined;
+  consumerGroupId?: string | string[] | undefined;
+  outcome?:
+    | 'connected'
+    | 'waiting_for_response'
+    | 'failed'
+    | 'blocked'
+    | 'flagged'
+    | 'warning'
+    | (
+        | 'connected'
+        | 'waiting_for_response'
+        | 'failed'
+        | 'blocked'
+        | 'flagged'
+        | 'warning'
+      )[]
+    | undefined;
+  toolMode?:
+    | 'tools'
+    | 'hybrid_readonly'
+    | 'hybrid'
+    | 'code'
+    | ('tools' | 'hybrid_readonly' | 'hybrid' | 'code')[]
+    | undefined;
+  search?: string | undefined;
   createdAt?: { gt?: Date | undefined; lt?: Date | undefined } | undefined;
   updatedAt?: { gt?: Date | undefined; lt?: Date | undefined } | undefined;
 };
@@ -143,6 +180,14 @@ export let mapSessionsConnectionsListQuery =
             'session_id',
             'session_provider_id',
             'participant_id',
+            'connector_id',
+            'provider_id',
+            'provider_deployment_id',
+            'provider_config_id',
+            'provider_auth_config_id',
+            'tool_id',
+            'consumer_group_id',
+            'tool_mode',
             ['created_at', 1, 5],
             ['updated_at', 1, 5]
           ]

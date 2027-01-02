@@ -13,7 +13,7 @@ export type MagicMcpTokensUpdateOutput = {
   server: {
     object: 'magic_mcp.server#preview';
     id: string;
-    status: 'active' | 'archived' | 'deleted';
+    status: 'active' | 'disabled' | 'archived' | 'deleted';
     name: string | null;
     description: string | null;
   } | null;
@@ -49,7 +49,7 @@ export let mapMagicMcpTokensUpdateOutput =
 
 export type MagicMcpTokensUpdateBody = {
   name?: string | undefined;
-  description?: string | undefined;
+  description?: string | null | undefined;
   metadata?: Record<string, any> | undefined;
 };
 

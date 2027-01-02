@@ -19,7 +19,7 @@ export let mapDashboardInstancePortalsConsumerGroupsUpdateOutput =
 
 export type DashboardInstancePortalsConsumerGroupsUpdateBody = {
   name?: string | undefined;
-  description?: string | undefined;
+  description?: string | null | undefined;
   isDefault?: boolean | undefined;
 };
 

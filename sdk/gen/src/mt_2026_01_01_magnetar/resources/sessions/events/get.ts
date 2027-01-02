@@ -22,9 +22,12 @@ export type SessionsEventsGetOutput = {
     id: string;
     connectionState: 'connected' | 'disconnected';
     transport: 'mcp' | 'tool_call' | 'metorial_protocol' | 'system';
+    toolMode: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code' | null;
     usage: {
       totalProductiveClientMessageCount: number;
       totalProductiveProviderMessageCount: number;
+      flowBlockedCallCount: number;
+      flowFlaggedCallCount: number;
     };
     mcp: {
       capabilities: Record<string, any>;
@@ -152,6 +155,7 @@ export type SessionsEventsGetOutput = {
       tool: {
         object: 'provider.tool';
         id: string;
+        type: 'tool' | 'prompt' | 'resource_template' | 'protocol_method';
         key: string;
         name: string;
         description: string | null;
@@ -181,6 +185,7 @@ export type SessionsEventsGetOutput = {
         data: Record<string, any>;
         status: 'processing' | 'processed';
         sessionId: string;
+        sessionProviderId: string | null;
         providerRunId: string | null;
         connectionId: string | null;
         groupId: string | null;
@@ -236,6 +241,7 @@ export type SessionsEventsGetOutput = {
       data: Record<string, any>;
       status: 'processing' | 'processed';
       sessionId: string;
+      sessionProviderId: string | null;
       providerRunId: string | null;
       connectionId: string | null;
       groupId: string | null;
@@ -253,6 +259,7 @@ export type SessionsEventsGetOutput = {
     data: Record<string, any>;
     status: 'processing' | 'processed';
     sessionId: string;
+    sessionProviderId: string | null;
     providerRunId: string | null;
     connectionId: string | null;
     groupId: string | null;
@@ -284,6 +291,7 @@ export let mapSessionsEventsGetOutput =
           1,
           [
             'connection_state',
+            'tool_mode',
             [
               'usage',
               0,
@@ -291,7 +299,9 @@ export let mapSessionsEventsGetOutput =
                 1,
                 [
                   'total_productive_client_message_count',
-                  'total_productive_provider_message_count'
+                  'total_productive_provider_message_count',
+                  'flow_blocked_call_count',
+                  'flow_flagged_call_count'
                 ]
               ]
             ],
@@ -430,6 +440,7 @@ export let mapSessionsEventsGetOutput =
                       1,
                       [
                         'session_id',
+                        'session_provider_id',
                         'provider_run_id',
                         'connection_id',
                         'group_id',
@@ -488,6 +499,7 @@ export let mapSessionsEventsGetOutput =
                 1,
                 [
                   'session_id',
+                  'session_provider_id',
                   'provider_run_id',
                   'connection_id',
                   'group_id',
@@ -508,6 +520,7 @@ export let mapSessionsEventsGetOutput =
           1,
           [
             'session_id',
+            'session_provider_id',
             'provider_run_id',
             'connection_id',
             'group_id',

@@ -8,6 +8,7 @@ export type ManagementInstanceSessionsErrorsGetOutput = {
   data: Record<string, any>;
   status: 'processing' | 'processed';
   sessionId: string;
+  sessionProviderId: string | null;
   providerRunId: string | null;
   connectionId: string | null;
   groupId: string | null;
@@ -20,6 +21,7 @@ export let mapManagementInstanceSessionsErrorsGetOutput =
   /* @__PURE__ */ mapObject<ManagementInstanceSessionsErrorsGetOutput>(
     [
       'session_id',
+      'session_provider_id',
       'provider_run_id',
       'connection_id',
       'group_id',

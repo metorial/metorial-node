@@ -112,7 +112,7 @@ export class MetorialDashboardInstanceIntegrationsEndpoint {
 
   /**
    * @name Create integration
-   * @description Creates an integration.
+   * @description Creates an integration. With `provider`, it also gets its provider and a deployment in the same call, or nothing is created.
    *
    * @param `instanceId` - string
    * @param `body` - DashboardInstanceIntegrationsCreateBody

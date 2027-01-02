@@ -9,6 +9,9 @@ export type PortalsDeleteOutput = {
   description: string | null;
   allowConsumerSkillAuthoring: boolean;
   allowConsumerSkillPublishing: boolean;
+  allowConsumerAiRequests: boolean;
+  toolMode: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code';
+  allowClientToolMode: boolean;
   skillConfiguration: {
     object: 'portal.skill_configuration';
     id: string;
@@ -33,6 +36,9 @@ export let mapPortalsDeleteOutput =
     [
       'allow_consumer_skill_authoring',
       'allow_consumer_skill_publishing',
+      'allow_consumer_ai_requests',
+      'tool_mode',
+      'allow_client_tool_mode',
       [
         'skill_configuration',
         1,

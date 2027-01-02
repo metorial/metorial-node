@@ -33,10 +33,14 @@ export type DashboardInstanceAiGatewayVirtualModelsTestDraftOutput = {
         | 'context_window'
         | 'tools'
         | 'unknown_model'
-        | 'unavailable';
+        | 'unavailable'
+        | 'price_unknown'
+        | 'cost_limit'
+        | 'quality_unknown'
+        | 'quality_limit';
     }[];
     decision: {
-      model: 'clef-flash' | 'clef' | 'jev';
+      model: 'clef-flash' | 'clef' | 'jev' | 'self-hosted';
       source: 'customer' | 'platform' | null;
       cached: boolean;
       forced: string[];
@@ -83,6 +87,9 @@ export type DashboardInstanceAiGatewayVirtualModelsTestDraftOutput = {
     | {
         model: string;
         requestedModel: string;
+        estimatedCostUsd: number | null;
+        quality: number | null;
+        comparisonId: string | null;
         connectionOwner: 'platform';
         provider: string;
         pricing: {
@@ -146,6 +153,9 @@ export type DashboardInstanceAiGatewayVirtualModelsTestDraftOutput = {
     | {
         model: string;
         requestedModel: string;
+        estimatedCostUsd: number | null;
+        quality: number | null;
+        comparisonId: string | null;
         connectionOwner: 'customer';
         provider: string;
         connectionId: string;
@@ -262,6 +272,8 @@ export let mapDashboardInstanceAiGatewayVirtualModelsTestDraftOutput =
                   1,
                   [
                     'requested_model',
+                    'estimated_cost_usd',
+                    'comparison_id',
                     'connection_owner',
                     [
                       'pricing',
@@ -324,9 +336,10 @@ export let mapDashboardInstanceAiGatewayVirtualModelsTestDraftOutput =
 
 export type DashboardInstanceAiGatewayVirtualModelsTestDraftBody = {
   definition: {
+    maxEstimatedRequestCostUsd?: number | undefined;
     decision?:
       | {
-          model: 'clef-flash' | 'clef' | 'jev';
+          model: 'clef-flash' | 'clef' | 'jev' | 'self-hosted';
           connectionId?: string | undefined;
           timeoutMs?: number | undefined;
           onError?: 'default' | 'fail' | undefined;
@@ -357,6 +370,14 @@ export type DashboardInstanceAiGatewayVirtualModelsTestDraftBody = {
       description?: string | undefined;
       when: string;
       models: { model: string; weight?: number | undefined }[];
+      optimization?:
+        | {
+            priority?:
+              'weighted' | 'lowest_cost' | 'highest_quality' | undefined;
+            maxEstimatedCostUsd?: number | undefined;
+            minQuality?: number | undefined;
+          }
+        | undefined;
       overrides?:
         | {
             reasoningEffort?: 'minimal' | 'low' | 'medium' | 'high' | undefined;
@@ -367,6 +388,14 @@ export type DashboardInstanceAiGatewayVirtualModelsTestDraftBody = {
     }[];
     default: {
       models: { model: string; weight?: number | undefined }[];
+      optimization?:
+        | {
+            priority?:
+              'weighted' | 'lowest_cost' | 'highest_quality' | undefined;
+            maxEstimatedCostUsd?: number | undefined;
+            minQuality?: number | undefined;
+          }
+        | undefined;
       overrides?:
         | {
             reasoningEffort?: 'minimal' | 'low' | 'medium' | 'high' | undefined;
@@ -401,6 +430,7 @@ export let mapDashboardInstanceAiGatewayVirtualModelsTestDraftBody =
         [
           1,
           [
+            'max_estimated_request_cost_usd',
             [
               'decision',
               0,
@@ -435,6 +465,11 @@ export let mapDashboardInstanceAiGatewayVirtualModelsTestDraftBody =
                   1,
                   [
                     [
+                      'optimization',
+                      0,
+                      [1, ['max_estimated_cost_usd', 'min_quality']]
+                    ],
+                    [
                       'overrides',
                       0,
                       [1, ['reasoning_effort', 'max_output_tokens']]
@@ -449,6 +484,11 @@ export let mapDashboardInstanceAiGatewayVirtualModelsTestDraftBody =
               [
                 1,
                 [
+                  [
+                    'optimization',
+                    0,
+                    [1, ['max_estimated_cost_usd', 'min_quality']]
+                  ],
                   [
                     'overrides',
                     0,

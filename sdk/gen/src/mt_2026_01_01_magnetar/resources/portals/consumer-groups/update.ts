@@ -19,7 +19,7 @@ export let mapPortalsConsumerGroupsUpdateOutput =
 
 export type PortalsConsumerGroupsUpdateBody = {
   name?: string | undefined;
-  description?: string | undefined;
+  description?: string | null | undefined;
   isDefault?: boolean | undefined;
 };
 

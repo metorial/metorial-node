@@ -10,6 +10,8 @@ export type ManagementInstanceSessionsCreateOutput = {
   connectionState: 'connected' | 'disconnected';
   connectionUrl: string;
   clientSecret: string | null;
+  toolMode: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code';
+  allowClientToolMode: boolean;
   usage: {
     totalProductiveClientMessageCount: number;
     totalProductiveProviderMessageCount: number;
@@ -96,6 +98,8 @@ export let mapManagementInstanceSessionsCreateOutput =
       'connection_state',
       'connection_url',
       'client_secret',
+      'tool_mode',
+      'allow_client_tool_mode',
       [
         'usage',
         0,
@@ -184,6 +188,8 @@ export type ManagementInstanceSessionsCreateBody = {
   name?: string | undefined;
   description?: string | undefined;
   metadata?: Record<string, any> | undefined;
+  toolMode?: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code' | undefined;
+  allowClientToolMode?: boolean | undefined;
   providers: ((({
     providerDeploymentId?: string | undefined;
     providerDeployment?:
@@ -243,6 +249,8 @@ export type ManagementInstanceSessionsCreateBody = {
 
 export let mapManagementInstanceSessionsCreateBody =
   /* @__PURE__ */ mapObject<ManagementInstanceSessionsCreateBody>([
+    'tool_mode',
+    'allow_client_tool_mode',
     [
       'providers',
       0,

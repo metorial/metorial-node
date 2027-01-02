@@ -56,7 +56,7 @@ export class MetorialDashboardInstanceSandboxMachinesUsageEndpoint {
   timeline(
     instanceId: string,
     machineId: string,
-    query?: DashboardInstanceSandboxMachinesUsageTimelineQuery,
+    query: DashboardInstanceSandboxMachinesUsageTimelineQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceSandboxMachinesUsageTimelineOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/sandbox/machines/${encodeURIComponent(machineId)}/usage/timeline`;
@@ -92,7 +92,7 @@ export class MetorialDashboardInstanceSandboxMachinesUsageEndpoint {
   summary(
     instanceId: string,
     machineId: string,
-    query?: DashboardInstanceSandboxMachinesUsageSummaryQuery,
+    query: DashboardInstanceSandboxMachinesUsageSummaryQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceSandboxMachinesUsageSummaryOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/sandbox/machines/${encodeURIComponent(machineId)}/usage/summary`;

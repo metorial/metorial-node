@@ -56,7 +56,7 @@ export class MetorialManagementInstanceChatsThreadsEndpoint {
   list(
     instanceId: string,
     chatId: string,
-    query?: DashboardInstanceChatsThreadsListQuery,
+    query: DashboardInstanceChatsThreadsListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceChatsThreadsListOutput> {
     let path = `instances/${encodeURIComponent(instanceId)}/chats/${encodeURIComponent(chatId)}/threads`;
@@ -92,7 +92,7 @@ export class MetorialManagementInstanceChatsThreadsEndpoint {
     instanceId: string,
     chatId: string,
     threadId: string,
-    query?: DashboardInstanceChatsThreadsGetQuery,
+    query: DashboardInstanceChatsThreadsGetQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceChatsThreadsGetOutput> {
     let path = `instances/${encodeURIComponent(instanceId)}/chats/${encodeURIComponent(chatId)}/threads/${encodeURIComponent(threadId)}`;

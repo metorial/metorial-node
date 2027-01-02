@@ -8,6 +8,7 @@ export type ManagementInstanceConsumerSurfacesGetOutput = {
   description: string | null;
   allowConsumerSkillAuthoring: boolean;
   allowConsumerSkillPublishing: boolean;
+  allowConsumerAiRequests: boolean;
   skillConfiguration: {
     id: string;
     isDefault: boolean;
@@ -29,6 +30,7 @@ export let mapManagementInstanceConsumerSurfacesGetOutput =
     [
       'allow_consumer_skill_authoring',
       'allow_consumer_skill_publishing',
+      'allow_consumer_ai_requests',
       [
         'skill_configuration',
         1,

@@ -20,6 +20,7 @@ export type InstancesListOutput = {
       slug: string;
       name: string;
       assistantEnabled: boolean;
+      allowAuthConfigImport: boolean;
       organizationId: string;
       createdAt: Date;
       updatedAt: Date;
@@ -49,6 +50,7 @@ export let mapInstancesListOutput =
                   1,
                   [
                     'assistant_enabled',
+                    'allow_auth_config_import',
                     'organization_id',
                     'created_at',
                     'updated_at'

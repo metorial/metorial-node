@@ -13,13 +13,29 @@ export type AiGatewayExportsListOutput = {
     filter: {
       tokenId: string[];
       consumerId: string[];
+      caseCode: string[] | null;
+      consumerGroupId: string[];
+      costCenter: string[];
+      sessionId: string[];
+      conversationId: string[];
+      requestClass: (
+        | 'main'
+        | 'subagent'
+        | 'workflow'
+        | 'compaction'
+        | 'auxiliary'
+        | 'connection_check'
+        | 'title_generation'
+      )[];
+      unattributedBackground: boolean | null;
+      flagged: boolean | null;
       model: string[];
       virtualModelId: string[];
       ruleId: string[];
       provider: string[];
       providerConnectionId: string[];
       status: ('succeeded' | 'failed' | 'cancelled' | 'rejected')[];
-      source: ('api' | 'playground')[];
+      source: ('api' | 'playground' | 'system')[];
     };
     groupBy:
       | 'model'
@@ -32,6 +48,10 @@ export type AiGatewayExportsListOutput = {
       | 'status'
       | 'error_code'
       | 'source'
+      | 'case_code'
+      | 'consumer_group'
+      | 'cost_center'
+      | 'cost_allocation'
       | null;
     interval: '5m' | '15m' | '1h' | '6h' | '1d' | null;
     includeContent: boolean;
@@ -154,6 +174,13 @@ export let mapAiGatewayExportsListOutput =
               [
                 'token_id',
                 'consumer_id',
+                'case_code',
+                'consumer_group_id',
+                'cost_center',
+                'session_id',
+                'conversation_id',
+                'request_class',
+                'unattributed_background',
                 'virtual_model_id',
                 'rule_id',
                 'provider_connection_id'

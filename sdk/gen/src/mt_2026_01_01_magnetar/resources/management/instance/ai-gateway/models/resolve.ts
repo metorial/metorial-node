@@ -9,7 +9,7 @@ export type ManagementInstanceAiGatewayModelsResolveOutput = {
   request:
     | { type: 'pinned'; provider: string; vendorModelId: string }
     | { type: 'metorial' | 'unified'; name: string };
-  via: 'slug' | 'alias' | 'key' | 'offering';
+  via: 'slug' | 'alias' | 'key' | 'offering' | 'custom';
   model: {
     object: 'ai_gateway.model';
     id: string;

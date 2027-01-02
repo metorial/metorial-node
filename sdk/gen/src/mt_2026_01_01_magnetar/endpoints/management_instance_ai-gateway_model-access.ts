@@ -62,7 +62,7 @@ export class MetorialManagementInstanceAiGatewayModelAccessEndpoint {
    */
   getPolicy(
     instanceId: string,
-    query?: DashboardInstanceAiGatewayModelAccessGetPolicyQuery,
+    query: DashboardInstanceAiGatewayModelAccessGetPolicyQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayModelAccessGetPolicyOutput> {
     let path = `instances/${encodeURIComponent(instanceId)}/ai-gateway/model-access/policy`;
@@ -162,7 +162,7 @@ export class MetorialManagementInstanceAiGatewayModelAccessEndpoint {
    */
   evaluate(
     instanceId: string,
-    query?: DashboardInstanceAiGatewayModelAccessEvaluateQuery,
+    query: DashboardInstanceAiGatewayModelAccessEvaluateQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayModelAccessEvaluateOutput> {
     let path = `instances/${encodeURIComponent(instanceId)}/ai-gateway/model-access/evaluate`;

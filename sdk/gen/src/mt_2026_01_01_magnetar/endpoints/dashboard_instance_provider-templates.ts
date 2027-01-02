@@ -24,7 +24,7 @@ import {
 
 /**
  * @name Provider Templates controller
- * @description A provider template is a consumer-facing view of an integration. It is created from an existing integration.
+ * @description Provider templates is the older name of connectors: the same records, with the fields they had before connectors could include several integrations. Use connectors for new code.
  *
  * @see https://metorial.com/api
  * @see https://metorial.com/docs
@@ -112,7 +112,7 @@ export class MetorialDashboardInstanceProviderTemplatesEndpoint {
 
   /**
    * @name Create provider template
-   * @description Creates a provider template from an existing integration.
+   * @description Deprecated. Creates a connector that includes one integration. Its name, description and metadata come from the integration. Each call creates a new one.
    *
    * @param `instanceId` - string
    * @param `body` - DashboardInstanceProviderTemplatesCreateBody

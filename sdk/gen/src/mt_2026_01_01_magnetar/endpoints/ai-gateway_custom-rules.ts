@@ -52,7 +52,7 @@ export class MetorialAiGatewayCustomRulesEndpoint {
    * @see https://metorial.com/docs
    */
   get(
-    query?: DashboardInstanceAiGatewayCustomRulesGetQuery,
+    query: DashboardInstanceAiGatewayCustomRulesGetQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayCustomRulesGetOutput> {
     let path = 'ai-gateway/custom-rules';

@@ -26,7 +26,9 @@ export type ManagementInstanceIntegrationsProvidersDeleteOutput = {
     | null;
   providerId: string;
   deploymentId: string;
+  providerVersionId: string | null;
   authMethodId: string | null;
+  authMethodKey: string | null;
   authCredentialsId: string | null;
   config: {
     object: 'provider.config#preview';
@@ -56,7 +58,9 @@ export let mapManagementInstanceIntegrationsProvidersDeleteOutput =
       ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
       'provider_id',
       'deployment_id',
+      'provider_version_id',
       'auth_method_id',
+      'auth_method_key',
       'auth_credentials_id',
       [
         'config',

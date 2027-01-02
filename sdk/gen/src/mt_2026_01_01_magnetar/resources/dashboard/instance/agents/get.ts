@@ -12,11 +12,18 @@ export type DashboardInstanceAgentsGetOutput = {
   actorId: string;
   createdAt: Date;
   updatedAt: Date;
+  lastConnectedAt: Date | null;
   archivedAt: Date | null;
 };
 
 export let mapDashboardInstanceAgentsGetOutput =
   /* @__PURE__ */ mapObject<DashboardInstanceAgentsGetOutput>(
-    ['actor_id', 'created_at', 'updated_at', 'archived_at'],
+    [
+      'actor_id',
+      'created_at',
+      'updated_at',
+      'last_connected_at',
+      'archived_at'
+    ],
     1
   );

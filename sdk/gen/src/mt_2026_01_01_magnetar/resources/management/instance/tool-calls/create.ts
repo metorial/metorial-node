@@ -52,6 +52,7 @@ export type ManagementInstanceToolCallsCreateOutput = {
   tool: {
     object: 'provider.tool';
     id: string;
+    type: 'tool' | 'prompt' | 'resource_template' | 'protocol_method';
     key: string;
     name: string;
     description: string | null;
@@ -75,6 +76,7 @@ export type ManagementInstanceToolCallsCreateOutput = {
     data: Record<string, any>;
     status: 'processing' | 'processed';
     sessionId: string;
+    sessionProviderId: string | null;
     providerRunId: string | null;
     connectionId: string | null;
     groupId: string | null;
@@ -158,6 +160,7 @@ export let mapManagementInstanceToolCallsCreateOutput =
           1,
           [
             'session_id',
+            'session_provider_id',
             'provider_run_id',
             'connection_id',
             'group_id',

@@ -23,9 +23,10 @@ export type DashboardInstanceAiGatewayPlaygroundSessionsCreateBody = {
   versionId?: string | undefined;
   draftDefinition?:
     | {
+        maxEstimatedRequestCostUsd?: number | undefined;
         decision?:
           | {
-              model: 'clef-flash' | 'clef' | 'jev';
+              model: 'clef-flash' | 'clef' | 'jev' | 'self-hosted';
               connectionId?: string | undefined;
               timeoutMs?: number | undefined;
               onError?: 'default' | 'fail' | undefined;
@@ -56,6 +57,14 @@ export type DashboardInstanceAiGatewayPlaygroundSessionsCreateBody = {
           description?: string | undefined;
           when: string;
           models: { model: string; weight?: number | undefined }[];
+          optimization?:
+            | {
+                priority?:
+                  'weighted' | 'lowest_cost' | 'highest_quality' | undefined;
+                maxEstimatedCostUsd?: number | undefined;
+                minQuality?: number | undefined;
+              }
+            | undefined;
           overrides?:
             | {
                 reasoningEffort?:
@@ -67,6 +76,14 @@ export type DashboardInstanceAiGatewayPlaygroundSessionsCreateBody = {
         }[];
         default: {
           models: { model: string; weight?: number | undefined }[];
+          optimization?:
+            | {
+                priority?:
+                  'weighted' | 'lowest_cost' | 'highest_quality' | undefined;
+                maxEstimatedCostUsd?: number | undefined;
+                minQuality?: number | undefined;
+              }
+            | undefined;
           overrides?:
             | {
                 reasoningEffort?:
@@ -102,6 +119,7 @@ export let mapDashboardInstanceAiGatewayPlaygroundSessionsCreateBody =
         [
           1,
           [
+            'max_estimated_request_cost_usd',
             [
               'decision',
               0,
@@ -136,6 +154,11 @@ export let mapDashboardInstanceAiGatewayPlaygroundSessionsCreateBody =
                   1,
                   [
                     [
+                      'optimization',
+                      0,
+                      [1, ['max_estimated_cost_usd', 'min_quality']]
+                    ],
+                    [
                       'overrides',
                       0,
                       [1, ['reasoning_effort', 'max_output_tokens']]
@@ -150,6 +173,11 @@ export let mapDashboardInstanceAiGatewayPlaygroundSessionsCreateBody =
               [
                 1,
                 [
+                  [
+                    'optimization',
+                    0,
+                    [1, ['max_estimated_cost_usd', 'min_quality']]
+                  ],
                   [
                     'overrides',
                     0,

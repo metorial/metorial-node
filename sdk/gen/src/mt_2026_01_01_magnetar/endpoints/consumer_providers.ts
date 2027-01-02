@@ -4,6 +4,8 @@ import {
 } from '@metorial/util-endpoint';
 
 import {
+  mapConsumerProvidersConnectBody,
+  mapConsumerProvidersConnectOutput,
   mapConsumerProvidersDeployBody,
   mapConsumerProvidersDeployOutput,
   mapConsumerProvidersGetOutput,
@@ -16,6 +18,8 @@ import {
   mapConsumerProvidersRequestAccessOutput,
   mapConsumerProvidersSetupBody,
   mapConsumerProvidersSetupOutput,
+  type ConsumerProvidersConnectBody,
+  type ConsumerProvidersConnectOutput,
   type ConsumerProvidersDeployBody,
   type ConsumerProvidersDeployOutput,
   type ConsumerProvidersGetOutput,
@@ -196,8 +200,36 @@ export class MetorialConsumerProvidersEndpoint {
   }
 
   /**
+   * @name Connect consumer provider
+   * @description Adds the accounts from a completed setup to your connection for the provider template, creating the connection on first use. Signing in again with an account you already connected renews it instead of adding a duplicate.
+   *
+   * @param `catalogItemId` - string
+   * @param `body` - ConsumerProvidersConnectBody
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns ConsumerProvidersConnectOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  connect(
+    catalogItemId: string,
+    body: ConsumerProvidersConnectBody,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<ConsumerProvidersConnectOutput> {
+    let path = `consumer/providers/${encodeURIComponent(catalogItemId)}/connect`;
+
+    let request = {
+      path,
+      body: mapConsumerProvidersConnectBody.transformTo(body),
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(mapConsumerProvidersConnectOutput);
+  }
+
+  /**
    * @name Deploy consumer provider
-   * @description Creates an owned Magic MCP server from a portal provider template.
+   * @description Creates an owned Magic MCP server from a portal provider template. Fails with `consumer_magic_mcp_servers_disabled` when the project does not let portal users create their own MCP servers.
    *
    * @param `catalogItemId` - string
    * @param `body` - ConsumerProvidersDeployBody

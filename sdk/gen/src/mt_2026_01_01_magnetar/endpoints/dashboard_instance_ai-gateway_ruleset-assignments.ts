@@ -85,7 +85,7 @@ export class MetorialDashboardInstanceAiGatewayRulesetAssignmentsEndpoint {
 
   /**
    * @name Assign AI gateway ruleset
-   * @description Assigns a ruleset to up to 100 consumer groups, consumers or tokens at once. Subjects that already have it keep their assignment. The everyone group cannot be assigned a ruleset, use the global rules instead.
+   * @description Assigns a ruleset to up to 100 consumer groups, consumers or tokens. Existing assignments stay in place. Use global rules for the everyone group. Granting access to a server lookup requires gateway management permission.
    *
    * @param `instanceId` - string
    * @param `rulesetId` - string
@@ -153,7 +153,7 @@ export class MetorialDashboardInstanceAiGatewayRulesetAssignmentsEndpoint {
 
   /**
    * @name Set AI gateway rulesets of a subject
-   * @description Replaces the rulesets assigned to one consumer group, consumer or token with the list you send. Rulesets missing from the list are unassigned.
+   * @description Replaces the rulesets assigned to one consumer group, consumer or token. Omitted rulesets are unassigned. Granting access to a server lookup requires gateway management permission.
    *
    * @param `instanceId` - string
    * @param `body` - DashboardInstanceAiGatewayRulesetAssignmentsSetBody

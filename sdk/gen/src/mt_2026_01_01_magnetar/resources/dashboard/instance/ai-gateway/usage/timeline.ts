@@ -1,3 +1,4 @@
+import { withRecordValues } from '../../../../../recordValues';
 import { mapObject } from '@metorial/util-resource-mapper/compact';
 
 export type DashboardInstanceAiGatewayUsageTimelineOutput = {
@@ -14,6 +15,9 @@ export type DashboardInstanceAiGatewayUsageTimelineOutput = {
     | 'virtual_model'
     | 'rule'
     | 'source'
+    | 'case_code'
+    | 'consumer_group'
+    | 'cost_center'
     | null;
   keys: { key: string; label: string | null }[];
   buckets: {
@@ -27,6 +31,7 @@ export type DashboardInstanceAiGatewayUsageTimelineOutput = {
       inputTokens: number;
       outputTokens: number;
       costUsd: number;
+      gatewayFeeUsd: number;
       metorialCostUsd: number;
     };
     series: Record<
@@ -40,6 +45,7 @@ export type DashboardInstanceAiGatewayUsageTimelineOutput = {
         inputTokens: number;
         outputTokens: number;
         costUsd: number;
+        gatewayFeeUsd: number;
         metorialCostUsd: number;
       }
     >;
@@ -48,7 +54,7 @@ export type DashboardInstanceAiGatewayUsageTimelineOutput = {
   }[];
 };
 
-export let mapDashboardInstanceAiGatewayUsageTimelineOutput =
+let mapDashboardInstanceAiGatewayUsageTimelineOutputBase =
   /* @__PURE__ */ mapObject<DashboardInstanceAiGatewayUsageTimelineOutput>([
     ['from', 0, 4],
     ['to', 0, 4],
@@ -71,6 +77,7 @@ export let mapDashboardInstanceAiGatewayUsageTimelineOutput =
                   'input_tokens',
                   'output_tokens',
                   'cost_usd',
+                  'gateway_fee_usd',
                   'metorial_cost_usd'
                 ]
               ]
@@ -83,11 +90,48 @@ export let mapDashboardInstanceAiGatewayUsageTimelineOutput =
     ]
   ]);
 
+export let mapDashboardInstanceAiGatewayUsageTimelineOutput =
+  /* @__PURE__ */ withRecordValues(
+    mapDashboardInstanceAiGatewayUsageTimelineOutputBase,
+    ['buckets', null, 'series'],
+    /* @__PURE__ */ mapObject<unknown>([
+      'input_tokens',
+      'output_tokens',
+      'cost_usd',
+      'gateway_fee_usd',
+      'metorial_cost_usd'
+    ])
+  );
+
 export type DashboardInstanceAiGatewayUsageTimelineQuery = {
   from: Date;
   to: Date;
   tokenId?: string | string[] | undefined;
   consumerId?: string | string[] | undefined;
+  caseCode?: string | string[] | undefined;
+  consumerGroupId?: string | string[] | undefined;
+  costCenter?: string | string[] | undefined;
+  sessionId?: string | string[] | undefined;
+  conversationId?: string | string[] | undefined;
+  requestClass?:
+    | 'main'
+    | 'subagent'
+    | 'workflow'
+    | 'compaction'
+    | 'auxiliary'
+    | 'connection_check'
+    | 'title_generation'
+    | (
+        | 'main'
+        | 'subagent'
+        | 'workflow'
+        | 'compaction'
+        | 'auxiliary'
+        | 'connection_check'
+        | 'title_generation'
+      )[]
+    | undefined;
+  unattributedBackground?: boolean | undefined;
   model?: string | string[] | undefined;
   virtualModelId?: string | string[] | undefined;
   ruleId?: string | string[] | undefined;
@@ -102,6 +146,7 @@ export type DashboardInstanceAiGatewayUsageTimelineQuery = {
     | undefined;
   source?: 'api' | 'playground' | ('api' | 'playground')[] | undefined;
   cacheHit?: boolean | undefined;
+  flagged?: boolean | undefined;
   guardrailCheck?: string | undefined;
   guardrailAction?: 'block' | 'redact' | 'flag' | undefined;
   interval?: '5m' | '15m' | '1h' | '6h' | '1d' | undefined;
@@ -114,6 +159,9 @@ export type DashboardInstanceAiGatewayUsageTimelineQuery = {
     | 'virtual_model'
     | 'rule'
     | 'source'
+    | 'case_code'
+    | 'consumer_group'
+    | 'cost_center'
     | undefined;
 };
 
@@ -123,6 +171,13 @@ export let mapDashboardInstanceAiGatewayUsageTimelineQuery =
     ['to', 0, 4],
     'token_id',
     'consumer_id',
+    'case_code',
+    'consumer_group_id',
+    'cost_center',
+    'session_id',
+    'conversation_id',
+    'request_class',
+    'unattributed_background',
     'virtual_model_id',
     'rule_id',
     'provider_connection_id',

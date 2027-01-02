@@ -99,7 +99,7 @@ export class MetorialManagementInstanceSkillsFilesEndpoint {
   get(
     instanceId: string,
     skillId: string,
-    query?: DashboardInstanceSkillsFilesGetQuery,
+    query: DashboardInstanceSkillsFilesGetQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceSkillsFilesGetOutput> {
     let path = `instances/${encodeURIComponent(instanceId)}/skills/${encodeURIComponent(skillId)}/files/content`;
@@ -120,7 +120,7 @@ export class MetorialManagementInstanceSkillsFilesEndpoint {
 
   /**
    * @name Write skill file
-   * @description Creates or replaces the file at a path. Parent directories are created automatically.
+   * @description Creates or replaces the file at a path. Parent directories are created automatically. Consumers can only write files that both their portal's and the default skill configuration allow.
    *
    * @param `instanceId` - string
    * @param `skillId` - string
@@ -165,7 +165,7 @@ export class MetorialManagementInstanceSkillsFilesEndpoint {
   delete(
     instanceId: string,
     skillId: string,
-    query?: DashboardInstanceSkillsFilesDeleteQuery,
+    query: DashboardInstanceSkillsFilesDeleteQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceSkillsFilesDeleteOutput> {
     let path = `instances/${encodeURIComponent(instanceId)}/skills/${encodeURIComponent(skillId)}/files`;

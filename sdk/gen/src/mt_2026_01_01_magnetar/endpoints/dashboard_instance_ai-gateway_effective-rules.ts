@@ -50,7 +50,7 @@ export class MetorialDashboardInstanceAiGatewayEffectiveRulesEndpoint {
    */
   get(
     instanceId: string,
-    query?: DashboardInstanceAiGatewayEffectiveRulesGetQuery,
+    query: DashboardInstanceAiGatewayEffectiveRulesGetQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayEffectiveRulesGetOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/ai-gateway/effective-rules`;

@@ -1,7 +1,4 @@
-import {
-  createMapper,
-  mapObject
-} from '@metorial/util-resource-mapper/compact';
+import { mapObject } from '@metorial/util-resource-mapper/compact';
 
 export type ManagementInstanceSessionsUpdateOutput = {
   object: 'session';
@@ -13,6 +10,8 @@ export type ManagementInstanceSessionsUpdateOutput = {
   connectionState: 'connected' | 'disconnected';
   connectionUrl: string;
   clientSecret: string | null;
+  toolMode: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code';
+  allowClientToolMode: boolean;
   usage: {
     totalProductiveClientMessageCount: number;
     totalProductiveProviderMessageCount: number;
@@ -99,6 +98,8 @@ export let mapManagementInstanceSessionsUpdateOutput =
       'connection_state',
       'connection_url',
       'client_secret',
+      'tool_mode',
+      'allow_client_tool_mode',
       [
         'usage',
         0,
@@ -187,7 +188,12 @@ export type ManagementInstanceSessionsUpdateBody = {
   name?: string | undefined;
   description?: string | undefined;
   metadata?: Record<string, any> | undefined;
+  toolMode?: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code' | undefined;
+  allowClientToolMode?: boolean | undefined;
 };
 
 export let mapManagementInstanceSessionsUpdateBody =
-  /* @__PURE__ */ createMapper<ManagementInstanceSessionsUpdateBody>(0);
+  /* @__PURE__ */ mapObject<ManagementInstanceSessionsUpdateBody>([
+    'tool_mode',
+    'allow_client_tool_mode'
+  ]);

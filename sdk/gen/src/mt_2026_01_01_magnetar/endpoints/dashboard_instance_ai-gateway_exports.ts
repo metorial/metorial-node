@@ -5,11 +5,13 @@ import {
 
 import {
   mapDashboardInstanceAiGatewayExportsCreateBody,
+  mapDashboardInstanceAiGatewayExportsCreateDownloadLinkOutput,
   mapDashboardInstanceAiGatewayExportsCreateOutput,
   mapDashboardInstanceAiGatewayExportsGetOutput,
   mapDashboardInstanceAiGatewayExportsListOutput,
   mapDashboardInstanceAiGatewayExportsListQuery,
   type DashboardInstanceAiGatewayExportsCreateBody,
+  type DashboardInstanceAiGatewayExportsCreateDownloadLinkOutput,
   type DashboardInstanceAiGatewayExportsCreateOutput,
   type DashboardInstanceAiGatewayExportsGetOutput,
   type DashboardInstanceAiGatewayExportsListOutput,
@@ -45,7 +47,7 @@ export class MetorialDashboardInstanceAiGatewayExportsEndpoint {
 
   /**
    * @name Create AI gateway export
-   * @description Creates an export and starts writing its file. Poll the export until it is `completed`, then create a file link for its file to download it. Log exports need access to inference logs. At most 3 exports per instance can be in progress.
+   * @description Creates an export and starts writing its file. Poll until `completed`, then create a download link. Log exports, case codes and filtering by flagged answers require inference log access. At most 3 exports per instance can be in progress.
    *
    * @param `instanceId` - string
    * @param `body` - DashboardInstanceAiGatewayExportsCreateBody
@@ -75,7 +77,7 @@ export class MetorialDashboardInstanceAiGatewayExportsEndpoint {
 
   /**
    * @name List AI gateway exports
-   * @description Returns the exports that have not expired yet, newest first.
+   * @description Returns unexpired exports, newest first. Exports filtered by flagged answers are visible only with inference log access.
    *
    * @param `instanceId` - string
    * @param `query` - DashboardInstanceAiGatewayExportsListQuery
@@ -107,7 +109,7 @@ export class MetorialDashboardInstanceAiGatewayExportsEndpoint {
 
   /**
    * @name Get AI gateway export
-   * @description Retrieves an AI gateway export.
+   * @description Retrieves an AI gateway export. Exports filtered by flagged answers are visible only with inference log access.
    *
    * @param `instanceId` - string
    * @param `exportId` - string
@@ -131,6 +133,35 @@ export class MetorialDashboardInstanceAiGatewayExportsEndpoint {
 
     return this._get(request).transform(
       mapDashboardInstanceAiGatewayExportsGetOutput
+    );
+  }
+
+  /**
+   * @name Create AI gateway export download link
+   * @description Creates a new download link for a `completed` export. The link expires after 1 hour. Log exports, case codes and filtering by flagged answers require inference log access.
+   *
+   * @param `instanceId` - string
+   * @param `exportId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceAiGatewayExportsCreateDownloadLinkOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  createDownloadLink(
+    instanceId: string,
+    exportId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceAiGatewayExportsCreateDownloadLinkOutput> {
+    let path = `dashboard/instances/${encodeURIComponent(instanceId)}/ai-gateway/exports/${encodeURIComponent(exportId)}/download-link`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceAiGatewayExportsCreateDownloadLinkOutput
     );
   }
 }

@@ -50,7 +50,7 @@ export class MetorialProvidersToolsEndpoint {
    * @see https://metorial.com/docs
    */
   list(
-    query?: DashboardInstanceProvidersToolsListQuery,
+    query: DashboardInstanceProvidersToolsListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceProvidersToolsListOutput> {
     let path = 'provider-tools';

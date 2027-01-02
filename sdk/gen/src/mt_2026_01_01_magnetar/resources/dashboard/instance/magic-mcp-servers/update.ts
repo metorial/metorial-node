@@ -1,19 +1,18 @@
-import {
-  createMapper,
-  mapObject
-} from '@metorial/util-resource-mapper/compact';
+import { mapObject } from '@metorial/util-resource-mapper/compact';
 
 export type DashboardInstanceMagicMcpServersUpdateOutput = {
   object: 'magic_mcp.server';
   id: string;
-  status: 'active' | 'archived' | 'deleted';
+  status: 'active' | 'disabled' | 'archived' | 'deleted';
   source: 'manual' | 'consumer_provider_template' | 'explorer';
   providerManagementMode:
     | 'manual'
     | 'inherited_from_provider_template'
     | 'inherited_from_integration';
   endpoints: { id: string; alias: string; url: string }[];
+  connectorId: string | null;
   providerTemplateId: string | null;
+  integrationId: string | null;
   providers: {
     object: 'magic_mcp.server.provider';
     id: string;
@@ -72,6 +71,18 @@ export type DashboardInstanceMagicMcpServersUpdateOutput = {
       capabilities: Record<string, any>;
       inputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
       outputSchema: { type: 'json_schema'; schema: Record<string, any> } | null;
+      credentialsSchema: {
+        type: 'json_schema';
+        schema: Record<string, any>;
+      } | null;
+      inputInheritance: {
+        id: string;
+        sources: {
+          from: 'credentials' | 'config';
+          fields: Record<string, string>;
+          requiredSourceFields: string[];
+        }[];
+      }[];
       scopes:
         | {
             object: 'provider.capabilities.auth_method.scope';
@@ -100,6 +111,9 @@ export type DashboardInstanceMagicMcpServersUpdateOutput = {
       metadata: Record<string, any> | null;
       scopes: string[] | null;
       providerId: string;
+      providerAuthMethodId: string | null;
+      authMethodKey: string | null;
+      config: Record<string, any> | null;
       createdAt: Date;
       updatedAt: Date;
     } | null;
@@ -129,6 +143,7 @@ export type DashboardInstanceMagicMcpServersUpdateOutput = {
     updatedAt: Date;
     archivedAt: Date | null;
   }[];
+  providerAuthConfigId: string | null;
   name: string | null;
   description: string | null;
   metadata: Record<string, any>;
@@ -154,7 +169,9 @@ export let mapDashboardInstanceMagicMcpServersUpdateOutput =
   /* @__PURE__ */ mapObject<DashboardInstanceMagicMcpServersUpdateOutput>(
     [
       'provider_management_mode',
+      'connector_id',
       'provider_template_id',
+      'integration_id',
       [
         'providers',
         0,
@@ -180,6 +197,18 @@ export let mapDashboardInstanceMagicMcpServersUpdateOutput =
                   [
                     'input_schema',
                     'output_schema',
+                    'credentials_schema',
+                    [
+                      'input_inheritance',
+                      1,
+                      [
+                        2,
+                        [
+                          1,
+                          [['sources', 0, [2, [1, ['required_source_fields']]]]]
+                        ]
+                      ]
+                    ],
                     'provider_id',
                     'provider_specification_id',
                     'created_at',
@@ -197,6 +226,8 @@ export let mapDashboardInstanceMagicMcpServersUpdateOutput =
                     'is_managed',
                     'managed_by',
                     'provider_id',
+                    'provider_auth_method_id',
+                    'auth_method_key',
                     'created_at',
                     'updated_at'
                   ]
@@ -219,6 +250,7 @@ export let mapDashboardInstanceMagicMcpServersUpdateOutput =
           ]
         ]
       ],
+      'provider_auth_config_id',
       [
         'access',
         0,
@@ -247,11 +279,14 @@ export let mapDashboardInstanceMagicMcpServersUpdateOutput =
   );
 
 export type DashboardInstanceMagicMcpServersUpdateBody = {
-  name?: string | undefined;
-  description?: string | undefined;
+  name?: string | null | undefined;
+  description?: string | null | undefined;
   metadata?: Record<string, any> | undefined;
   aliases?: string[] | undefined;
+  providerAuthConfigId?: string | null | undefined;
 };
 
 export let mapDashboardInstanceMagicMcpServersUpdateBody =
-  /* @__PURE__ */ createMapper<DashboardInstanceMagicMcpServersUpdateBody>(0);
+  /* @__PURE__ */ mapObject<DashboardInstanceMagicMcpServersUpdateBody>([
+    'provider_auth_config_id'
+  ]);

@@ -79,7 +79,7 @@ export class MetorialManagementInstanceIntegrationInternetGatewayEndpoint {
    */
   listNetworkLogs(
     instanceId: string,
-    query?: DashboardInstanceIntegrationInternetGatewayListNetworkLogsQuery,
+    query: DashboardInstanceIntegrationInternetGatewayListNetworkLogsQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceIntegrationInternetGatewayListNetworkLogsOutput> {
     let path = `instances/${encodeURIComponent(instanceId)}/integration-internet-gateway/network-logs`;

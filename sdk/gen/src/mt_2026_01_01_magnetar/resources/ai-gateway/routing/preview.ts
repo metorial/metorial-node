@@ -6,7 +6,7 @@ export type AiGatewayRoutingPreviewOutput = {
   request:
     | { type: 'pinned'; provider: string; vendorModelId: string }
     | { type: 'metorial' | 'unified'; name: string };
-  via: 'slug' | 'alias' | 'key' | 'offering';
+  via: 'slug' | 'alias' | 'key' | 'offering' | 'custom';
   model: { slug: string; labSlug: string };
   candidates: (
     | {

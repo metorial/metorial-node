@@ -9,6 +9,9 @@ export type PortalsUpdateOutput = {
   description: string | null;
   allowConsumerSkillAuthoring: boolean;
   allowConsumerSkillPublishing: boolean;
+  allowConsumerAiRequests: boolean;
+  toolMode: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code';
+  allowClientToolMode: boolean;
   skillConfiguration: {
     object: 'portal.skill_configuration';
     id: string;
@@ -33,6 +36,9 @@ export let mapPortalsUpdateOutput =
     [
       'allow_consumer_skill_authoring',
       'allow_consumer_skill_publishing',
+      'allow_consumer_ai_requests',
+      'tool_mode',
+      'allow_client_tool_mode',
       [
         'skill_configuration',
         1,
@@ -60,11 +66,14 @@ export let mapPortalsUpdateOutput =
 
 export type PortalsUpdateBody = {
   name?: string | undefined;
-  description?: string | undefined;
+  description?: string | null | undefined;
   allowedRedirectUrlFilters?: { url: string }[] | undefined;
   sessionExpiryTimeInSeconds?: number | undefined;
   allowConsumerSkillAuthoring?: boolean | undefined;
   allowConsumerSkillPublishing?: boolean | undefined;
+  allowConsumerAiRequests?: boolean | undefined;
+  toolMode?: 'tools' | 'hybrid_readonly' | 'hybrid' | 'code' | undefined;
+  allowClientToolMode?: boolean | undefined;
   skillConfiguration?:
     | {
         allowScripts?: boolean | undefined;
@@ -79,6 +88,9 @@ export let mapPortalsUpdateBody = /* @__PURE__ */ mapObject<PortalsUpdateBody>([
   'session_expiry_time_in_seconds',
   'allow_consumer_skill_authoring',
   'allow_consumer_skill_publishing',
+  'allow_consumer_ai_requests',
+  'tool_mode',
+  'allow_client_tool_mode',
   [
     'skill_configuration',
     1,

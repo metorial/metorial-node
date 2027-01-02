@@ -9,6 +9,7 @@ import {
   mapDashboardInstanceAiGatewayTokensGetOutput,
   mapDashboardInstanceAiGatewayTokensListOutput,
   mapDashboardInstanceAiGatewayTokensListQuery,
+  mapDashboardInstanceAiGatewayTokensRestoreOutput,
   mapDashboardInstanceAiGatewayTokensRevokeOutput,
   mapDashboardInstanceAiGatewayTokensUpdateBody,
   mapDashboardInstanceAiGatewayTokensUpdateOutput,
@@ -17,6 +18,7 @@ import {
   type DashboardInstanceAiGatewayTokensGetOutput,
   type DashboardInstanceAiGatewayTokensListOutput,
   type DashboardInstanceAiGatewayTokensListQuery,
+  type DashboardInstanceAiGatewayTokensRestoreOutput,
   type DashboardInstanceAiGatewayTokensRevokeOutput,
   type DashboardInstanceAiGatewayTokensUpdateBody,
   type DashboardInstanceAiGatewayTokensUpdateOutput
@@ -51,7 +53,7 @@ export class MetorialDashboardInstanceAiGatewayTokensEndpoint {
 
   /**
    * @name List AI gateway tokens
-   * @description Returns a paginated list of tokens. Expired and revoked tokens are included unless you filter by `status`.
+   * @description Returns a paginated list of tokens. Suspended, expired and revoked tokens are included unless you filter by `status`.
    *
    * @param `instanceId` - string
    * @param `query` - DashboardInstanceAiGatewayTokensListQuery
@@ -169,6 +171,35 @@ export class MetorialDashboardInstanceAiGatewayTokensEndpoint {
 
     return this._patch(request).transform(
       mapDashboardInstanceAiGatewayTokensUpdateOutput
+    );
+  }
+
+  /**
+   * @name Restore AI gateway token
+   * @description Makes a token work again that is suspended with the reason `restore_required`. Check first that its consumer is still the person it was made for.
+   *
+   * @param `instanceId` - string
+   * @param `tokenId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceAiGatewayTokensRestoreOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  restore(
+    instanceId: string,
+    tokenId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceAiGatewayTokensRestoreOutput> {
+    let path = `dashboard/instances/${encodeURIComponent(instanceId)}/ai-gateway/tokens/${encodeURIComponent(tokenId)}/restore`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceAiGatewayTokensRestoreOutput
     );
   }
 

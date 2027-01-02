@@ -62,7 +62,7 @@ export class MetorialDashboardInstanceChatsMessagesReactionsEndpoint {
     instanceId: string,
     chatId: string,
     messageId: string,
-    query?: DashboardInstanceChatsMessagesReactionsListQuery,
+    query: DashboardInstanceChatsMessagesReactionsListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceChatsMessagesReactionsListOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/chats/${encodeURIComponent(chatId)}/messages/${encodeURIComponent(messageId)}/reactions`;
@@ -134,7 +134,7 @@ export class MetorialDashboardInstanceChatsMessagesReactionsEndpoint {
     instanceId: string,
     chatId: string,
     messageId: string,
-    query?: DashboardInstanceChatsMessagesReactionsDeleteQuery,
+    query: DashboardInstanceChatsMessagesReactionsDeleteQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceChatsMessagesReactionsDeleteOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/chats/${encodeURIComponent(chatId)}/messages/${encodeURIComponent(messageId)}/reactions`;

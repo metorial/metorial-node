@@ -52,7 +52,7 @@ export class MetorialAiGatewayUsageEndpoint {
    * @see https://metorial.com/docs
    */
   breakdown(
-    query?: DashboardInstanceAiGatewayUsageBreakdownQuery,
+    query: DashboardInstanceAiGatewayUsageBreakdownQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayUsageBreakdownOutput> {
     let path = 'ai-gateway/usage/breakdown';
@@ -82,7 +82,7 @@ export class MetorialAiGatewayUsageEndpoint {
    * @see https://metorial.com/docs
    */
   timeline(
-    query?: DashboardInstanceAiGatewayUsageTimelineQuery,
+    query: DashboardInstanceAiGatewayUsageTimelineQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceAiGatewayUsageTimelineOutput> {
     let path = 'ai-gateway/usage/timeline';

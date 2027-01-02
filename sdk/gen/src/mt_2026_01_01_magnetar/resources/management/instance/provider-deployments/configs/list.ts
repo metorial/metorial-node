@@ -1,4 +1,8 @@
-import { createMapper } from '@metorial/util-resource-mapper/compact';
+import { withRecordValues } from '../../../../../recordValues';
+import {
+  createMapper,
+  mapObject
+} from '@metorial/util-resource-mapper/compact';
 
 export type ManagementInstanceProviderDeploymentsConfigsListOutput = {
   object: 'list';
@@ -27,6 +31,12 @@ export type ManagementInstanceProviderDeploymentsConfigsListOutput = {
         };
     providerId: string;
     specificationId: string;
+    values: Record<string, any> | null;
+    inheritedFromCredentialsId: string | null;
+    inheritedFields: Record<
+      string,
+      { ruleId: string; source: 'credentials' | 'config'; sourceField: string }
+    > | null;
     deployment: {
       object: 'provider.deployment#preview';
       id: string;
@@ -86,7 +96,7 @@ export type ManagementInstanceProviderDeploymentsConfigsListOutput = {
   };
 };
 
-export let mapManagementInstanceProviderDeploymentsConfigsListOutput =
+let mapManagementInstanceProviderDeploymentsConfigsListOutputBase =
   /* @__PURE__ */ createMapper<ManagementInstanceProviderDeploymentsConfigsListOutput>(
     [
       7,
@@ -97,6 +107,8 @@ export let mapManagementInstanceProviderDeploymentsConfigsListOutput =
           ['tool_filter', 1, [3, [[0, [1, ['ignore_parent_filters']]]]]],
           'provider_id',
           'specification_id',
+          'inherited_from_credentials_id',
+          'inherited_fields',
           [
             'deployment',
             0,
@@ -146,6 +158,13 @@ export let mapManagementInstanceProviderDeploymentsConfigsListOutput =
       ]
     ],
     1
+  );
+
+export let mapManagementInstanceProviderDeploymentsConfigsListOutput =
+  /* @__PURE__ */ withRecordValues(
+    mapManagementInstanceProviderDeploymentsConfigsListOutputBase,
+    ['items', null, 'inheritedFields'],
+    /* @__PURE__ */ mapObject<unknown>(['rule_id', 'source_field'])
   );
 
 export type ManagementInstanceProviderDeploymentsConfigsListQuery = {

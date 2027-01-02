@@ -1,5 +1,7 @@
+export * from './authorizations';
 export * from './create-member-session';
 export * from './create';
+export * from './device-enrollment-tokens';
 export * from './devices';
 export * from './get-member-consumer';
 export * from './get';

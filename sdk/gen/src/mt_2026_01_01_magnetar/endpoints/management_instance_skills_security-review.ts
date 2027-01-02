@@ -7,10 +7,12 @@ import {
   mapDashboardInstanceSkillsSecurityReviewDismissOutput,
   mapDashboardInstanceSkillsSecurityReviewGetOutput,
   mapDashboardInstanceSkillsSecurityReviewReassessOutput,
+  mapDashboardInstanceSkillsSecurityReviewRequestOutput,
   mapDashboardInstanceSkillsSecurityReviewRestoreOutput,
   type DashboardInstanceSkillsSecurityReviewDismissOutput,
   type DashboardInstanceSkillsSecurityReviewGetOutput,
   type DashboardInstanceSkillsSecurityReviewReassessOutput,
+  type DashboardInstanceSkillsSecurityReviewRequestOutput,
   type DashboardInstanceSkillsSecurityReviewRestoreOutput
 } from '../resources';
 
@@ -43,7 +45,7 @@ export class MetorialManagementInstanceSkillsSecurityReviewEndpoint {
 
   /**
    * @name Get skill security review
-   * @description Returns the security review of a skill's latest version. Requests a review if none exists yet.
+   * @description Returns the security review of a skill's latest version. Reading it does not start a review; request one to do that.
    *
    * @param `instanceId` - string
    * @param `skillId` - string
@@ -67,6 +69,35 @@ export class MetorialManagementInstanceSkillsSecurityReviewEndpoint {
 
     return this._get(request).transform(
       mapDashboardInstanceSkillsSecurityReviewGetOutput
+    );
+  }
+
+  /**
+   * @name Request skill security review
+   * @description Requests a security review of a skill's latest version. Does nothing if a current review exists or is already on its way.
+   *
+   * @param `instanceId` - string
+   * @param `skillId` - string
+   * @param `opts` - { headers?: Record<string, string> }
+   * @returns DashboardInstanceSkillsSecurityReviewRequestOutput
+   * @see https://metorial.com/api
+   * @see https://metorial.com/docs
+   */
+  request(
+    instanceId: string,
+    skillId: string,
+    opts?: { headers?: Record<string, string> }
+  ): Promise<DashboardInstanceSkillsSecurityReviewRequestOutput> {
+    let path = `instances/${encodeURIComponent(instanceId)}/skills/${encodeURIComponent(skillId)}/security-review/request`;
+
+    let request = {
+      path,
+
+      ...(opts?.headers ? { headers: opts.headers } : {})
+    } as any;
+
+    return this._post(request).transform(
+      mapDashboardInstanceSkillsSecurityReviewRequestOutput
     );
   }
 

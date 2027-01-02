@@ -18,6 +18,7 @@ export type ManagementInstanceInstanceGetOutput = {
     slug: string;
     name: string;
     assistantEnabled: boolean;
+    allowAuthConfigImport: boolean;
     organizationId: string;
     createdAt: Date;
     updatedAt: Date;
@@ -36,7 +37,13 @@ export let mapManagementInstanceInstanceGetOutput =
         0,
         [
           1,
-          ['assistant_enabled', 'organization_id', 'created_at', 'updated_at']
+          [
+            'assistant_enabled',
+            'allow_auth_config_import',
+            'organization_id',
+            'created_at',
+            'updated_at'
+          ]
         ]
       ]
     ],

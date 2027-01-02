@@ -19,7 +19,7 @@ export let mapManagementInstancePortalsConsumerGroupsUpdateOutput =
 
 export type ManagementInstancePortalsConsumerGroupsUpdateBody = {
   name?: string | undefined;
-  description?: string | undefined;
+  description?: string | null | undefined;
   isDefault?: boolean | undefined;
 };
 

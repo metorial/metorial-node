@@ -75,7 +75,7 @@ export class MetorialIntegrationInternetGatewayEndpoint {
    * @see https://metorial.com/docs
    */
   listNetworkLogs(
-    query?: DashboardInstanceIntegrationInternetGatewayListNetworkLogsQuery,
+    query: DashboardInstanceIntegrationInternetGatewayListNetworkLogsQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceIntegrationInternetGatewayListNetworkLogsOutput> {
     let path = 'integration-internet-gateway/network-logs';

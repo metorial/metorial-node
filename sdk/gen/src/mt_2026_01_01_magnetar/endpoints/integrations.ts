@@ -108,7 +108,7 @@ export class MetorialIntegrationsEndpoint {
 
   /**
    * @name Create integration
-   * @description Creates an integration.
+   * @description Creates an integration. With `provider`, it also gets its provider and a deployment in the same call, or nothing is created.
    *
    * @param `body` - DashboardInstanceIntegrationsCreateBody
    * @param `opts` - { headers?: Record<string, string> }

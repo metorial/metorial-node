@@ -19,6 +19,8 @@ export type DashboardInstanceAiGatewayTokensListOutput = {
     lastUsedAt: Date | null;
     lastUsedUserAgent: string | null;
     expiresAt: Date | null;
+    suspendedAt: Date | null;
+    suspensionReason: 'consumer_lost_access' | 'restore_required' | null;
     revokedAt: Date | null;
     createdAt: Date;
   }[];
@@ -41,6 +43,8 @@ export let mapDashboardInstanceAiGatewayTokensListOutput =
           'last_used_at',
           'last_used_user_agent',
           'expires_at',
+          'suspended_at',
+          'suspension_reason',
           'revoked_at',
           'created_at'
         ]
@@ -61,9 +65,10 @@ export type DashboardInstanceAiGatewayTokensListQuery = {
   hasConsumer?: boolean | undefined;
   status?:
     | 'active'
+    | 'suspended'
     | 'expired'
     | 'revoked'
-    | ('active' | 'expired' | 'revoked')[]
+    | ('active' | 'suspended' | 'expired' | 'revoked')[]
     | undefined;
   search?: string | undefined;
 };

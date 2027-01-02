@@ -11,13 +11,29 @@ export type DashboardInstanceAiGatewayExportsCreateOutput = {
   filter: {
     tokenId: string[];
     consumerId: string[];
+    caseCode: string[] | null;
+    consumerGroupId: string[];
+    costCenter: string[];
+    sessionId: string[];
+    conversationId: string[];
+    requestClass: (
+      | 'main'
+      | 'subagent'
+      | 'workflow'
+      | 'compaction'
+      | 'auxiliary'
+      | 'connection_check'
+      | 'title_generation'
+    )[];
+    unattributedBackground: boolean | null;
+    flagged: boolean | null;
     model: string[];
     virtualModelId: string[];
     ruleId: string[];
     provider: string[];
     providerConnectionId: string[];
     status: ('succeeded' | 'failed' | 'cancelled' | 'rejected')[];
-    source: ('api' | 'playground')[];
+    source: ('api' | 'playground' | 'system')[];
   };
   groupBy:
     | 'model'
@@ -30,6 +46,10 @@ export type DashboardInstanceAiGatewayExportsCreateOutput = {
     | 'status'
     | 'error_code'
     | 'source'
+    | 'case_code'
+    | 'consumer_group'
+    | 'cost_center'
+    | 'cost_allocation'
     | null;
   interval: '5m' | '15m' | '1h' | '6h' | '1d' | null;
   includeContent: boolean;
@@ -141,6 +161,13 @@ export let mapDashboardInstanceAiGatewayExportsCreateOutput =
           [
             'token_id',
             'consumer_id',
+            'case_code',
+            'consumer_group_id',
+            'cost_center',
+            'session_id',
+            'conversation_id',
+            'request_class',
+            'unattributed_background',
             'virtual_model_id',
             'rule_id',
             'provider_connection_id'
@@ -262,6 +289,30 @@ export type DashboardInstanceAiGatewayExportsCreateBody = {
   to?: Date | undefined;
   tokenId?: string | string[] | undefined;
   consumerId?: string | string[] | undefined;
+  caseCode?: string | string[] | undefined;
+  consumerGroupId?: string | string[] | undefined;
+  costCenter?: string | string[] | undefined;
+  sessionId?: string | string[] | undefined;
+  conversationId?: string | string[] | undefined;
+  requestClass?:
+    | 'main'
+    | 'subagent'
+    | 'workflow'
+    | 'compaction'
+    | 'auxiliary'
+    | 'connection_check'
+    | 'title_generation'
+    | (
+        | 'main'
+        | 'subagent'
+        | 'workflow'
+        | 'compaction'
+        | 'auxiliary'
+        | 'connection_check'
+        | 'title_generation'
+      )[]
+    | undefined;
+  unattributedBackground?: boolean | undefined;
   model?: string | string[] | undefined;
   virtualModelId?: string | string[] | undefined;
   ruleId?: string | string[] | undefined;
@@ -276,6 +327,7 @@ export type DashboardInstanceAiGatewayExportsCreateBody = {
     | undefined;
   source?: 'api' | 'playground' | ('api' | 'playground')[] | undefined;
   cacheHit?: boolean | undefined;
+  flagged?: boolean | undefined;
   guardrailCheck?: string | undefined;
   guardrailAction?: 'block' | 'redact' | 'flag' | undefined;
   groupBy?:
@@ -289,6 +341,10 @@ export type DashboardInstanceAiGatewayExportsCreateBody = {
     | 'status'
     | 'error_code'
     | 'source'
+    | 'case_code'
+    | 'consumer_group'
+    | 'cost_center'
+    | 'cost_allocation'
     | undefined;
   interval?: '5m' | '15m' | '1h' | '6h' | '1d' | undefined;
   includeContent?: boolean | undefined;
@@ -300,6 +356,13 @@ export let mapDashboardInstanceAiGatewayExportsCreateBody =
     ['to', 0, 4],
     'token_id',
     'consumer_id',
+    'case_code',
+    'consumer_group_id',
+    'cost_center',
+    'session_id',
+    'conversation_id',
+    'request_class',
+    'unattributed_background',
     'virtual_model_id',
     'rule_id',
     'provider_connection_id',

@@ -9,14 +9,21 @@ export type DashboardInstanceMagicMcpEndpointsDeleteOutput = {
   members: {
     object: 'magic_mcp.endpoint.member';
     id: string;
-    type: 'magic_mcp_server';
+    type: 'magic_mcp_server' | 'connection_account';
     magicMcpServer: {
       object: 'magic_mcp.server#preview';
       id: string;
-      status: 'active' | 'archived' | 'deleted';
+      status: 'active' | 'disabled' | 'archived' | 'deleted';
       name: string | null;
       description: string | null;
-    };
+    } | null;
+    connectionAccount: {
+      object: 'consumer.connection.account#preview';
+      id: string;
+      type: 'personal' | 'service_account';
+      status: 'active' | 'needs_reauth' | 'archived';
+      label: string | null;
+    } | null;
     toolFilters:
       | (
           | { type: 'tool_keys'; keys: string[] }
@@ -41,7 +48,7 @@ export type DashboardInstanceMagicMcpEndpointsDeleteOutput = {
   servers: ({
     object: 'magic_mcp.server#preview';
     id: string;
-    status: 'active' | 'archived' | 'deleted';
+    status: 'active' | 'disabled' | 'archived' | 'deleted';
     name: string | null;
     description: string | null;
   } & {
@@ -95,7 +102,11 @@ export type DashboardInstanceMagicMcpEndpointsDeleteOutput = {
 export let mapDashboardInstanceMagicMcpEndpointsDeleteOutput =
   /* @__PURE__ */ mapObject<DashboardInstanceMagicMcpEndpointsDeleteOutput>(
     [
-      ['members', 0, [2, [1, ['magic_mcp_server', 'tool_filters']]]],
+      [
+        'members',
+        0,
+        [2, [1, ['magic_mcp_server', 'connection_account', 'tool_filters']]]
+      ],
       ['servers', 0, [2, [3, [[0, [1, ['tool_filters']]]]]]],
       'enable_skill_editing',
       'enable_skill_resources',

@@ -49,7 +49,7 @@ export class MetorialConsumerDevicesEndpoint {
 
   /**
    * @name Check in device
-   * @description Enrolls the signed-in Metorial Desktop device, or refreshes what it reports, and returns what each AI tool on it should receive.
+   * @description Enrolls the signed-in Metorial Desktop device, or refreshes what it reports, and returns what each AI tool on it should receive. A device your device management tool installed sends its device credential in the `Metorial-Device-Credential` header, so the sign-in takes over that device; `linked` says whether it did.
    *
    * @param `body` - ConsumerDevicesCheckInBody
    * @param `opts` - { headers?: Record<string, string> }

@@ -55,7 +55,10 @@ export type ManagementOrganizationAuditLogsListQuery = {
   before?: string | undefined;
   cursor?: string | undefined;
   order?: 'asc' | 'desc' | undefined;
-} & {};
+} & { consumerProfileId?: string | string[] | undefined };
 
 export let mapManagementOrganizationAuditLogsListQuery =
-  /* @__PURE__ */ createMapper<ManagementOrganizationAuditLogsListQuery>(0);
+  /* @__PURE__ */ createMapper<ManagementOrganizationAuditLogsListQuery>([
+    3,
+    [[0, [1, ['consumer_profile_id']]]]
+  ]);

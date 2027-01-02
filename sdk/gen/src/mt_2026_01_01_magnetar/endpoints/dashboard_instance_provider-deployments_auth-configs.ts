@@ -114,7 +114,7 @@ export class MetorialDashboardInstanceProviderDeploymentsAuthConfigsEndpoint {
 
   /**
    * @name Create provider auth config
-   * @description Creates a provider auth config.
+   * @description Creates a provider auth config. Supplying an OAuth or access token fails with `auth_config_import_disabled` if the project doesn't allow auth config imports.
    *
    * @param `instanceId` - string
    * @param `body` - DashboardInstanceProviderDeploymentsAuthConfigsCreateBody

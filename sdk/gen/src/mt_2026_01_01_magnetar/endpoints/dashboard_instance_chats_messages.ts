@@ -72,7 +72,7 @@ export class MetorialDashboardInstanceChatsMessagesEndpoint {
   list(
     instanceId: string,
     chatId: string,
-    query?: DashboardInstanceChatsMessagesListQuery,
+    query: DashboardInstanceChatsMessagesListQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceChatsMessagesListOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/chats/${encodeURIComponent(chatId)}/messages`;
@@ -108,7 +108,7 @@ export class MetorialDashboardInstanceChatsMessagesEndpoint {
     instanceId: string,
     chatId: string,
     messageId: string,
-    query?: DashboardInstanceChatsMessagesGetQuery,
+    query: DashboardInstanceChatsMessagesGetQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceChatsMessagesGetOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/chats/${encodeURIComponent(chatId)}/messages/${encodeURIComponent(messageId)}`;
@@ -210,7 +210,7 @@ export class MetorialDashboardInstanceChatsMessagesEndpoint {
     instanceId: string,
     chatId: string,
     messageId: string,
-    query?: DashboardInstanceChatsMessagesDeleteQuery,
+    query: DashboardInstanceChatsMessagesDeleteQuery,
     opts?: { headers?: Record<string, string> }
   ): Promise<DashboardInstanceChatsMessagesDeleteOutput> {
     let path = `dashboard/instances/${encodeURIComponent(instanceId)}/chats/${encodeURIComponent(chatId)}/messages/${encodeURIComponent(messageId)}`;

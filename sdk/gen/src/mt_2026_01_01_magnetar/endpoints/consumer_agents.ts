@@ -67,7 +67,7 @@ export class MetorialConsumerAgentsEndpoint {
 
   /**
    * @name Get consumer runtime client
-   * @description Retrieves one MCP client observed in an accessible Magic MCP session.
+   * @description Retrieves one MCP client observed in an accessible Magic MCP session, with the authorizations it connects through.
    *
    * @param `agentId` - string
    * @param `opts` - { headers?: Record<string, string> }
